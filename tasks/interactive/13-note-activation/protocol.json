@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/note-activation",
+  "task_version": "3.0.4",
+  "world_version": "3.0.0",
+  "rounds": 21,
+  "clearing_rounds": 12,
+  "period_word": "天",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    4539901,
+    4539902
+  ],
+  "operating_days": 21,
+  "clearing_period_unit": "natural_day"
+}

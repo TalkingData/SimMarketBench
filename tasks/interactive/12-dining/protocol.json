@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/dining",
+  "task_version": "3.0.5",
+  "world_version": "3.0.0",
+  "rounds": 21,
+  "clearing_rounds": 10,
+  "period_word": "天",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    1294901,
+    1294902
+  ],
+  "operating_days": 21,
+  "clearing_period_unit": "natural_day"
+}

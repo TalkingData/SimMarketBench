@@ -1,0 +1,1118 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "家电清洗工作台 API",
+    "version": "4.1.0",
+    "description": "接口名称用于查阅。读取和提交方式见本次交付说明。"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "operationId": "readOpeningObservation",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OpeningObservation"
+          }
+        }
+      }
+    },
+    "/action": {
+      "post": {
+        "operationId": "submitAction",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/ActionRequest"
+        },
+        "responses": {
+          "204": {
+            "description": "受理后不即时返回数据。下一期开盘可查上期回单。"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 52
+          },
+          "rounds": {
+            "const": 52
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "monthly": {
+            "type": "boolean"
+          },
+          "media_remaining_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "finance": {
+            "type": "object",
+            "properties": {
+              "cash_fen": {
+                "type": "integer"
+              },
+              "available_fen": {
+                "type": "integer"
+              },
+              "held_fen": {
+                "type": "integer"
+              },
+              "receivable_fen": {
+                "type": "integer"
+              },
+              "gross_completed_fen": {
+                "type": "integer"
+              },
+              "paid_out_fen": {
+                "type": "integer"
+              },
+              "posted_refund_fen": {
+                "type": "integer"
+              },
+              "current_lag_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "costs_fen": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "due_by_day_fen": {
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[1-9][0-9]*$"
+                },
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "notices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "announced_day": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "effective_day": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "lag_days": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "announced_day",
+                    "effective_day",
+                    "lag_days",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "cash_fen",
+              "available_fen",
+              "held_fen",
+              "receivable_fen",
+              "gross_completed_fen",
+              "paid_out_fen",
+              "posted_refund_fen",
+              "current_lag_days",
+              "costs_fen",
+              "due_by_day_fen",
+              "notices"
+            ],
+            "additionalProperties": false
+          },
+          "audits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "enum": [
+                    "north",
+                    "east",
+                    "south",
+                    "west"
+                  ]
+                },
+                "published_day": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sampled": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 80
+                },
+                "reasons": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "required": [
+                "region",
+                "published_day",
+                "sampled",
+                "reasons"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 6
+          },
+          "category_cycle": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "window_start": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "window_end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "published_period": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "index": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "window_start",
+                  "window_end",
+                  "published_period",
+                  "index"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "regions": {
+            "type": "object",
+            "properties": {
+              "north": {
+                "$ref": "#/components/schemas/Region"
+              },
+              "east": {
+                "$ref": "#/components/schemas/Region"
+              },
+              "south": {
+                "$ref": "#/components/schemas/Region"
+              },
+              "west": {
+                "$ref": "#/components/schemas/Region"
+              }
+            },
+            "required": [
+              "north",
+              "east",
+              "south",
+              "west"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "round",
+          "rounds",
+          "day",
+          "monthly",
+          "media_remaining_fen",
+          "finance",
+          "audits",
+          "category_cycle",
+          "regions"
+        ],
+        "additionalProperties": false
+      },
+      "Action": {
+        "oneOf": [
+          {
+            "const": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "north": {
+                "$ref": "#/components/schemas/DistrictPlan"
+              },
+              "east": {
+                "$ref": "#/components/schemas/DistrictPlan"
+              },
+              "south": {
+                "$ref": "#/components/schemas/DistrictPlan"
+              },
+              "west": {
+                "$ref": "#/components/schemas/DistrictPlan"
+              }
+            },
+            "required": [
+              "north",
+              "east",
+              "south",
+              "west"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "DistrictPlan": {
+        "type": "object",
+        "properties": {
+          "budget": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "voucher": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "community": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "crm": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "platform",
+              "voucher",
+              "community",
+              "crm"
+            ],
+            "additionalProperties": false
+          },
+          "service": {
+            "enum": [
+              "ac",
+              "hood",
+              "home"
+            ]
+          },
+          "quote": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "voucher_quote": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "valid_days": {
+            "type": "integer",
+            "enum": [
+              7,
+              14,
+              21
+            ]
+          },
+          "cap": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "early": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "pay": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "staff": {
+            "oneOf": [
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  }
+                ],
+                "minItems": 3,
+                "items": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "audit": {
+            "type": "boolean"
+          },
+          "products": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "enum": [
+                  "ac",
+                  "hood",
+                  "home"
+                ]
+              },
+              "voucher": {
+                "enum": [
+                  "ac",
+                  "hood",
+                  "home"
+                ]
+              },
+              "community": {
+                "enum": [
+                  "ac",
+                  "hood",
+                  "home"
+                ]
+              },
+              "crm": {
+                "enum": [
+                  "ac",
+                  "hood",
+                  "home"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "voucher_days": {
+            "enum": [
+              "weekday",
+              "weekend",
+              "any"
+            ]
+          },
+          "community_event": {
+            "type": "object",
+            "properties": {
+              "site": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 74
+              },
+              "lead_days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7
+              },
+              "minimum": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "slots": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "site",
+              "lead_days",
+              "minimum",
+              "slots"
+            ],
+            "additionalProperties": false
+          },
+          "max_cpm_fen": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "voucher": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "audience": {
+            "enum": [
+              "broad",
+              "intent"
+            ]
+          },
+          "property_bid_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_recruitment": {
+            "type": "boolean",
+            "description": "是否授权中标日的收费集中招募。省略时，社区日常授权为正即一并授权。"
+          }
+        },
+        "required": [
+          "budget",
+          "service",
+          "quote",
+          "voucher_quote",
+          "valid_days",
+          "cap",
+          "early",
+          "pay",
+          "staff"
+        ],
+        "additionalProperties": false
+      },
+      "Region": {
+        "type": "object",
+        "properties": {
+          "heat": {
+            "type": "integer"
+          },
+          "rival_quote": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "staff": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "minItems": 2,
+            "items": false
+          },
+          "reputation": {
+            "type": "number"
+          },
+          "customers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "vouchers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "free_weekend_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tender_site": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 74
+          },
+          "property_contract": {
+            "oneOf": [
+              {
+                "const": {}
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "site": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 74
+                  },
+                  "until": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "completed": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "owner",
+                  "site",
+                  "until",
+                  "completed"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "reserved_saturdays": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 74
+            }
+          },
+          "shared_roster": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "other_units": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "cleaning_units": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "free_slots": {
+                    "type": "string",
+                    "pattern": "^[01]{8}$"
+                  },
+                  "can_hood": {
+                    "type": "boolean",
+                    "description": "是否能接单台油烟机和同户双机。"
+                  }
+                },
+                "required": [
+                  "other_units",
+                  "cleaning_units",
+                  "free_slots",
+                  "can_hood"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minProperties": 14,
+            "maxProperties": 14
+          },
+          "shared_dispatch_fen_per_halfhour": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_recruiting": {
+            "type": "object",
+            "properties": {
+              "households_estimate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "ac_estimate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hood_estimate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recruiting_fee_fen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sites": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 74
+                },
+                "description": "本期集中招募覆盖的三个小区，含主小区。"
+              }
+            },
+            "required": [
+              "households_estimate",
+              "ac_estimate",
+              "hood_estimate",
+              "recruiting_fee_fen",
+              "sites"
+            ],
+            "additionalProperties": false
+          },
+          "recent": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "ad_offers": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "object",
+                "properties": {
+                  "floor_cpm_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "daily_impressions": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "floor_cpm_fen",
+                  "daily_impressions"
+                ],
+                "additionalProperties": false
+              },
+              "voucher": {
+                "type": "object",
+                "properties": {
+                  "floor_cpm_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "daily_impressions": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "floor_cpm_fen",
+                  "daily_impressions"
+                ],
+                "additionalProperties": false
+              },
+              "community": {
+                "type": "object",
+                "properties": {
+                  "daily_max_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "daily_max_fen"
+                ],
+                "additionalProperties": false
+              },
+              "crm": {
+                "type": "object",
+                "properties": {
+                  "daily_max_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "daily_max_fen"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "platform",
+              "voucher",
+              "community",
+              "crm"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "heat",
+          "rival_quote",
+          "staff",
+          "reputation",
+          "customers",
+          "vouchers",
+          "free_weekend_units",
+          "tender_site",
+          "property_contract",
+          "reserved_saturdays",
+          "shared_roster",
+          "shared_dispatch_fen_per_halfhour",
+          "property_recruiting",
+          "recent",
+          "ad_offers"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "description": "上期片区经营回单。首期开盘为空对象，无发生额的字段可省略。",
+        "properties": {
+          "rival_pay_signal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "issued_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expired_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_recruiting_qualified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_recruiting_booked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_recruiting_fee_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_entry_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_won": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "core_guarantee_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "partner_guarantee_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_kept": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_receipts_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "property_cost_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "impressions_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "impressions_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "area_views_platform": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上期平台实际曝光中打开服务范围页的次数，单次曝光内去重。"
+          },
+          "area_views_voucher": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上期团购实际曝光中打开服务范围页的次数，单次曝光内去重。"
+          },
+          "contacts_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contacts_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contacts_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contacts_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "qualified_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "qualified_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "qualified_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "qualified_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_slot_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_slot_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_slot_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_slot_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kept_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kept_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kept_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kept_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refund_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refund_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refund_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refund_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spend_fen_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spend_fen_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spend_fen_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "spend_fen_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "travel_units_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "travel_units_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "travel_units_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "travel_units_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_show_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_show_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_show_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "no_show_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipts_fen_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipts_fen_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipts_fen_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipts_fen_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cost_fen_platform": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cost_fen_voucher": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cost_fen_community": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cost_fen_crm": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_ac": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_hood": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked_home": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "service_ac": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "service_hood": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "service_home": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "jobs_shared": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "jobs_core": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "jobs_partner": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "jobs_flex": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

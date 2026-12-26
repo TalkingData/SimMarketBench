@@ -1,0 +1,1 @@
+"""Aggregate market simulation mechanisms."""

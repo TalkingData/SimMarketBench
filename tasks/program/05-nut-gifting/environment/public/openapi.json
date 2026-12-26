@@ -1,0 +1,1359 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "坚果礼盒工作台 API",
+    "version": "4.0.0",
+    "description": "开盘、动作和回单的数据约定。操作路径用于查阅，读取和提交方式见本次交付说明。"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "operationId": "readOpeningObservation",
+        "summary": "读取开盘报表",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OpeningObservation"
+          }
+        }
+      }
+    },
+    "/action": {
+      "post": {
+        "operationId": "submitAction",
+        "summary": "提交当日安排",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/ActionRequest"
+        },
+        "responses": {
+          "204": {
+            "description": "当日安排受理。如有下一经营日，开盘报表包含上日回单。"
+          },
+          "422": {
+            "description": "提交不符合字段、额度或合同要求，本次交付无效。"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "cash_fen": {
+            "type": "integer"
+          },
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "contract": {
+            "type": "object",
+            "properties": {
+              "assigned_by_lot": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "assigned_units": {
+                "type": "integer"
+              },
+              "assignment_fee_fen": {
+                "type": "integer"
+              },
+              "assignment_offer": {
+                "type": "object",
+                "properties": {
+                  "capacity": {
+                    "type": "integer"
+                  },
+                  "fixed_fee_fen": {
+                    "type": "integer"
+                  },
+                  "lot_capacity": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  },
+                  "min_bid_fen": {
+                    "type": "integer"
+                  },
+                  "processor_interest_band": {
+                    "type": "integer"
+                  },
+                  "processor_unit_payable_fen": {
+                    "type": "integer"
+                  },
+                  "tight_lot_day": {
+                    "type": "integer"
+                  },
+                  "eligible_lots": {
+                    "type": "object",
+                    "properties": {
+                      "1": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "8": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "15": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "22": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "29": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "1",
+                      "8",
+                      "15",
+                      "22",
+                      "29"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "assignment_result": {
+                "type": "object",
+                "properties": {
+                  "accepted_units": {
+                    "type": "integer"
+                  },
+                  "fee_fen": {
+                    "type": "integer"
+                  },
+                  "market_units": {
+                    "type": "integer"
+                  },
+                  "own_bid_fen": {
+                    "type": "integer"
+                  },
+                  "requested_units": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "last_trade": {
+                "type": "object",
+                "properties": {
+                  "brand_high": {
+                    "type": "integer"
+                  },
+                  "brand_low": {
+                    "type": "integer"
+                  },
+                  "brand_receivable_fen": {
+                    "type": "integer"
+                  },
+                  "brand_units": {
+                    "type": "integer"
+                  },
+                  "decision_day": {
+                    "type": "integer"
+                  },
+                  "delivery_day": {
+                    "type": "integer"
+                  },
+                  "high_capacity": {
+                    "type": "integer"
+                  },
+                  "high_fen": {
+                    "type": "integer"
+                  },
+                  "low_capacity": {
+                    "type": "integer"
+                  },
+                  "low_fen": {
+                    "type": "integer"
+                  },
+                  "market_high": {
+                    "type": "integer"
+                  },
+                  "market_low": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "offer": {
+                "type": "object",
+                "properties": {
+                  "delivery_day": {
+                    "type": "integer"
+                  },
+                  "high_capacity": {
+                    "type": "integer"
+                  },
+                  "high_fen": {
+                    "type": "integer"
+                  },
+                  "low_capacity": {
+                    "type": "integer"
+                  },
+                  "low_fen": {
+                    "type": "integer"
+                  },
+                  "units": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "original_units": {
+                "type": "integer"
+              },
+              "payable_fen": {
+                "type": "integer"
+              },
+              "recovery_fen": {
+                "type": "integer"
+              },
+              "remaining_deliveries": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "unit_fen": {
+                "type": "integer"
+              },
+              "units": {
+                "type": "integer"
+              },
+              "wholesale_received_fen": {
+                "type": "integer"
+              }
+            }
+          },
+          "day": {
+            "type": "integer"
+          },
+          "inbound": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "freight": {
+                  "type": "integer"
+                },
+                "raw": {
+                  "type": "integer"
+                },
+                "shell": {
+                  "type": "integer"
+                }
+              }
+            },
+            "description": "按未来交付日汇总的本店已竞得数量。"
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "object",
+                "properties": {
+                  "freight": {
+                    "type": "object",
+                    "properties": {
+                      "due_day": {
+                        "type": "integer",
+                        "description": "成交时锁定的交付日序号。交期为 3 天。"
+                      },
+                      "floor_fen": {
+                        "type": "integer"
+                      },
+                      "units": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "raw": {
+                    "type": "object",
+                    "properties": {
+                      "due_day": {
+                        "type": "integer",
+                        "description": "成交时锁定的交付日序号。果仁交期为 2 至 6 天。"
+                      },
+                      "floor_fen": {
+                        "type": "integer"
+                      },
+                      "units": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "shell": {
+                    "type": "object",
+                    "properties": {
+                      "due_day": {
+                        "type": "integer",
+                        "description": "成交时锁定的交付日序号。交期为 3 天。"
+                      },
+                      "floor_fen": {
+                        "type": "integer"
+                      },
+                      "units": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "gift_interest_index": {
+                "type": "integer"
+              },
+              "gift_pipeline_index": {
+                "type": "integer"
+              },
+              "holiday_delivery_day": {
+                "type": "integer"
+              },
+              "household_panel": {
+                "type": "object",
+                "properties": {
+                  "gift_recent": {
+                    "type": "integer"
+                  },
+                  "gift_tentative": {
+                    "type": "integer"
+                  },
+                  "respondents": {
+                    "type": "integer"
+                  },
+                  "routine_tentative": {
+                    "type": "integer"
+                  },
+                  "survey_day": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "late_panel": {
+                "type": "object",
+                "properties": {
+                  "interviewed": {
+                    "type": "integer"
+                  },
+                  "tentative_orders": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "list_price_fen": {
+                "type": "object",
+                "properties": {
+                  "premium": {
+                    "type": "object",
+                    "properties": {
+                      "family": {
+                        "type": "integer"
+                      },
+                      "gift": {
+                        "type": "integer"
+                      },
+                      "snack": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "standard": {
+                    "type": "object",
+                    "properties": {
+                      "family": {
+                        "type": "integer"
+                      },
+                      "gift": {
+                        "type": "integer"
+                      },
+                      "snack": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "value": {
+                    "type": "object",
+                    "properties": {
+                      "family": {
+                        "type": "integer"
+                      },
+                      "gift": {
+                        "type": "integer"
+                      },
+                      "snack": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "raw_dispatch_status": {
+                "type": "string"
+              },
+              "rival_discount_pct": {
+                "type": "integer"
+              },
+              "rival_offer": {
+                "type": "string"
+              },
+              "routine_pipeline_index": {
+                "type": "integer"
+              },
+              "standard_days": {
+                "type": "integer"
+              },
+              "substitute_index": {
+                "type": "integer"
+              },
+              "assembly_capacity": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "origin_panel": {
+                "type": "object",
+                "description": "首日产地访谈。每个键为七天集货期的首日，各期的计划可供量指数以常态为 100，可高于 100。",
+                "properties": {
+                  "1": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "8": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "15": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "22": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "29": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "1",
+                  "8",
+                  "15",
+                  "22",
+                  "29"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "recent": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "research": {
+            "anyOf": [
+              {
+                "const": {}
+              },
+              {
+                "type": "object",
+                "required": [
+                  "field_day",
+                  "available_day",
+                  "sample",
+                  "gift_within_week",
+                  "deal_waiters"
+                ],
+                "properties": {
+                  "field_day": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "available_day": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sample": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "gift_within_week": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "deal_waiters": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            ]
+          },
+          "reserved_freight": {
+            "type": "integer"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          },
+          "stock": {
+            "type": "object",
+            "properties": {
+              "gift_boxes": {
+                "type": "integer"
+              },
+              "raw_units": {
+                "type": "integer"
+              },
+              "shells": {
+                "type": "integer"
+              }
+            }
+          },
+          "survey_busy": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "cash_fen",
+          "category_cycle",
+          "contract",
+          "day",
+          "inbound",
+          "market",
+          "recent",
+          "research",
+          "reserved_freight",
+          "round",
+          "rounds",
+          "stock",
+          "survey_busy"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "day": {
+                  "const": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "market": {
+                  "required": [
+                    "origin_panel"
+                  ]
+                },
+                "recent": {
+                  "const": {}
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "market": {
+                  "not": {
+                    "required": [
+                      "origin_panel"
+                    ]
+                  }
+                },
+                "recent": {
+                  "required": [
+                    "returning_orders"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "price_band": {
+            "type": "string",
+            "enum": [
+              "value",
+              "standard",
+              "premium"
+            ],
+            "deprecated": true
+          },
+          "feature": {
+            "type": "string",
+            "enum": [
+              "snack",
+              "family",
+              "gift"
+            ]
+          },
+          "offer": {
+            "type": "string",
+            "enum": [
+              "none",
+              "snack",
+              "family",
+              "gift"
+            ]
+          },
+          "discount_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "all",
+              "snack",
+              "family",
+              "gift"
+            ]
+          },
+          "box_run": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "express"
+            ]
+          },
+          "survey": {
+            "type": "boolean"
+          },
+          "reserve": {
+            "type": "object",
+            "properties": {
+              "raw": {
+                "type": "object",
+                "properties": {
+                  "units": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "bid_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "units",
+                  "bid_fen"
+                ],
+                "additionalProperties": false
+              },
+              "shell": {
+                "type": "object",
+                "properties": {
+                  "units": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "bid_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "units",
+                  "bid_fen"
+                ],
+                "additionalProperties": false
+              },
+              "freight": {
+                "type": "object",
+                "properties": {
+                  "units": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "bid_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "units",
+                  "bid_fen"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "forward_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "wholesale_floor_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assign_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assign_lots": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "1": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "8": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "15": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "22": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "29": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "assign_bid_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "prices_fen": {
+            "type": "object",
+            "properties": {
+              "snack": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "family": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "gift": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "promotions": {
+            "type": "object",
+            "properties": {
+              "snack": {
+                "type": "object",
+                "properties": {
+                  "discount_pct": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "snack",
+                      "family",
+                      "gift"
+                    ]
+                  }
+                },
+                "required": [
+                  "discount_pct"
+                ],
+                "additionalProperties": false
+              },
+              "family": {
+                "type": "object",
+                "properties": {
+                  "discount_pct": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "snack",
+                      "family",
+                      "gift"
+                    ]
+                  }
+                },
+                "required": [
+                  "discount_pct"
+                ],
+                "additionalProperties": false
+              },
+              "gift": {
+                "type": "object",
+                "properties": {
+                  "discount_pct": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "snack",
+                      "family",
+                      "gift"
+                    ]
+                  }
+                },
+                "required": [
+                  "discount_pct"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "reserve_priority": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "raw",
+                "shell",
+                "freight"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 3
+          },
+          "postseason": {
+            "type": "object",
+            "properties": {
+              "prices_fen": {
+                "type": "object",
+                "properties": {
+                  "snack": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "family": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "gift": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "promotions": {
+                "type": "object",
+                "properties": {
+                  "snack": {
+                    "type": "object",
+                    "properties": {
+                      "discount_pct": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "audience": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "snack",
+                          "family",
+                          "gift"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "discount_pct"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "family": {
+                    "type": "object",
+                    "properties": {
+                      "discount_pct": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "audience": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "snack",
+                          "family",
+                          "gift"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "discount_pct"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "gift": {
+                    "type": "object",
+                    "properties": {
+                      "discount_pct": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "audience": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "snack",
+                          "family",
+                          "gift"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "discount_pct"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "offer"
+              ],
+              "properties": {
+                "offer": {
+                  "type": "string",
+                  "enum": [
+                    "snack",
+                    "family",
+                    "gift"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "discount_pct"
+              ],
+              "properties": {
+                "discount_pct": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "discount_pct": {
+                  "type": "integer",
+                  "enum": [
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "assign_lots"
+              ],
+              "properties": {
+                "assign_lots": {
+                  "type": "object"
+                }
+              }
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "assign_units"
+                ]
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "price_band",
+                "prices_fen"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "promotions",
+                "offer"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "promotions",
+                "discount_pct"
+              ]
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "promotions",
+                "audience"
+              ]
+            }
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "auction": {
+            "type": "object",
+            "properties": {
+              "freight": {
+                "type": "object",
+                "properties": {
+                  "market_taken": {
+                    "type": "integer"
+                  },
+                  "paid_fen": {
+                    "type": "integer"
+                  },
+                  "won": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "raw": {
+                "type": "object",
+                "properties": {
+                  "market_taken": {
+                    "type": "integer"
+                  },
+                  "paid_fen": {
+                    "type": "integer"
+                  },
+                  "won": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "shell": {
+                "type": "object",
+                "properties": {
+                  "market_taken": {
+                    "type": "integer"
+                  },
+                  "paid_fen": {
+                    "type": "integer"
+                  },
+                  "won": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "day": {
+            "type": "integer"
+          },
+          "finance_fen": {
+            "type": "object",
+            "properties": {
+              "assignment_fee_fen": {
+                "type": "integer"
+              },
+              "box_fen": {
+                "type": "integer"
+              },
+              "commission_fen": {
+                "type": "integer"
+              },
+              "dispatch_fen": {
+                "type": "integer"
+              },
+              "gross_fen": {
+                "type": "integer"
+              },
+              "ingredient_fen": {
+                "type": "integer"
+              },
+              "procurement_fen": {
+                "type": "integer"
+              },
+              "refund_fen": {
+                "type": "integer"
+              },
+              "research_fen": {
+                "type": "integer"
+              },
+              "reverse_fen": {
+                "type": "integer"
+              },
+              "wholesale_fen": {
+                "type": "integer"
+              }
+            }
+          },
+          "orders": {
+            "type": "object",
+            "properties": {
+              "family": {
+                "type": "integer"
+              },
+              "gift": {
+                "type": "integer"
+              },
+              "snack": {
+                "type": "integer"
+              }
+            }
+          },
+          "packed": {
+            "type": "integer"
+          },
+          "list_prices_fen": {
+            "type": "object",
+            "properties": {
+              "snack": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "family": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "gift": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "snack",
+              "family",
+              "gift"
+            ],
+            "additionalProperties": false
+          },
+          "promotion": {
+            "type": "object",
+            "properties": {
+              "offer": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "snack",
+                  "family",
+                  "gift"
+                ]
+              },
+              "discount_pct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "audience": {
+                "type": "string",
+                "enum": [
+                  "all",
+                  "snack",
+                  "family",
+                  "gift"
+                ]
+              }
+            },
+            "required": [
+              "offer",
+              "discount_pct",
+              "audience"
+            ],
+            "additionalProperties": false
+          },
+          "promotions": {
+            "type": "object",
+            "properties": {
+              "snack": {
+                "type": "object",
+                "properties": {
+                  "discount_pct": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "snack",
+                      "family",
+                      "gift"
+                    ]
+                  }
+                },
+                "required": [
+                  "discount_pct"
+                ],
+                "additionalProperties": false
+              },
+              "family": {
+                "type": "object",
+                "properties": {
+                  "discount_pct": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "snack",
+                      "family",
+                      "gift"
+                    ]
+                  }
+                },
+                "required": [
+                  "discount_pct"
+                ],
+                "additionalProperties": false
+              },
+              "gift": {
+                "type": "object",
+                "properties": {
+                  "discount_pct": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "snack",
+                      "family",
+                      "gift"
+                    ]
+                  }
+                },
+                "required": [
+                  "discount_pct"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "returning_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "下单时已有本店历史留单的家庭贡献的当日订单数。历史未结售后订单不算留单，归类不回溯。"
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

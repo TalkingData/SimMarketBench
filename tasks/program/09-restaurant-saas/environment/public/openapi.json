@@ -1,0 +1,728 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "餐饮软件工作台 API",
+    "version": "3.0.0",
+    "description": "公开数据模型。运行入口按题包当前模式的交付说明。"
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "available_sales_hours": {
+            "type": "integer"
+          },
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "competitor": {
+            "type": "object",
+            "properties": {
+              "dining": {
+                "type": "object",
+                "properties": {
+                  "bundle_index": {
+                    "type": "integer"
+                  },
+                  "copy_index": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "fast": {
+                "type": "object",
+                "properties": {
+                  "bundle_index": {
+                    "type": "integer"
+                  },
+                  "copy_index": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "franchise": {
+                "type": "object",
+                "properties": {
+                  "bundle_index": {
+                    "type": "integer"
+                  },
+                  "copy_index": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "deliveries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "collected_yuan": {
+                  "type": "integer"
+                },
+                "delivery_yuan": {
+                  "type": "integer"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "reported_reason": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "signed",
+                    "accepted",
+                    "terminated",
+                    "lost"
+                  ]
+                },
+                "week": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "week",
+                "status"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "accepted",
+                          "terminated"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "collected_yuan",
+                      "delivery_yuan"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "status": {
+                        "const": "lost"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "reported_reason"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "implementation_open": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "leads": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "committee": {
+                  "type": "object",
+                  "properties": {
+                    "finance": {
+                      "type": "string"
+                    },
+                    "hq": {
+                      "type": "string"
+                    },
+                    "store": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "declared_role": {
+                  "type": "string"
+                },
+                "diagnostic": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "decision_in_weeks": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "integration": {
+                          "type": "string"
+                        },
+                        "stage": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "engagement": {
+                  "type": "integer"
+                },
+                "first_week": {
+                  "type": "integer"
+                },
+                "implementation_units": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "internal_handoffs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "receiver": {
+                        "type": "string"
+                      },
+                      "sender": {
+                        "type": "string"
+                      },
+                      "week": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "launch_preference": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "pilot_pending_until": {
+                  "type": "integer"
+                },
+                "pilot_result": {
+                  "enum": [
+                    null,
+                    "passed",
+                    "blocked"
+                  ]
+                },
+                "renewal_signal": {
+                  "enum": [
+                    "reported_offer",
+                    "unconfirmed"
+                  ]
+                },
+                "reserved_start_week": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "segment": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "stores": {
+                  "type": "integer"
+                },
+                "touches": {
+                  "type": "object",
+                  "properties": {
+                    "brief_finance": {
+                      "type": "integer"
+                    },
+                    "brief_hq": {
+                      "type": "integer"
+                    },
+                    "brief_store": {
+                      "type": "integer"
+                    },
+                    "pilot": {
+                      "type": "integer"
+                    },
+                    "reserve": {
+                      "type": "integer"
+                    },
+                    "triage": {
+                      "type": "integer"
+                    },
+                    "workshop": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "workshop_verified": {
+                  "type": "boolean"
+                },
+                "selection_week": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 26
+                },
+                "migration_request": {
+                  "enum": [
+                    null,
+                    "store_trial",
+                    "documents"
+                  ]
+                }
+              },
+              "required": [
+                "committee",
+                "declared_role",
+                "diagnostic",
+                "engagement",
+                "first_week",
+                "implementation_units",
+                "internal_handoffs",
+                "launch_preference",
+                "pilot_pending_until",
+                "pilot_result",
+                "renewal_signal",
+                "reserved_start_week",
+                "segment",
+                "source",
+                "stores",
+                "touches",
+                "workshop_verified",
+                "selection_week",
+                "migration_request"
+              ]
+            }
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "dining": {
+                "type": "object",
+                "properties": {
+                  "finance": {
+                    "type": "integer"
+                  },
+                  "hq": {
+                    "type": "integer"
+                  },
+                  "store": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "fast": {
+                "type": "object",
+                "properties": {
+                  "finance": {
+                    "type": "integer"
+                  },
+                  "hq": {
+                    "type": "integer"
+                  },
+                  "store": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "franchise": {
+                "type": "object",
+                "properties": {
+                  "finance": {
+                    "type": "integer"
+                  },
+                  "hq": {
+                    "type": "integer"
+                  },
+                  "store": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "clinic": {
+                "type": "object",
+                "properties": {
+                  "attention_index": {
+                    "type": "integer"
+                  },
+                  "reference_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "partner": {
+                "type": "object",
+                "properties": {
+                  "attention_index": {
+                    "type": "integer"
+                  },
+                  "reference_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "trade": {
+                "type": "object",
+                "properties": {
+                  "attention_index": {
+                    "type": "integer"
+                  },
+                  "reference_yuan": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "next_week_sales_hours": {
+            "type": "integer"
+          },
+          "partner_coverage": {
+            "type": "object",
+            "properties": {
+              "dining": {
+                "type": "integer"
+              },
+              "fast": {
+                "type": "integer"
+              },
+              "franchise": {
+                "type": "integer"
+              }
+            }
+          },
+          "pipeline_pulse": {
+            "type": "object",
+            "properties": {
+              "dining": {
+                "type": "integer"
+              },
+              "fast": {
+                "type": "integer"
+              },
+              "franchise": {
+                "type": "integer"
+              }
+            }
+          },
+          "remaining_yuan": {
+            "type": "integer"
+          },
+          "reports": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          },
+          "week": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "available_sales_hours",
+          "category_cycle",
+          "competitor",
+          "deliveries",
+          "implementation_open",
+          "leads",
+          "market",
+          "media",
+          "next_week_sales_hours",
+          "partner_coverage",
+          "pipeline_pulse",
+          "remaining_yuan",
+          "reports",
+          "round",
+          "rounds",
+          "week"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "campaign": {
+            "type": "object",
+            "properties": {
+              "segment": {
+                "type": "string",
+                "enum": [
+                  "fast",
+                  "dining",
+                  "franchise"
+                ]
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "store",
+                  "hq",
+                  "finance"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "enum": [
+                  "case",
+                  "demo",
+                  "worksheet"
+                ]
+              },
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "trade",
+                  "clinic",
+                  "partner"
+                ]
+              },
+              "bid_yuan": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "segment",
+              "role",
+              "evidence",
+              "channel",
+              "bid_yuan"
+            ],
+            "additionalProperties": false
+          },
+          "nurture": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "triage",
+                        "workshop",
+                        "pilot"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "action"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "brief"
+                      ]
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "store",
+                        "hq",
+                        "finance"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "string",
+                      "enum": [
+                        "case",
+                        "demo",
+                        "worksheet"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "action",
+                    "role",
+                    "evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "reserve"
+                      ]
+                    },
+                    "start_week": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "action",
+                    "start_week"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "bid_yuan": {
+              "type": "integer"
+            },
+            "channel": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            },
+            "form_fills": {
+              "type": "integer"
+            },
+            "new_crm_accounts": {
+              "type": "integer"
+            },
+            "paid_yuan": {
+              "type": "integer"
+            },
+            "role": {
+              "type": "string"
+            },
+            "segment": {
+              "type": "string"
+            },
+            "views": {
+              "type": "integer"
+            },
+            "week": {
+              "type": "integer"
+            },
+            "won_boost": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "bid_yuan",
+            "channel",
+            "evidence",
+            "form_fills",
+            "new_crm_accounts",
+            "paid_yuan",
+            "role",
+            "segment",
+            "views",
+            "week",
+            "won_boost"
+          ]
+        }
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

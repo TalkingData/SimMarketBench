@@ -1,0 +1,558 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "三店团购运营工作台",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "按本期条款执行"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "store": {
+            "type": "string",
+            "enum": [
+              "office",
+              "mall",
+              "street"
+            ],
+            "description": "写字楼、商场、社区街店。默认 office。"
+          },
+          "meal": {
+            "type": "string",
+            "enum": [
+              "lunch",
+              "dinner",
+              "party"
+            ],
+            "description": "工作简餐、双人餐、聚会餐。默认 lunch。"
+          },
+          "content": {
+            "type": "string",
+            "enum": [
+              "menu",
+              "visit",
+              "occasion"
+            ],
+            "description": "菜品介绍、到店过程、用餐场景。默认 menu。"
+          },
+          "price_yuan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "券价，整元，默认所选套餐常规价。"
+          },
+          "media_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "当日推广，整元，默认 0，不超过开盘可用资金。"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "本批发售上限，张，默认按需求接单。"
+          },
+          "network": {
+            "type": "boolean",
+            "description": "是否三店通兑。默认 false。"
+          }
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 21,
+            "description": "当日序号。"
+          },
+          "rounds": {
+            "type": "integer",
+            "const": 21,
+            "description": "发售天数。"
+          },
+          "cash_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "可用于下单的资金，分。"
+          },
+          "outstanding": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "按主推门店列示未结券张数。"
+          },
+          "peer_prices_yuan": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "简餐、双人、聚会三类同行最近报价，元。"
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "maxProperties": 0
+              },
+              {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            ],
+            "description": "首日为空对象，此后为昨日回单。"
+          },
+          "peer_through_day": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "三类同行最近公布的促销截止日，顺序同报价。0 表示尚无活动。截止日当天有效。"
+          },
+          "district_index": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "当日三家门店所在商圈的团购浏览热度抽样指数，100 为常态。"
+          },
+          "seat_forecast": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "明日起连续四天的初步座位预报，已扣预订堂食，未扣项目用座和临时散客。按日期、门店、午晚市排列。"
+          }
+        },
+        "required": [
+          "round",
+          "rounds",
+          "cash_fen",
+          "outstanding",
+          "peer_prices_yuan",
+          "receipt",
+          "peer_through_day",
+          "district_index",
+          "seat_forecast"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "round": {
+                  "const": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "receipt": {
+                  "type": "object",
+                  "maxProperties": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "receipt": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "free_seats": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "昨日各店扣除预订堂食后的初始座位数，合计午市与晚市。"
+          },
+          "visits": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "昨日三店实际核销单数。"
+          },
+          "refunds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日退券张数。"
+          },
+          "repeat_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日实际接待后续消费单数。"
+          },
+          "sold": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日新售券张数。"
+          },
+          "payout_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日履约形成的应收净额，分。"
+          },
+          "kitchen_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日出品成本，分。"
+          },
+          "cross_store_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日跨店服务费，分。"
+          },
+          "seat_sessions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "昨日各店扣除预订堂食后的初始座位数，按门店、午晚市排列。"
+          },
+          "batches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VoucherBatch"
+            },
+            "description": "昨日有变动的批次，按发券日识别。以下均为截至昨日收盘的累计数。第 31 天终账列出全部批次。"
+          },
+          "walk_in_requests": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "昨日各店临时到店的散客需求人数，按门店、午晚市排列。"
+          },
+          "displaced": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "昨日因项目核销和自费回访占座而少接待的散客人数，按门店、午晚市排列。"
+          },
+          "displacement_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "昨日按每位少接待的散客 12 元支付的补偿合计，分，不分摊到批次。"
+          }
+        },
+        "required": [
+          "free_seats",
+          "visits",
+          "refunds",
+          "repeat_orders",
+          "sold",
+          "payout_fen",
+          "kitchen_fen",
+          "cross_store_fen",
+          "seat_sessions",
+          "batches",
+          "walk_in_requests",
+          "displaced",
+          "displacement_fen"
+        ]
+      },
+      "VoucherBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "issue_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 21,
+            "description": "发券日。"
+          },
+          "store": {
+            "type": "string",
+            "enum": [
+              "office",
+              "mall",
+              "street"
+            ],
+            "description": "主推店。"
+          },
+          "meal": {
+            "type": "string",
+            "enum": [
+              "lunch",
+              "dinner",
+              "party"
+            ],
+            "description": "套餐。"
+          },
+          "content": {
+            "type": "string",
+            "enum": [
+              "menu",
+              "visit",
+              "occasion"
+            ],
+            "description": "内容类型。"
+          },
+          "network": {
+            "type": "boolean",
+            "description": "是否通兑。"
+          },
+          "price_yuan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "原券单价，元。"
+          },
+          "media_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本批视频推广费用，分。"
+          },
+          "sold": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "售出券张数。"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "实际到店请求单数，每桌计一次。"
+          },
+          "requested_sessions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "各店各餐段首选到店请求单数，午、晚排列。"
+          },
+          "redeemed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "实际核销单数。"
+          },
+          "by_store": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "按实际接待店列示核销单数。"
+          },
+          "served_sessions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "按实际接待店、午晚市列示核销单数。"
+          },
+          "full_refunds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "到店后可接受且适用的门店均无足够座位而退款的券数。"
+          },
+          "expired_refunds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "到期未用而退款的券数。"
+          },
+          "cross_store_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "异店履约费用，分。"
+          },
+          "repeat_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本批核销客带来的实际回访消费单数。"
+          },
+          "invoiced_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "核销及回访形成的累计净应收，分，含已到账部分。"
+          },
+          "received_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上述应收中已实际到账的金额，分。"
+          },
+          "kitchen_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "核销及回访实际出品成本，分。"
+          }
+        },
+        "required": [
+          "issue_day",
+          "store",
+          "meal",
+          "content",
+          "network",
+          "price_yuan",
+          "media_fen",
+          "sold",
+          "requests",
+          "requested_sessions",
+          "redeemed",
+          "by_store",
+          "served_sessions",
+          "full_refunds",
+          "expired_refunds",
+          "cross_store_fen",
+          "repeat_orders",
+          "invoiced_fen",
+          "received_fen",
+          "kitchen_fen"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

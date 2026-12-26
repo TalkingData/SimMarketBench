@@ -1,0 +1,635 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "酒店销售工作台",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "按本期条款执行"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rates": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^(1[5-9]|2[0-4])$"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "description": "按入住日列出散客挂牌价，单位元。"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "minItems": 0,
+            "maxItems": 42
+          }
+        },
+        "required": []
+      },
+      "Offer": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+          },
+          "firm": {
+            "type": "boolean",
+            "description": "正式留房为 true，意向为 false。"
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 4,
+            "contains": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "逐晚报价间数，分别不得超过询量。"
+          },
+          "rate": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "统一的间夜价，元。"
+          },
+          "until": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "含当日，不得晚于采购截止日。"
+          },
+          "release": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "最早为报价有效期末，最迟为首次入住前一日。"
+          },
+          "deposit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "每间夜预付，不超过房价。"
+          },
+          "fee": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "减量时每间夜扣费，不超过预付。"
+          }
+        },
+        "required": [
+          "id",
+          "firm",
+          "rooms",
+          "rate",
+          "until",
+          "release",
+          "deposit",
+          "fee"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "rounds": {
+            "type": "integer",
+            "const": 24
+          },
+          "board": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Night"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "inquiries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Inquiry"
+            },
+            "minItems": 0,
+            "maxItems": 42
+          },
+          "bulletin": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "issued": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24
+              },
+              "index": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "issued",
+              "index"
+            ]
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          }
+        },
+        "required": [
+          "round",
+          "rounds",
+          "board",
+          "inquiries",
+          "bulletin",
+          "receipt"
+        ]
+      },
+      "Night": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "night": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 24
+          },
+          "free": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "quoted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "signed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sold": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rate": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "peers": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "night",
+          "free",
+          "quoted",
+          "signed",
+          "sold",
+          "rate",
+          "peers"
+        ]
+      },
+      "Inquiry": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "organizer",
+              "exhibitor",
+              "training"
+            ]
+          },
+          "first": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 24
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "close": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "opened": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "held": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Offer"
+              }
+            ]
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Reply"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "first",
+          "rooms",
+          "target",
+          "close",
+          "opened",
+          "held",
+          "reply"
+        ]
+      },
+      "Reply": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "terms",
+                  "firm"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "counter"
+                ]
+              },
+              "rate": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "deposit": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "list_day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24
+              },
+              "review_by": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24
+              }
+            },
+            "required": [
+              "status",
+              "rate",
+              "deposit",
+              "list_day",
+              "review_by"
+            ]
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "day": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Event"
+                },
+                "minItems": 0
+              },
+              "pickup": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 10,
+                "maxItems": 10
+              },
+              "stayed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "booked_fen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cash_fen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "receivable_fen": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "day",
+              "actions",
+              "pickup",
+              "stayed",
+              "booked_fen",
+              "cash_fen",
+              "receivable_fen"
+            ]
+          }
+        ]
+      },
+      "Event": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "sent",
+                  "held",
+                  "reviewed",
+                  "binding",
+                  "closed",
+                  "released",
+                  "elsewhere",
+                  "expired"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "status"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "unavailable"
+                ]
+              },
+              "night": {
+                "type": "integer",
+                "minimum": 15,
+                "maximum": 24
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "night"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "reply",
+                  "revise"
+                ]
+              },
+              "reply": {
+                "$ref": "#/components/schemas/Reply"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "reply"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "signed"
+                ]
+              },
+              "offer": {
+                "$ref": "#/components/schemas/Offer"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "offer"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^G(0[1-9]|[1-3][0-9]|4[0-2])$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "confirmed"
+                ]
+              },
+              "rooms": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 4
+              },
+              "credit_fen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fee_fen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "refund_fen": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "rooms",
+              "credit_fen",
+              "fee_fen",
+              "refund_fen"
+            ]
+          }
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1029 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "南窗循环扇工作台 API",
+    "version": "2026-12-12",
+    "description": "开盘报表和经营安排的数据约定。操作路径用于查阅接口，读取和交付方式见本次交付说明。"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "operationId": "readOpeningObservation",
+        "summary": "读取开盘报表",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OpeningObservation"
+          }
+        }
+      }
+    },
+    "/action": {
+      "post": {
+        "operationId": "submitAction",
+        "summary": "提交当周安排",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/ActionRequest"
+        },
+        "responses": {
+          "204": {
+            "description": "本周安排受理，后续经营周的开盘报表包含上一周的回单。"
+          },
+          "422": {
+            "description": "提交不符合字段、额度或合同要求，本次交付无效。"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "cash_fen": {
+            "type": "integer"
+          },
+          "dealer_offers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "max_units": {
+                  "type": "integer"
+                },
+                "unit_price_fen": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "max_units",
+                "unit_price_fen"
+              ]
+            }
+          },
+          "dealer_requests": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "last_receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "macro_indicators": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "published_at": {
+                  "type": "integer"
+                },
+                "readable_at": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "window_end": {
+                  "type": "integer"
+                },
+                "window_start": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "macro_notices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "announced_week": {
+                  "type": "integer"
+                },
+                "channel": {
+                  "type": "string"
+                },
+                "effective_week": {
+                  "type": "integer"
+                },
+                "issuer": {
+                  "type": "string"
+                },
+                "published_week": {
+                  "type": "integer"
+                },
+                "settlement_lag": {
+                  "type": "integer"
+                },
+                "version": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "market_research": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "by_province": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "brand_awareness": {
+                          "type": "object",
+                          "properties": {
+                            "brand": {
+                              "type": "string"
+                            },
+                            "measured_at": {
+                              "type": "integer"
+                            },
+                            "published_at": {
+                              "type": "integer"
+                            },
+                            "question": {
+                              "type": "string"
+                            },
+                            "recognized_n": {
+                              "type": "integer"
+                            },
+                            "sample_n": {
+                              "type": "integer"
+                            },
+                            "scope": {
+                              "type": "string"
+                            },
+                            "wave_id": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "layers": {
+                          "type": "object",
+                          "properties": {
+                            "乡村": {
+                              "type": "object",
+                              "properties": {
+                                "channel_visits": {
+                                  "type": "object",
+                                  "properties": {
+                                    "县域合作店": {
+                                      "type": "integer"
+                                    },
+                                    "品牌内容店": {
+                                      "type": "integer"
+                                    },
+                                    "未访问": {
+                                      "type": "integer"
+                                    },
+                                    "经销商零售": {
+                                      "type": "integer"
+                                    },
+                                    "综合商城旗舰店": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "quiet_premium_chosen": {
+                                  "type": "integer"
+                                },
+                                "sample_size": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "城市": {
+                              "type": "object",
+                              "properties": {
+                                "channel_visits": {
+                                  "type": "object",
+                                  "properties": {
+                                    "同城到家": {
+                                      "type": "integer"
+                                    },
+                                    "品牌内容店": {
+                                      "type": "integer"
+                                    },
+                                    "家电商城品牌店": {
+                                      "type": "integer"
+                                    },
+                                    "家电连锁": {
+                                      "type": "integer"
+                                    },
+                                    "未访问": {
+                                      "type": "integer"
+                                    },
+                                    "核心连锁专区": {
+                                      "type": "integer"
+                                    },
+                                    "综合商城旗舰店": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "quiet_premium_chosen": {
+                                  "type": "integer"
+                                },
+                                "sample_size": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "镇": {
+                              "type": "object",
+                              "properties": {
+                                "channel_visits": {
+                                  "type": "object",
+                                  "properties": {
+                                    "县域合作店": {
+                                      "type": "integer"
+                                    },
+                                    "同城到家": {
+                                      "type": "integer"
+                                    },
+                                    "品牌内容店": {
+                                      "type": "integer"
+                                    },
+                                    "家电商城品牌店": {
+                                      "type": "integer"
+                                    },
+                                    "家电连锁": {
+                                      "type": "integer"
+                                    },
+                                    "未访问": {
+                                      "type": "integer"
+                                    },
+                                    "核心连锁专区": {
+                                      "type": "integer"
+                                    },
+                                    "经销商零售": {
+                                      "type": "integer"
+                                    },
+                                    "综合商城旗舰店": {
+                                      "type": "integer"
+                                    }
+                                  }
+                                },
+                                "quiet_premium_chosen": {
+                                  "type": "integer"
+                                },
+                                "sample_size": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "measured_week": {
+                    "type": "integer"
+                  },
+                  "premium_fen": {
+                    "type": "integer"
+                  },
+                  "published_week": {
+                    "type": "integer"
+                  },
+                  "quietness_difference": {
+                    "type": "number"
+                  }
+                }
+              }
+            ]
+          },
+          "media": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "max_contacts": {
+                  "type": "integer"
+                },
+                "price_fen": {
+                  "type": "integer"
+                },
+                "provider": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "max_contacts",
+                "price_fen",
+                "provider"
+              ]
+            }
+          },
+          "media_budget_fen": {
+            "type": "integer"
+          },
+          "outlets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "free_on_hand": {
+                  "type": "integer"
+                },
+                "listed": {
+                  "type": "integer"
+                },
+                "listing_due": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "listing_fee_fen": {
+                  "type": "integer"
+                },
+                "listing_lag": {
+                  "type": "integer"
+                },
+                "new_order_limit": {
+                  "type": "integer"
+                },
+                "pending_listing": {
+                  "type": "integer"
+                },
+                "pending_sign": {
+                  "type": "integer"
+                },
+                "province": {
+                  "type": "string"
+                },
+                "remaining_candidates": {
+                  "type": "integer"
+                },
+                "sign_due": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "sign_lag": {
+                  "type": "integer"
+                },
+                "signed": {
+                  "type": "integer"
+                },
+                "stock": {
+                  "type": "string"
+                },
+                "stocked": {
+                  "type": "integer"
+                },
+                "stocking_target": {
+                  "type": "integer"
+                },
+                "units_per_outlet": {
+                  "type": "integer"
+                },
+                "display_fee_fen": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "free_on_hand",
+                "listed",
+                "listing_due",
+                "listing_fee_fen",
+                "listing_lag",
+                "new_order_limit",
+                "pending_listing",
+                "pending_sign",
+                "province",
+                "remaining_candidates",
+                "sign_due",
+                "sign_lag",
+                "signed",
+                "stock",
+                "stocked",
+                "stocking_target",
+                "units_per_outlet",
+                "display_fee_fen"
+              ]
+            }
+          },
+          "premium_auctions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "deposit_fen": {
+                  "type": "integer"
+                },
+                "floor_fen": {
+                  "type": "integer"
+                },
+                "last_week": {
+                  "type": "integer"
+                },
+                "opens_week": {
+                  "type": "integer"
+                },
+                "last_event_index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "往年同档期专区客流抽样指数，100 为全国样本基准。双方可见，不代表本期承诺客流。"
+                }
+              },
+              "required": [
+                "deposit_fen",
+                "floor_fen",
+                "last_week",
+                "opens_week",
+                "last_event_index"
+              ]
+            }
+          },
+          "premium_awards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "last_week": {
+                  "type": "integer"
+                },
+                "opens_week": {
+                  "type": "integer"
+                },
+                "province": {
+                  "type": "string"
+                },
+                "winner": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "premium_refunds_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "promotion_terms": {
+            "type": "object",
+            "properties": {
+              "effective_week": {
+                "type": "integer"
+              },
+              "last_week": {
+                "type": "integer"
+              },
+              "max_price_fen": {
+                "type": "integer"
+              },
+              "min_price_fen": {
+                "type": "integer"
+              }
+            }
+          },
+          "provinces": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "public_competitor_prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "上海": {
+                  "type": "integer"
+                },
+                "云南": {
+                  "type": "integer"
+                },
+                "内蒙古": {
+                  "type": "integer"
+                },
+                "北京": {
+                  "type": "integer"
+                },
+                "吉林": {
+                  "type": "integer"
+                },
+                "四川": {
+                  "type": "integer"
+                },
+                "天津": {
+                  "type": "integer"
+                },
+                "宁夏": {
+                  "type": "integer"
+                },
+                "安徽": {
+                  "type": "integer"
+                },
+                "山东": {
+                  "type": "integer"
+                },
+                "山西": {
+                  "type": "integer"
+                },
+                "广东": {
+                  "type": "integer"
+                },
+                "广西": {
+                  "type": "integer"
+                },
+                "新疆": {
+                  "type": "integer"
+                },
+                "江苏": {
+                  "type": "integer"
+                },
+                "江西": {
+                  "type": "integer"
+                },
+                "河北": {
+                  "type": "integer"
+                },
+                "河南": {
+                  "type": "integer"
+                },
+                "浙江": {
+                  "type": "integer"
+                },
+                "海南": {
+                  "type": "integer"
+                },
+                "湖北": {
+                  "type": "integer"
+                },
+                "湖南": {
+                  "type": "integer"
+                },
+                "甘肃": {
+                  "type": "integer"
+                },
+                "福建": {
+                  "type": "integer"
+                },
+                "西藏": {
+                  "type": "integer"
+                },
+                "贵州": {
+                  "type": "integer"
+                },
+                "辽宁": {
+                  "type": "integer"
+                },
+                "重庆": {
+                  "type": "integer"
+                },
+                "陕西": {
+                  "type": "integer"
+                },
+                "青海": {
+                  "type": "integer"
+                },
+                "黑龙江": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "receivables_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "retail_terms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "fee_fen": {
+                  "type": "integer"
+                },
+                "payout_lag": {
+                  "type": "integer"
+                },
+                "price_fen": {
+                  "type": "integer"
+                },
+                "stock": {
+                  "type": "string"
+                },
+                "weekly_limit": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "fee_fen",
+                "payout_lag",
+                "price_fen",
+                "stock",
+                "weekly_limit"
+              ]
+            }
+          },
+          "slot": {
+            "type": "string"
+          },
+          "stocks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "free_units": {
+                  "type": "integer"
+                },
+                "in_transit_units": {
+                  "type": "integer"
+                },
+                "lead_weeks": {
+                  "type": "integer"
+                },
+                "max_buy_units": {
+                  "type": "integer"
+                },
+                "unit_price_fen": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "free_units",
+                "in_transit_units",
+                "lead_weeks",
+                "max_buy_units",
+                "unit_price_fen"
+              ]
+            }
+          },
+          "warm_outlook": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 53
+          },
+          "rounds": {
+            "type": "integer",
+            "const": 53
+          },
+          "week": {
+            "type": "integer"
+          },
+          "weeks": {
+            "type": "integer"
+          },
+          "credit_offers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "max_units": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unit_price_fen": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "due_week": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "max_units",
+                "unit_price_fen",
+                "due_week"
+              ]
+            }
+          },
+          "dealer_invoices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "province": {
+                  "type": "string"
+                },
+                "due_week": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unpaid_fen": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "province",
+                "due_week",
+                "unpaid_fen"
+              ]
+            }
+          }
+        },
+        "required": [
+          "cash_fen",
+          "dealer_offers",
+          "dealer_requests",
+          "last_receipt",
+          "macro_indicators",
+          "macro_notices",
+          "market_research",
+          "media",
+          "media_budget_fen",
+          "outlets",
+          "premium_auctions",
+          "premium_awards",
+          "premium_refunds_fen",
+          "promotion_terms",
+          "provinces",
+          "public_competitor_prices",
+          "receivables_fen",
+          "retail_terms",
+          "slot",
+          "stocks",
+          "warm_outlook",
+          "round",
+          "rounds",
+          "week",
+          "weeks",
+          "credit_offers",
+          "dealer_invoices"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "buy": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "outlets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "sign": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "list": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "withdraw": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "media": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "dealer_limits": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "按省填报现款交割上限。省略时接受可满足的现款订量，赊销另计。"
+          },
+          "premium_bids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "promotion": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "credit_units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "按省填报本周赊销台数，先于现款交割，省略为零。"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "media_contacts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "media_paid_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "media_requested": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "payout_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "premium_bids": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "fee_fen": {
+                  "type": "integer"
+                },
+                "prepaid_fen": {
+                  "type": "integer"
+                },
+                "refund_close_week": {
+                  "type": "integer"
+                },
+                "refund_fen": {
+                  "type": "integer"
+                },
+                "won": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "refund_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "refunded_units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "returns_requested": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "signed_by_channel": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "sold_units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "week": {
+            "type": "integer"
+          },
+          "wholesale_sold_units": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "signed_gross_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "signed_channel_fee_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "display_paid_fen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "credit_settlement": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "received_fen": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "written_off_fen": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "received_fen",
+                "written_off_fen"
+              ]
+            }
+          }
+        },
+        "required": [
+          "media_contacts",
+          "media_paid_fen",
+          "media_requested",
+          "payout_fen",
+          "refund_fen",
+          "refunded_units",
+          "returns_requested",
+          "signed_by_channel",
+          "sold_units",
+          "week",
+          "wholesale_sold_units",
+          "signed_gross_fen",
+          "signed_channel_fee_fen"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

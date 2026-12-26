@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/cleaning-lead-acquisition",
+  "task_version": "4.1.4",
+  "world_version": "4.1.0",
+  "rounds": 52,
+  "clearing_rounds": 35,
+  "period_word": "轮",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    4629901,
+    4629902
+  ],
+  "operating_days": 182,
+  "clearing_period_unit": "natural_day"
+}

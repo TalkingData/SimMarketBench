@@ -1,0 +1,514 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "租住清洁电器工作台 API",
+    "version": "1.5.0",
+    "description": "公开数据模型。运行入口按题包当前模式的交付说明。"
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "evidence": {
+                  "type": "string"
+                },
+                "ready_day": {
+                  "type": "integer"
+                },
+                "scene": {
+                  "type": "string"
+                },
+                "search_ready": {
+                  "type": "boolean"
+                },
+                "uses": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "competitor": {
+            "type": "object",
+            "properties": {
+              "pet": {
+                "type": "object",
+                "properties": {
+                  "repeated_claims": {
+                    "type": "integer"
+                  },
+                  "substitute_price_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "quiet": {
+                "type": "object",
+                "properties": {
+                  "repeated_claims": {
+                    "type": "integer"
+                  },
+                  "substitute_price_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "storage": {
+                "type": "object",
+                "properties": {
+                  "repeated_claims": {
+                    "type": "integer"
+                  },
+                  "substitute_price_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "upkeep": {
+                "type": "object",
+                "properties": {
+                  "repeated_claims": {
+                    "type": "integer"
+                  },
+                  "substitute_price_yuan": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "day": {
+            "type": "integer"
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "pet": {
+                "type": "object",
+                "properties": {
+                  "conversation_index": {
+                    "type": "integer"
+                  },
+                  "shopping_search_index": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "quiet": {
+                "type": "object",
+                "properties": {
+                  "conversation_index": {
+                    "type": "integer"
+                  },
+                  "shopping_search_index": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "storage": {
+                "type": "object",
+                "properties": {
+                  "conversation_index": {
+                    "type": "integer"
+                  },
+                  "shopping_search_index": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "upkeep": {
+                "type": "object",
+                "properties": {
+                  "conversation_index": {
+                    "type": "integer"
+                  },
+                  "shopping_search_index": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "notes": {
+                "type": "object",
+                "properties": {
+                  "delivery_index": {
+                    "type": "integer"
+                  },
+                  "reference_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "search": {
+                "type": "object",
+                "properties": {
+                  "delivery_index": {
+                    "type": "integer"
+                  },
+                  "reference_yuan": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "delivery_index": {
+                    "type": "integer"
+                  },
+                  "reference_yuan": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "post_reports": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "production_load": {
+            "type": "integer"
+          },
+          "remaining_yuan": {
+            "type": "integer"
+          },
+          "research": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "field_day",
+                  "sample",
+                  "near_term_intent",
+                  "wants_verifiable_proof",
+                  "scene"
+                ],
+                "properties": {
+                  "field_day": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sample": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "near_term_intent": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wants_verifiable_proof": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "scene": {
+                    "enum": [
+                      "storage",
+                      "quiet",
+                      "pet",
+                      "upkeep"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "research_pending": {
+            "type": "boolean"
+          },
+          "retail": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "integer"
+                },
+                "orders": {
+                  "type": "integer"
+                },
+                "refunds": {
+                  "type": "integer"
+                },
+                "scene_orders": {
+                  "type": "object",
+                  "properties": {
+                    "pet": {
+                      "type": "integer"
+                    },
+                    "quiet": {
+                      "type": "integer"
+                    },
+                    "storage": {
+                      "type": "integer"
+                    },
+                    "upkeep": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "retail_maturity": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kept": {
+                    "type": "integer"
+                  },
+                  "order_day": {
+                    "type": "integer"
+                  },
+                  "orders": {
+                    "type": "integer"
+                  },
+                  "refunds": {
+                    "type": "integer"
+                  },
+                  "settlement_day": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          },
+          "stock_units": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "assets",
+          "category_cycle",
+          "competitor",
+          "day",
+          "market",
+          "media",
+          "post_reports",
+          "production_load",
+          "remaining_yuan",
+          "research",
+          "research_pending",
+          "retail",
+          "retail_maturity",
+          "round",
+          "rounds",
+          "stock_units"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "produce": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "[A-Za-z0-9]",
+                "maxLength": 24,
+                "not": {
+                  "pattern": "[^A-Za-z0-9_]"
+                }
+              },
+              "scene": {
+                "type": "string",
+                "enum": [
+                  "storage",
+                  "quiet",
+                  "pet",
+                  "upkeep"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "enum": [
+                  "demo",
+                  "bench",
+                  "diary"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "scene",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "publish": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "[A-Za-z0-9]",
+                  "maxLength": 24,
+                  "not": {
+                    "pattern": "[^A-Za-z0-9_]"
+                  }
+                },
+                "channel": {
+                  "type": "string",
+                  "enum": [
+                    "notes",
+                    "video",
+                    "search"
+                  ]
+                },
+                "bid_yuan": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "channel",
+                "bid_yuan"
+              ],
+              "additionalProperties": false,
+              "if": {
+                "properties": {
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "search"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "bid_yuan": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          },
+          "research": {
+            "type": "string",
+            "enum": [
+              "storage",
+              "quiet",
+              "pet",
+              "upkeep"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "attributed_orders": {
+              "type": "integer"
+            },
+            "channel": {
+              "type": "string"
+            },
+            "comments": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "string"
+            },
+            "paid_yuan": {
+              "type": "integer"
+            },
+            "post_day": {
+              "type": "integer"
+            },
+            "scene": {
+              "type": "string"
+            },
+            "search_visits": {
+              "type": "integer"
+            },
+            "views": {
+              "type": "integer"
+            },
+            "won": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

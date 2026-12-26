@@ -1,0 +1,6 @@
+services:
+  main:
+    build:
+      args:
+        MARKETGAME_RUNTIME: ${MARKETGAME_RUNTIME:-marketgamebench-runtime:1.0.0}
+    network_mode: none

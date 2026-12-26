@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/county-partners",
+  "task_version": "3.0.2",
+  "world_version": "3.0.0",
+  "rounds": 12,
+  "clearing_rounds": 4,
+  "period_word": "周",
+  "round_timeout_sec": 300,
+  "max_turns": 20,
+  "seeds": [
+    3224901,
+    3224902
+  ],
+  "operating_days": 84,
+  "clearing_period_unit": "week"
+}

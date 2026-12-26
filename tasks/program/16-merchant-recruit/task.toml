@@ -1,0 +1,21 @@
+schema_version = "1.0"
+
+[task]
+name = "marketing-benchmark/merchant-recruit"
+version = "4.0.1"
+description = "Recruit and support merchants for a city's instant-retail platform."
+keywords = ["marketing", "simulation", "program"]
+
+[agent]
+user = "buyer"
+timeout_sec = 5400.0
+
+[verifier]
+user = "root"
+timeout_sec = 720.0
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 8192

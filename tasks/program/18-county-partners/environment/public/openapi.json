@@ -1,0 +1,580 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "县域服务商工作台",
+    "version": "3.0.0",
+    "description": "描述开盘与提交操作的数据合同。实际交付路径见本次交付说明。"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "operationId": "readOpeningObservation",
+        "summary": "读取开盘报表",
+        "responses": {
+          "200": {
+            "description": "当周开盘报表，含最近已公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/action": {
+      "post": {
+        "operationId": "submitAction",
+        "summary": "提交当周安排",
+        "requestBody": {
+          "required": true,
+          "description": "当周唯一的动作。数值字段须使用十进制 JSON 整数字面量。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "动作受理，当周收盘后形成回单。"
+          },
+          "422": {
+            "description": "提交的字段、数值或合同条件无效，本市场交付无效。"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "description": "本周安排，默认空列表。同一服务商与行业的组合至多出现一次。导师人日合计不超过开盘报表的 coach_days。每行 places × (listing_fen + first_fen + retain_fen) + coach_days × coach_day_fen 的全表合计不得超过 available_fen。",
+            "maxItems": 16,
+            "default": []
+          }
+        },
+        "additionalProperties": false
+      },
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "partner_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "服务商编号。县 1 对应 1、2，县 2 对应 3、4，县 3 对应 5、6，县 4 对应 7、8。",
+            "maximum": 8
+          },
+          "sector": {
+            "type": "string",
+            "description": "行业。餐饮 dining、休闲 leisure。",
+            "enum": [
+              "dining",
+              "leisure"
+            ]
+          },
+          "places": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周新增服务案名额，家。可含存量商户。默认 0。",
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "listing_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上架奖，分/家。上架验收当周末支付，默认 0。",
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "first_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "首周核销奖，分/家。上架当周有核销即支付一次，默认 0。",
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "retain_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "连续核销奖，分/家。从上架当周起连续三周均有核销，在第三周末支付一次，默认 0。",
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "coach_days": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周为该服务商在该行业安排的专项导师人日，默认 0。",
+            "maximum": 20,
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "partner_id",
+          "sector"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "当前决策周，1 至 12。"
+          },
+          "rounds": {
+            "type": "integer",
+            "const": 12,
+            "description": "总决策周数，12。"
+          },
+          "available_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周开盘可用于新增安排的资金，分。已扣除预留。"
+          },
+          "held_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "未到期连续核销奖占用的预留款，分。"
+          },
+          "receivable_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台已确认但尚未到账的服务费，分。"
+          },
+          "coach_days": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周全项目可安排的专项导师人日。",
+            "const": 20
+          },
+          "coach_day_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每个专项导师人日的费用，分/人日。",
+            "const": 80000
+          },
+          "weekly_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周固定项目费，分/周。",
+            "const": 600000
+          },
+          "service_fee_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔核销应收的服务费，分/笔。",
+            "const": 740
+          },
+          "order_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔核销应付的履约费，分/笔。",
+            "const": 100
+          },
+          "board": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardRow"
+            },
+            "description": "开盘看板，16 行。按服务商编号升序，每家先餐饮后休闲。同县同行业的搜索指数、同行平台新案数和本方上周经营总量在两家服务商名下重复展示。",
+            "minItems": 16,
+            "maxItems": 16
+          },
+          "last_receipt": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Receipt"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "上周经营回单，第一周为 null。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "rounds",
+          "available_fen",
+          "held_fen",
+          "receivable_fen",
+          "coach_days",
+          "coach_day_fen",
+          "weekly_cost_fen",
+          "service_fee_fen",
+          "order_cost_fen",
+          "board",
+          "last_receipt"
+        ]
+      },
+      "BoardRow": {
+        "type": "object",
+        "properties": {
+          "partner_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "服务商编号，1 至 8。",
+            "maximum": 8
+          },
+          "county_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "所在县编号，1 至 4。",
+            "maximum": 4
+          },
+          "sector": {
+            "type": "string",
+            "description": "行业。餐饮 dining、休闲 leisure。",
+            "enum": [
+              "dining",
+              "leisure"
+            ]
+          },
+          "declared_capacity": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该服务商自报的当周该行业可接案数，家。"
+          },
+          "historical_cases": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "交接前该服务商在该行业的样本案数，家。"
+          },
+          "historical_retained": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "交接前样本中连续三周都有核销的商户数，家。"
+          },
+          "search_index": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周该县该行业的搜索热度指数。"
+          },
+          "rival_offer_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "同行向该服务商公布的当周该行业每案报酬，分/家。"
+          },
+          "rival_listed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上周同行平台在该县该行业新公布的服务案总数，家。第一周为 0。"
+          },
+          "recent_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上周本平台该县该行业的核销总笔数，第一周用交接数据。"
+          },
+          "recent_active": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上周本平台该县该行业有核销的商户总数，家。第一周用交接数据。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "partner_id",
+          "county_id",
+          "sector",
+          "declared_capacity",
+          "historical_cases",
+          "historical_retained",
+          "search_index",
+          "rival_offer_fen",
+          "rival_listed",
+          "recent_orders",
+          "recent_active"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "回单所属周。",
+            "maximum": 14
+          },
+          "orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台四县当周核销总笔数，含未委托的商户。"
+          },
+          "active": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台四县当周有核销的商户总数，家。含未委托的商户。"
+          },
+          "listed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "四县当周新接案并上架的商户数，家。"
+          },
+          "first": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周上架且当周有核销的商户数，家。"
+          },
+          "retained": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周到期且达到连续三周核销条件的商户数，家。"
+          },
+          "listing_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周支付的上架奖总额，分。"
+          },
+          "first_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周支付的首周核销奖总额，分。"
+          },
+          "retain_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周支付的连续核销奖总额，分。"
+          },
+          "coach_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周支付的专项导师费总额，分。"
+          },
+          "office_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周支付的固定项目费，分。"
+          },
+          "service_income_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台当周核销形成的服务费应收款，分。两周后到账。"
+          },
+          "order_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台当周核销的履约费总额，分。"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CellReceipt"
+            },
+            "description": "当周服务商与行业明细，16 行，顺序与开盘看板一致。",
+            "minItems": 16,
+            "maxItems": 16
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "week",
+          "orders",
+          "active",
+          "listed",
+          "first",
+          "retained",
+          "listing_cost_fen",
+          "first_cost_fen",
+          "retain_cost_fen",
+          "coach_cost_fen",
+          "office_cost_fen",
+          "service_income_fen",
+          "order_cost_fen",
+          "cells"
+        ]
+      },
+      "CellReceipt": {
+        "type": "object",
+        "properties": {
+          "partner_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "服务商编号，1 至 8。",
+            "maximum": 8
+          },
+          "sector": {
+            "type": "string",
+            "description": "行业。餐饮 dining、休闲 leisure。",
+            "enum": [
+              "dining",
+              "leisure"
+            ]
+          },
+          "listed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周新接案并上架的商户数，家。"
+          },
+          "existing": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周上架商户中的存量商户数，家。"
+          },
+          "first": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周上架且当周有核销的商户数，家。"
+          },
+          "first_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周上架商户在本平台当周的核销笔数。"
+          },
+          "due": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "两周前上架且上架周有核销、本周到期的商户数，家。"
+          },
+          "retained": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周到期商户中连续三周均有核销的商户数，家。"
+          },
+          "pending": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "周末报送的下周待续营商户数，含再次报送，家。"
+          },
+          "pending_existing": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本行待续营商户中的存量商户数，家。"
+          },
+          "pending_active": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本行待续营商户中本周在本平台有核销的商户数，家。"
+          },
+          "pending_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本行待续营商户本周在本平台的核销总笔数。"
+          },
+          "pending_paused": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本行待续营商户中周末暂停专项运营的商户数，家。"
+          },
+          "followed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周由服务商自行回访的本平台在保服务案商户数，家。仅接受导师辅导的商户不计入。"
+          },
+          "helped": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周完成导师续营辅导的商户数，家。完成辅导后仍可能暂停。"
+          },
+          "paused": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "周末暂停专项运营的商户数，家。"
+          },
+          "restored": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周经辅导恢复专项运营的商户数，家。"
+          },
+          "managed_active": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本项目截至当周累计托管商户中，当周在本平台有核销的商户数，家。"
+          },
+          "managed_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本项目截至当周累计托管商户在本平台的当周核销笔数。"
+          },
+          "listing_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周实付上架奖，分。"
+          },
+          "first_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周实付首周核销奖，分。"
+          },
+          "retain_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周实付连续核销奖，分。按两周前该批上架时的报价结算。"
+          },
+          "coach_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当周实付专项导师费，分。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "partner_id",
+          "sector",
+          "listed",
+          "existing",
+          "first",
+          "first_orders",
+          "due",
+          "retained",
+          "pending",
+          "pending_existing",
+          "pending_active",
+          "pending_orders",
+          "pending_paused",
+          "followed",
+          "helped",
+          "paused",
+          "restored",
+          "managed_active",
+          "managed_orders",
+          "listing_cost_fen",
+          "first_cost_fen",
+          "retain_cost_fen",
+          "coach_cost_fen"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "当周唯一的动作。数值字段须使用十进制 JSON 整数字面量。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当周开盘报表，含最近已公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

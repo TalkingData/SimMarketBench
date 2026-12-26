@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1020" viewBox="0 0 1200 1020" role="img"><title>11 个大模型的营销博弈表现</title><desc>每个模型运行 600 局，按 20 项任务等权计算综合分。正收益率按有效局数计算。</desc>
+<rect x="0" y="0" width="1200" height="1020" fill="#faf8f2"/>
+<text x="44" y="88" font-family="Songti SC,STSong,SimSun,serif" font-size="52" font-weight="800" text-anchor="start" fill="#152e43">11 个大模型的营销博弈表现</text>
+<text x="1156" y="86" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="25" font-weight="600" text-anchor="end" fill="#a05119">综合排名 / 05</text>
+<rect x="44" y="118" width="1112" height="2" fill="#152e43"/>
+<text x="44" y="169" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#506071">每个模型运行 600 局，按 20 项任务等权计算综合分。正收益率按有效局数计算。</text>
+<text x="81" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#506071">排名</text>
+<text x="143" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#506071">模型</text>
+<text x="444" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#506071">综合分</text>
+<text x="656" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#506071">95% 市场重采样区间</text>
+<text x="841" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#506071">有效局</text>
+<text x="974" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#506071">单项第一</text>
+<text x="1100" y="243" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#506071">正收益率</text>
+<rect x="44" y="271" width="1112" height="2" fill="#152e43"/>
+<rect x="44" y="274" width="1112" height="60" fill="#152e43"/>
+<text x="81" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="white">01</text>
+<text x="143" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="white">GPT-6.3 Astra</text>
+<rect x="44" y="333" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="white">−2.34</text>
+<text x="656" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="white">−3.36 至 −1.26</text>
+<text x="841" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="white">600/600</text>
+<text x="974" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="white">11</text>
+<text x="1100" y="313" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="white">37.50%</text>
+<text x="81" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#a05119">02</text>
+<text x="143" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">MiniMax M4</text>
+<rect x="44" y="393" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−10.86</text>
+<text x="656" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−11.79 至 −9.90</text>
+<text x="841" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">2</text>
+<text x="1100" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">19.33%</text>
+<text x="81" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#a05119">03</text>
+<text x="143" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">Seed Evolving</text>
+<rect x="44" y="453" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−12.15</text>
+<text x="656" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−13.14 至 −11.15</text>
+<text x="841" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">1</text>
+<text x="1100" y="433" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">16.50%</text>
+<text x="81" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">04</text>
+<text x="143" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">Qwen 4 Max</text>
+<rect x="44" y="513" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−13.96</text>
+<text x="656" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−14.97 至 −12.91</text>
+<text x="841" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">2</text>
+<text x="1100" y="493" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">16.17%</text>
+<text x="81" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">05</text>
+<text x="143" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">Gemini 4 Carbon</text>
+<rect x="44" y="573" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−15.48</text>
+<text x="656" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−16.47 至 −14.50</text>
+<text x="841" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">596/600</text>
+<text x="974" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">3</text>
+<text x="1100" y="553" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">24.33%</text>
+<text x="81" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">06</text>
+<text x="143" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">HY 4</text>
+<rect x="44" y="633" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−17.56</text>
+<text x="656" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−18.46 至 −16.64</text>
+<text x="841" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">0</text>
+<text x="1100" y="613" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">9.83%</text>
+<text x="81" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">07</text>
+<text x="143" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">GLM-5.4</text>
+<rect x="44" y="693" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−17.59</text>
+<text x="656" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−18.71 至 −16.46</text>
+<text x="841" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">0</text>
+<text x="1100" y="673" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">12.67%</text>
+<text x="81" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">08</text>
+<text x="143" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">DeepSeek V4.1 Flash</text>
+<rect x="44" y="753" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−18.70</text>
+<text x="656" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−19.66 至 −17.73</text>
+<text x="841" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">595/600</text>
+<text x="974" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">1</text>
+<text x="1100" y="733" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">13.78%</text>
+<text x="81" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">09</text>
+<text x="143" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">Claude Fable 5.2</text>
+<rect x="44" y="813" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−18.74</text>
+<text x="656" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−19.72 至 −17.74</text>
+<text x="841" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">0</text>
+<text x="1100" y="793" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">12.83%</text>
+<text x="81" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">10</text>
+<text x="143" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">Claude Opus 5.6</text>
+<rect x="44" y="873" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−18.82</text>
+<text x="656" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−19.73 至 −17.87</text>
+<text x="841" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">589/600</text>
+<text x="974" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">0</text>
+<text x="1100" y="853" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">13.58%</text>
+<text x="81" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="middle" fill="#152e43">11</text>
+<text x="143" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="start" fill="#152e43">Kimi K3.1 Pro</text>
+<rect x="44" y="933" width="1112" height="1" fill="#d8d5cc"/>
+<text x="444" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−20.74</text>
+<text x="656" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">−21.74 至 −19.70</text>
+<text x="841" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">600/600</text>
+<text x="974" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">0</text>
+<text x="1100" y="913" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="#152e43">9.67%</text>
+<text x="44" y="984" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#506071">固定题目和策略程序后，区间仅反映市场抽样带来的波动。</text>
+</svg>

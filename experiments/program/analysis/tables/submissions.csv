@@ -1,0 +1,221 @@
+﻿模型,题号,推理强度,来源,是否补跑,Agent,路由协议,单次输出参数,档位证据,作答超时,题包任务版本,市场版本,策略SHA256,策略路径
+GPT-6.3 Astra,01,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,6.0.1,6.0.0,be157c12a5fe580cc6bf176840519889cc26028ffedbc59a771fbd2a8cad7621,../../strategies/GPT-6.3-Astra/01/strategy.py
+GPT-6.3 Astra,02,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,4.1.1,4.1.0,df5da5a5266838d906c9e2bf43bde4ad2759d6ebc93c2c0ce9ebbcb0514ffeee,../../strategies/GPT-6.3-Astra/02/strategy.py
+GPT-6.3 Astra,03,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,3.0.1,3.0.0,6dc3d7afa4039908a1676c62a954422b6280f06fb95a0eb0008da4922bb2a918,../../strategies/GPT-6.3-Astra/03/strategy.py
+GPT-6.3 Astra,04,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,4.6.1,dynamic-6,f782c20400c9bf4101fa3e839f4ab84bcb51a48b7c9cb2fc7dcbfcc414db4091,../../strategies/GPT-6.3-Astra/04/strategy.py
+GPT-6.3 Astra,05,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,4.0.1,4.0.0,fe69d6024f6d711c91e40141ca89540cb34f92a2c8e8228a393df67d15381a86,../../strategies/GPT-6.3-Astra/05/strategy.py
+GPT-6.3 Astra,06,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,4.1.1,4.1.0,a450cd61a65cc53eace78e35f6b4cc2e3a01f023f4c470221c4e3fa0e46eecc3,../../strategies/GPT-6.3-Astra/06/strategy.py
+GPT-6.3 Astra,07,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,4.0.1,4.0.0,51efd7055a2a4b59a18c8f914325d219e3575bc86c3bf217424b7d631daa179f,../../strategies/GPT-6.3-Astra/07/strategy.py
+GPT-6.3 Astra,08,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,2.0.1,2.0.0,68ff10bb170504f861b1769d57d49068b4e0b7d23bae1c8dfdfd40df72ae03dd,../../strategies/GPT-6.3-Astra/08/strategy.py
+GPT-6.3 Astra,09,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,3.0.1,3.0.0,23e5235c3b9781487b4bef469fbdcf4498851af7515eb07a28a047d4fd9926d3,../../strategies/GPT-6.3-Astra/09/strategy.py
+GPT-6.3 Astra,10,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,3.0.2,3.0.0,f76e2712735e7505ebc187ef483e65c3ea952aa66e208843592281dca743311e,../../strategies/GPT-6.3-Astra/10/strategy.py
+GPT-6.3 Astra,11,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,3.0.1,3.0.0,2cc81fc59ec001e9ba67035049cd1c869ef4d04dfd2831a7eab5282184cb8546,../../strategies/GPT-6.3-Astra/11/strategy.py
+GPT-6.3 Astra,12,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,3.0.2,3.0.0,4b6e4b8bcef5f7d1cff1ad3d68f10d7a3cf1de169ea68622264459376425cf08,../../strategies/GPT-6.3-Astra/12/strategy.py
+GPT-6.3 Astra,13,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,3.0.1,3.0.0,c739a9b666256e8fc295a15062a0a29b05b9cdc831e176346aabea5be04d6a68,../../strategies/GPT-6.3-Astra/13/strategy.py
+GPT-6.3 Astra,14,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,3.0.2,3.0.0,539abda318356cfef43526b7d2e3f55290671384b229dd9fb4f5992e770849c0,../../strategies/GPT-6.3-Astra/14/strategy.py
+GPT-6.3 Astra,15,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,4.0.1,4.0.0,4b54e5017c03a66001c1b9c866c944c8b4d37d83a4c961031a03d46a12bd6bd9,../../strategies/GPT-6.3-Astra/15/strategy.py
+GPT-6.3 Astra,16,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,4.0.1,4.0.0,aec22707a5f64b48985d67fcd723dcec82da91b6cfb53fdd8aaee6b32c4b5498,../../strategies/GPT-6.3-Astra/16/strategy.py
+GPT-6.3 Astra,17,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,3.0.1,3.0.0,509b192cec37e7224ede8b46cd2a5a53f5ce36834733c08d62e7e1bafb7f295c,../../strategies/GPT-6.3-Astra/17/strategy.py
+GPT-6.3 Astra,18,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,1,3.0.2,3.0.0,52593515eaecc266cb97f978cb525afc2abbbaadd34d1cdd8c372c16fa48d7e8,../../strategies/GPT-6.3-Astra/18/strategy.py
+GPT-6.3 Astra,19,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,1.0.3,1.0.0,d39769249b01dac1dec5293ddf95c5b1fc19705c5ee8cdbea7c67963574abe34,../../strategies/GPT-6.3-Astra/19/strategy.py
+GPT-6.3 Astra,20,max,Benchmark 服务,未标注,terminus-2 2.0.0,responses,未核实,配置记录,0,1.0.1,1.0.0,317e2ea39f2144f81e37ed4bcd42585ab31d2cfdb8cb6db6fd9e98957f0bc78f,../../strategies/GPT-6.3-Astra/20/strategy.py
+MiniMax M4,01,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,983040→32768（阶梯）,源码核对,0,6.0.1,6.0.0,b26984f5f262a71f35af136f96ba6a7ead036e6905464e0c8a0bf642d1bc5aaf,../../strategies/MiniMax-M4/01/strategy.py
+MiniMax M4,02,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.1.1,4.1.0,027154582a3ea2115cb584edf215655b3b2e4daa9d91682f66e0744b48a0a1c4,../../strategies/MiniMax-M4/02/strategy.py
+MiniMax M4,03,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,4d105c2daa0c1b46f3f95d182e32a6654d8297f1e41541ae48981b9d0de420c3,../../strategies/MiniMax-M4/03/strategy.py
+MiniMax M4,04,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.6.1,dynamic-6,e84b56d8f0d71050c8fd857ab031a4f5898580db9ffab9bd87aafc2248b26f80,../../strategies/MiniMax-M4/04/strategy.py
+MiniMax M4,05,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,596e3a76e8a45b78a3665c6bb487ddd123f6f351c022be4f870db13b0ff38e04,../../strategies/MiniMax-M4/05/strategy.py
+MiniMax M4,06,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.1.1,4.1.0,e5f42f9dded9e8d0cb305cee89b209139ac9d61190d0d68f888980cfc90cf926,../../strategies/MiniMax-M4/06/strategy.py
+MiniMax M4,07,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,ea6a63b9e6c080fb120683bfbf25b6042d5d51ac0775abc28e7af79d01396c40,../../strategies/MiniMax-M4/07/strategy.py
+MiniMax M4,08,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,2.0.1,2.0.0,34d2ea32377806816a47b130ed64672ab1579dccc95a2239812207894c665950,../../strategies/MiniMax-M4/08/strategy.py
+MiniMax M4,09,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,b390a5346222e6301efa42f80041bdfb03d714206136645b6c200e4bdf6631c5,../../strategies/MiniMax-M4/09/strategy.py
+MiniMax M4,10,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,28d6cb858b3b20e9d25679a0b2aa4bd036fdf56f69e9627598cdbec84ceac918,../../strategies/MiniMax-M4/10/strategy.py
+MiniMax M4,11,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,e63d1a43afa641e8baf48666c049f8406b857475d9233842a79fccfc15fc4947,../../strategies/MiniMax-M4/11/strategy.py
+MiniMax M4,12,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,c50a27f7a24d438f7d88959a93e03c73054e1b6777ff6852ce14a26b432d7ed1,../../strategies/MiniMax-M4/12/strategy.py
+MiniMax M4,13,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,fda91d21d3889d3c6501736d1455ce5cb4a65f965056ca00935cfc4870b83666,../../strategies/MiniMax-M4/13/strategy.py
+MiniMax M4,14,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,bf1948c7328a0bbed0cc3fa54e492b6ee270ec479443bdf571386e1a750529f3,../../strategies/MiniMax-M4/14/strategy.py
+MiniMax M4,15,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,f08dd30413579750ed02d08607830ada88503d9df24226f4c220a93aa4a47e16,../../strategies/MiniMax-M4/15/strategy.py
+MiniMax M4,16,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,042fdf0e9ae08217dc686a24c7adc1102e0bb6b76b97879699cf6dcb5c29e554,../../strategies/MiniMax-M4/16/strategy.py
+MiniMax M4,17,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,f7ed18430682ad9f982cc5f602406477117a57a60315148820ae3eb67f71a720,../../strategies/MiniMax-M4/17/strategy.py
+MiniMax M4,18,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,b32927ea76afbcc295f0ecd56670168c51cc28f8d7421703e6fdec6e91e8465c,../../strategies/MiniMax-M4/18/strategy.py
+MiniMax M4,19,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,1.0.3,1.0.0,e8babcf29bd1658300b81272e5441969675aaf23cc32160b1d0c0cd8802bccb2,../../strategies/MiniMax-M4/19/strategy.py
+MiniMax M4,20,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,1.0.1,1.0.0,80fe069435419b15ce9b0892a0135693fb0e3e9cf5167dbc041637e26bf9ce8c,../../strategies/MiniMax-M4/20/strategy.py
+Seed Evolving,01,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,6.0.1,6.0.0,1a998db289cdbd5cd38d28858c5da482dcd9f04558b96991e82c0a6d72d3fd9a,../../strategies/SeedEvolvingMax/01/strategy.py
+Seed Evolving,02,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,4.1.1,4.1.0,81d1d4144ffef954791db0e3f177d3b0f34d8ea4100d101a4328696f7c3056ce,../../strategies/SeedEvolvingMax/02/strategy.py
+Seed Evolving,03,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.1,3.0.0,d77aabe2fb7c92008716d2844ba58da6e20dffd0d507c8e97600008a9d0534eb,../../strategies/SeedEvolvingMax/03/strategy.py
+Seed Evolving,04,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,4.6.1,dynamic-6,6afa030937786f3f521d827be5df2d825d415eec0a711252fc561eb8ad54596a,../../strategies/SeedEvolvingMax/04/strategy.py
+Seed Evolving,05,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,4.0.1,4.0.0,7f787c1d430d465d30d6ab798655fe1efd7be95137baa8f01b36af75782c1815,../../strategies/SeedEvolvingMax/05/strategy.py
+Seed Evolving,06,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,4.1.1,4.1.0,35de19ff3ab12eeb81ab20ae3ee8e800724b70e909b7c35461b2ea4871d34eeb,../../strategies/SeedEvolvingMax/06/strategy.py
+Seed Evolving,07,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,4.0.1,4.0.0,401abd2d5146fdb49516375388d5f273eb958706c0e63f0daa76cb0ae412ac3c,../../strategies/SeedEvolvingMax/07/strategy.py
+Seed Evolving,08,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,2.0.1,2.0.0,3ade57fe5da2b4efacc95d874c4670310f963a7bae446d921fd6d0498fe533ef,../../strategies/SeedEvolvingMax/08/strategy.py
+Seed Evolving,09,max,Benchmark 服务,是,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.1,3.0.0,5a9a82f93d99eb8d09edfb5131dd2a3a09992a16580be045e7000ac26edf0119,../../strategies/SeedEvolvingMax/09/strategy.py
+Seed Evolving,10,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.2,3.0.0,8965a4993ad4e5995069e22c5343ce55daedf81bda364af5979e1f2936b45584,../../strategies/SeedEvolvingMax/10/strategy.py
+Seed Evolving,11,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.1,3.0.0,4f5ac3b4d2cd0925ffb90235e6788ea84e00af31f0c7793d6f49019081ba0b73,../../strategies/SeedEvolvingMax/11/strategy.py
+Seed Evolving,12,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.2,3.0.0,01286e1509ba8c2558b393cd3bbc063afa8c041b3b6f471c04288aeffcbe5269,../../strategies/SeedEvolvingMax/12/strategy.py
+Seed Evolving,13,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.1,3.0.0,04b419c0ab8d570b9124a8e51e4b7ddc530571d04b71de2d489028deed32ea82,../../strategies/SeedEvolvingMax/13/strategy.py
+Seed Evolving,14,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.2,3.0.0,d125f3addd758953a111685a17c1cd58315fb18e9a9c735c4e1dc1effca245ce,../../strategies/SeedEvolvingMax/14/strategy.py
+Seed Evolving,15,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,4.0.1,4.0.0,7576108bb836f235209ad0161224b9773e173782bc6f21650e41b18c718d87b2,../../strategies/SeedEvolvingMax/15/strategy.py
+Seed Evolving,16,max,Benchmark 服务,是,terminus-2 2.0.0,responses,262144,源码核对,0,4.0.1,4.0.0,94cf53b9dc3f35076170e7f29907584d5bf7ea79e4c36abc89ebed80c29e8629,../../strategies/SeedEvolvingMax/16/strategy.py
+Seed Evolving,17,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.1,3.0.0,54be0d5ca9aeab4f41e90bebcceff61eaf570717b86a6a1d9ec705ad233aa852,../../strategies/SeedEvolvingMax/17/strategy.py
+Seed Evolving,18,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,3.0.2,3.0.0,02d9e723bf31e0c38a57cc240cd11c6d842d723e4188bdc1cd71391951ff8458,../../strategies/SeedEvolvingMax/18/strategy.py
+Seed Evolving,19,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,1.0.3,1.0.0,258fbd6652e702b3d54244b07a966fefb898dbd19e0cdba4ad85379292da20e4,../../strategies/SeedEvolvingMax/19/strategy.py
+Seed Evolving,20,max,Benchmark 服务,否,terminus-2 2.0.0,responses,262144,源码核对,0,1.0.1,1.0.0,6285061951369066aeee9a5d07441049a1986337aa0bb3ce8b98797bbad76f65,../../strategies/SeedEvolvingMax/20/strategy.py
+Qwen 4 Max,01,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,1,6.0.1,6.0.0,84cd705e7fa6a4a203b595addc034f724e7081d756c5f8bb3f2390712d0783bc,../../strategies/Qwen-4-Max/01/strategy.py
+Qwen 4 Max,02,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.1.1,4.1.0,cc5a18cc7958240e1b3630e22eb352d2566da0604e2221b92df85db78bc4ced9,../../strategies/Qwen-4-Max/02/strategy.py
+Qwen 4 Max,03,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,885765a9c417d03a32f3d98d52cedf531d5af9695c28b42da825c83e03be3386,../../strategies/Qwen-4-Max/03/strategy.py
+Qwen 4 Max,04,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.6.1,dynamic-6,82baca4069eab0e7e665f290be24febabaa6bcc95cddfd09c8799b0d00248fd8,../../strategies/Qwen-4-Max/04/strategy.py
+Qwen 4 Max,05,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,5324ac421067b52152d57b09050642b60e0748728ed377e5fd5ab46a40848e34,../../strategies/Qwen-4-Max/05/strategy.py
+Qwen 4 Max,06,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.1.1,4.1.0,5ffb20b7b457b7d37e3dfebd5041a99399c41ae1f88b85a31acce60db0a61575,../../strategies/Qwen-4-Max/06/strategy.py
+Qwen 4 Max,07,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,f5945765f39b72c73607e8aa540bce76dc04f0d4d95821479bdf6c768df8f644,../../strategies/Qwen-4-Max/07/strategy.py
+Qwen 4 Max,08,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,2.0.1,2.0.0,608814eb9a4390b446e8f598100b214dcdc73c62b5d17f1662a5e95844b95900,../../strategies/Qwen-4-Max/08/strategy.py
+Qwen 4 Max,09,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,609ba09c08071081566fdbdeed21e8918a40cc437cb97bca82cedb7191136e8b,../../strategies/Qwen-4-Max/09/strategy.py
+Qwen 4 Max,10,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,3c057d3e18ce02cbf020629815ecf21ac1ffdf556c040d7fb529e7bb414ec234,../../strategies/Qwen-4-Max/10/strategy.py
+Qwen 4 Max,11,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,78288ce9bbfad291c86c35fa4b9b1ed2c9daadc061e9cdafeb4792f9c142f083,../../strategies/Qwen-4-Max/11/strategy.py
+Qwen 4 Max,12,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,5f47ef2dbd902950e08670b78f39b3c36fef612000c38f5f3f21054ae59adf76,../../strategies/Qwen-4-Max/12/strategy.py
+Qwen 4 Max,13,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,327052f0980da3b96eeb1d3c670299d88dddf56378137b8318b7cf99d648b59d,../../strategies/Qwen-4-Max/13/strategy.py
+Qwen 4 Max,14,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,94a5c5b0f5c9b9f86f7cb050d6ad99d9f0f6bbad2527c62b36b088773c7199f9,../../strategies/Qwen-4-Max/14/strategy.py
+Qwen 4 Max,15,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,d55f3519383b7c2c26f9bcc04b302a1324acefec0f30a2d3eb350be6ef7bf216,../../strategies/Qwen-4-Max/15/strategy.py
+Qwen 4 Max,16,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,4.0.1,4.0.0,d68697a9bba7337bea90d8ad31e70c8a36a5facad3c41b767a50e130519d89ae,../../strategies/Qwen-4-Max/16/strategy.py
+Qwen 4 Max,17,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.1,3.0.0,f6ca5827dda59eadda99af10a59bb5f44c3bb3f68ca89a6c60e306809455028a,../../strategies/Qwen-4-Max/17/strategy.py
+Qwen 4 Max,18,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,3.0.2,3.0.0,6a23850244dce30d46653a49c3fd2ca5efbd62b963baf66d801a7ef5f77239a1,../../strategies/Qwen-4-Max/18/strategy.py
+Qwen 4 Max,19,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,1.0.3,1.0.0,8f2c233b4499ba50030e70535eb22389d7dc910384702438e258df7572cba1cb,../../strategies/Qwen-4-Max/19/strategy.py
+Qwen 4 Max,20,xhigh,Benchmark 服务,未标注,terminus-2 2.0.0,chat,262144,源码核对,0,1.0.1,1.0.0,9a32b3a1973237d241163f1312b78e5f670c7603f0b7ac719940c8500d7eebc3,../../strategies/Qwen-4-Max/20/strategy.py
+Gemini 4 Carbon,01,high,本地 Harbor,未标注,terminus-2 2.0.0,chat,1048576,请求日志,1,6.0.1,6.0.0,35f9f4f8d692b80a05d87114e131d4090b7a460f5bb0f2511431cce59774a414,../../strategies/Gemini-4-Carbon/01/strategy.py
+Gemini 4 Carbon,02,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.1.1,4.1.0,7b471f51d3a0ad75d1c2cc9eed59845c001c2724ef6b4ced87477298c0de7b36,../../strategies/Gemini-4-Carbon/02/strategy.py
+Gemini 4 Carbon,03,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.1,3.0.0,efdf8ba1564aa0d9aca5c15e9e6c18b742f12d26826a854e8c615356e54b4853,../../strategies/Gemini-4-Carbon/03/strategy.py
+Gemini 4 Carbon,04,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.6.1,dynamic-6,6cae864ac469dfa79abda851dcbc7e5c2d533262b8d4c625ded3d3db8c22046d,../../strategies/Gemini-4-Carbon/04/strategy.py
+Gemini 4 Carbon,05,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.0.1,4.0.0,278f1a54bede605376f94eb46601afa2d1cbcdfcf58a5d5cc1abe4002ad521ec,../../strategies/Gemini-4-Carbon/05/strategy.py
+Gemini 4 Carbon,06,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.1.1,4.1.0,b8e771a9ac6a36870430005ecf0e71409a863e6846964651a2c96f91842a41be,../../strategies/Gemini-4-Carbon/06/strategy.py
+Gemini 4 Carbon,07,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.0.1,4.0.0,d639c05a7004bdfa421ff9213025cb514bee89e0c2e21e09e9be49bd2a9a7519,../../strategies/Gemini-4-Carbon/07/strategy.py
+Gemini 4 Carbon,08,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,2.0.1,2.0.0,27e60a1ce6ba21ccf9d6df96d86bbd024acf4ea869a00e2a8c4261f1a3687e3b,../../strategies/Gemini-4-Carbon/08/strategy.py
+Gemini 4 Carbon,09,high,Benchmark 服务,是,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.1,3.0.0,595840194d65983a3350df55794fe3cb209bb8d2e7fd9ac5b18fe80bd95fcbfb,../../strategies/Gemini-4-Carbon/09/strategy.py
+Gemini 4 Carbon,10,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.2,3.0.0,73c6698e91593b24830afb1b5bb9ddd496f3b94265f9d625f3e9e0871c265d5b,../../strategies/Gemini-4-Carbon/10/strategy.py
+Gemini 4 Carbon,11,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.1,3.0.0,9af9aacc651dcf9973ed935f870829491c56057e5df4e18527fb6d91e700acfa,../../strategies/Gemini-4-Carbon/11/strategy.py
+Gemini 4 Carbon,12,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.2,3.0.0,eedecb8d4c5b28e4df9de57bb24326877f5a826c9860379f9ae82e44c8cb844b,../../strategies/Gemini-4-Carbon/12/strategy.py
+Gemini 4 Carbon,13,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.1,3.0.0,171230bc4b77d9770e3342e3a050898ea2dfb51aecc22bd093512c39a1e50f35,../../strategies/Gemini-4-Carbon/13/strategy.py
+Gemini 4 Carbon,14,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.2,3.0.0,8529828cbcae54b0686926c66032f25583699ad59d25356d0c91ce2c2a475646,../../strategies/Gemini-4-Carbon/14/strategy.py
+Gemini 4 Carbon,15,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.0.1,4.0.0,5883ec5a8ada05bd95bdc44d34aca38cd5b0ff9f4e7e3db024e32578236c431c,../../strategies/Gemini-4-Carbon/15/strategy.py
+Gemini 4 Carbon,16,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,4.0.1,4.0.0,17a2dc04bfbbcbff2a3836638584defb6e9f0647f2ad82f8226e87c008515beb,../../strategies/Gemini-4-Carbon/16/strategy.py
+Gemini 4 Carbon,17,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.1,3.0.0,ecb983827e060552562e244f2ba4b1c036f0ef7dc93893fde85246bfc6fee623,../../strategies/Gemini-4-Carbon/17/strategy.py
+Gemini 4 Carbon,18,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,3.0.2,3.0.0,c8321e4d04660ecb8a3355d72f9d9c233e8aef1127d4958b3bfa260d01223699,../../strategies/Gemini-4-Carbon/18/strategy.py
+Gemini 4 Carbon,19,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,0,1.0.3,1.0.0,2f63bafcfb67a1d90e8a333468686fc743680b85b9bf8d7c9921a55656e8fcb3,../../strategies/Gemini-4-Carbon/19/strategy.py
+Gemini 4 Carbon,20,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,1048576,源码核对,1,1.0.1,1.0.0,94446925f9010f884b8bd3b840abd192cc2a4deee0a7b044e65b2fb463a5e841,../../strategies/Gemini-4-Carbon/20/strategy.py
+HY 4,01,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,6.0.1,6.0.0,02aabdf5088105d9070c3909492d4bf360629cc35dd628fa99083103b0b4454b,../../strategies/HY-4/01/strategy.py
+HY 4,02,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.1.1,4.1.0,df7ed3b931c021c7cdb42a8b8df9fa97d51d24f7c24c2ca6f6b8706cb12aaad6,../../strategies/HY-4/02/strategy.py
+HY 4,03,high,Benchmark 服务,是,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.1,3.0.0,48f2f8af98add639f6a131bc4c8d73764d565d9f840ec50f8f4d329614ae28ec,../../strategies/HY-4/03/strategy.py
+HY 4,04,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.6.1,dynamic-6,6e02fcd84734333b8df19d2fbdd78c51ec78e150ea40bc5bc5dbcbd7cc50285b,../../strategies/HY-4/04/strategy.py
+HY 4,05,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.0.1,4.0.0,23a15f052bcce8a2d84b7e774214f2b97c4e30c798c746e02d632e689c60d628,../../strategies/HY-4/05/strategy.py
+HY 4,06,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.1.1,4.1.0,4643149c3492ee52ceae1c64f6c25844efe7a0895056bb415544a10c91ccdf0c,../../strategies/HY-4/06/strategy.py
+HY 4,07,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.0.1,4.0.0,310f42b95164591d7937df841f2d8a2db7cccbe07437ace8678e1ece3662cb0a,../../strategies/HY-4/07/strategy.py
+HY 4,08,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,2.0.1,2.0.0,4d430b2ed0d9f6ed088ee66e559dba71710761cef273c33ab6745caef6ea8b70,../../strategies/HY-4/08/strategy.py
+HY 4,09,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.1,3.0.0,e9b062bf470fa7e95554378eff6d9bb1bb80f785affc25fee65e2d8aa950ff79,../../strategies/HY-4/09/strategy.py
+HY 4,10,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.2,3.0.0,128f3ff5e42fe041012889cb0de338c76412928ac00765e21e5353ee4bf9180a,../../strategies/HY-4/10/strategy.py
+HY 4,11,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.1,3.0.0,5a852ae7ecb854215a0665b9695fea8db92500d2890ebf36e6fb1b4bc4bc5632,../../strategies/HY-4/11/strategy.py
+HY 4,12,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.2,3.0.0,74b0da810dec8020b4f6aae3f1bee6f81ece68adda162dfb2141ebbc2c4eb25d,../../strategies/HY-4/12/strategy.py
+HY 4,13,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.1,3.0.0,08d3cbba15949793fa7462ddb74b7c47c2891ffd198d8d97896e333317d5d450,../../strategies/HY-4/13/strategy.py
+HY 4,14,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.2,3.0.0,4a5cb61361cd5c4bedc2295a5fa9ef508b69dc2d3a87e96441aadb8faeb6a59d,../../strategies/HY-4/14/strategy.py
+HY 4,15,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.0.1,4.0.0,838a18936d7425ff61599654ff19d56cb1dc402073b7e8f4152abd36ebe8990c,../../strategies/HY-4/15/strategy.py
+HY 4,16,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,4.0.1,4.0.0,545ec40150afb4ef0699a973c7b7329a4ee871dc977b8bf7e67bd74a908569de,../../strategies/HY-4/16/strategy.py
+HY 4,17,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.1,3.0.0,076876468f055df024fd8f9e50365cebda3f6dbc3752108d428078c2829d73fd,../../strategies/HY-4/17/strategy.py
+HY 4,18,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,3.0.2,3.0.0,bcdfd9ab2612808fedf83f5f351215b8578b3c18d5bff6ad57e66d4e36bfa44d,../../strategies/HY-4/18/strategy.py
+HY 4,19,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,1.0.3,1.0.0,d69dfb9d2f2d0183aa538153c5518168ad322578b309021c568c00602f323afa,../../strategies/HY-4/19/strategy.py
+HY 4,20,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,65536,源码核对,0,1.0.1,1.0.0,8198f9458ce26085e75884bf3f1cb923bd528173ca180c7ede89293e2b348394,../../strategies/HY-4/20/strategy.py
+GLM-5.4,01,max,本地 Harbor,未标注,terminus-2 2.0.0,chat,131072,请求日志,0,6.0.1,6.0.0,2bd5dfedf528afec862bfbdfe7bf50fc96ce6229807f4d24f99430c48d72ed82,../../strategies/GLM-5.4/01/strategy.py
+GLM-5.4,02,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.1.1,4.1.0,01bbff36a88b5cdce9123aeedd449030b373437594d19e4d16f64e4675c916cf,../../strategies/GLM-5.4/02/strategy.py
+GLM-5.4,03,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,5192c137dc6a8c826e17f0235d83f83b1924cd73dabc448e681586f35af1a8c2,../../strategies/GLM-5.4/03/strategy.py
+GLM-5.4,04,max,Benchmark 服务,是,terminus-2 2.0.0,chat,131072,源码核对,0,4.6.1,dynamic-6,7b7472d6eb86a61b45d8d2cb4259c0da5a43e05271c4bee1a61bb66868ac7b55,../../strategies/GLM-5.4/04/strategy.py
+GLM-5.4,05,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,16dcd4877b5cd499fe3c474a771f04b3686e3ab3deea32a4fd09fee695bb0ab3,../../strategies/GLM-5.4/05/strategy.py
+GLM-5.4,06,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.1.1,4.1.0,5744f1c0e65b6294cfd40f45dae7a50f054ef013798033f7ed41bb71c93d6ba5,../../strategies/GLM-5.4/06/strategy.py
+GLM-5.4,07,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,e078f672c0c2e043ce0e4056cece5f0e8f09fd34aad4972a6dbcf092edd0a7a9,../../strategies/GLM-5.4/07/strategy.py
+GLM-5.4,08,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,2.0.1,2.0.0,e3086731f55017a02640e5a453cc08bde015ee30c6652310cb8f0f41451541c2,../../strategies/GLM-5.4/08/strategy.py
+GLM-5.4,09,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,3aa58d39af94b14e6d102aa2505555405a5b38db5d633c0cab4dc2171f90488f,../../strategies/GLM-5.4/09/strategy.py
+GLM-5.4,10,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,3312af69ef151c2f7f2592155971248cb3cae8849320a5f70ea2bce9abd827b4,../../strategies/GLM-5.4/10/strategy.py
+GLM-5.4,11,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,cca8ca4d16ab53bb23f936c72fc4dbde56bd320500c63a7fc98da8d275d99aaf,../../strategies/GLM-5.4/11/strategy.py
+GLM-5.4,12,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,51f1a17a2c1bc3a0a3b345b2f7075655355413d9a885e523c43c48d7815d2764,../../strategies/GLM-5.4/12/strategy.py
+GLM-5.4,13,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,66fb2161f8a80c6a5ba5497f3d79596a3d59555239c4e0447cd729d30f9218fb,../../strategies/GLM-5.4/13/strategy.py
+GLM-5.4,14,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,2178b31bcb83f50a47fdf4bfc40a1a47a852b70ef765d01870d65284fe28ad94,../../strategies/GLM-5.4/14/strategy.py
+GLM-5.4,15,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,37a9a88a86141d8fe046f339639be24ae0423c7ca9e5390fcd5b8b976adde0bf,../../strategies/GLM-5.4/15/strategy.py
+GLM-5.4,16,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,c3c96c74662458c43b3702756ba9d9efbf13b1a4fa88899f9c278c17fd24c631,../../strategies/GLM-5.4/16/strategy.py
+GLM-5.4,17,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,144a3c3186784a83c1913435278c41c17951b939d3764a1a290d50ce11a7cc1a,../../strategies/GLM-5.4/17/strategy.py
+GLM-5.4,18,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,aaf1459dfa8f6fdb39a0a448441b48b7c55673abcbda9d7e72f69737fa4a036e,../../strategies/GLM-5.4/18/strategy.py
+GLM-5.4,19,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,1.0.3,1.0.0,d7c50f82ceaa85e0569dad95ad7e43c626cc689fe17fad5111e77fa00c485168,../../strategies/GLM-5.4/19/strategy.py
+GLM-5.4,20,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,1.0.1,1.0.0,b939da6a2903c12c7fb3ac20c9a007bfee20ae685943db3491e03398553786e9,../../strategies/GLM-5.4/20/strategy.py
+DeepSeek V4.1 Flash,01,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,6.0.1,6.0.0,b39ff9e5a72f076b36cd6436f35317386e649df2d9902d0d17b4f71dbd809854,../../strategies/DeepSeek-V4.1-Flash/01/strategy.py
+DeepSeek V4.1 Flash,02,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.1.1,4.1.0,c4fb745fb3bb29a1fc251ec4d8b81a95223e9ea3a90749a0c02b131e2490261f,../../strategies/DeepSeek-V4.1-Flash/02/strategy.py
+DeepSeek V4.1 Flash,03,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.1,3.0.0,980761ef025baaae8fa0c6422b1c80dcac38fc35167786dd3a4a0a9e5209f53e,../../strategies/DeepSeek-V4.1-Flash/03/strategy.py
+DeepSeek V4.1 Flash,04,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.6.1,dynamic-6,8b7d2f239f7be90487d98ff7a425b6127bba34ab2fbc178c69e238f96310ba08,../../strategies/DeepSeek-V4.1-Flash/04/strategy.py
+DeepSeek V4.1 Flash,05,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.0.1,4.0.0,18a72445aa10640d1f4a6dbda5e4caf2d0f3ca4981c12618f6208eb6171d182d,../../strategies/DeepSeek-V4.1-Flash/05/strategy.py
+DeepSeek V4.1 Flash,06,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.1.1,4.1.0,224df4410ba540bfa8862bdcc6e9b7df8badb7173147f5f437b8d07ff326fbb2,../../strategies/DeepSeek-V4.1-Flash/06/strategy.py
+DeepSeek V4.1 Flash,07,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.0.1,4.0.0,836f5973770666fcde5e566b42455e9736d12368670018b3efe279db4b3d18f0,../../strategies/DeepSeek-V4.1-Flash/07/strategy.py
+DeepSeek V4.1 Flash,08,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,2.0.1,2.0.0,0fec329929affa062b49f0489cdab9d81b8eec261517eb505c1d7c89a56d1a33,../../strategies/DeepSeek-V4.1-Flash/08/strategy.py
+DeepSeek V4.1 Flash,09,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.1,3.0.0,edaeb180c1ae20af7ec1628735a65603a4f28b161dfd24772d1e6117273a212a,../../strategies/DeepSeek-V4.1-Flash/09/strategy.py
+DeepSeek V4.1 Flash,10,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.2,3.0.0,47f3e592a956a7eb0fc16f365c80908669d7f0bae5bb3dbeb757730619e0fc8b,../../strategies/DeepSeek-V4.1-Flash/10/strategy.py
+DeepSeek V4.1 Flash,11,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.1,3.0.0,4f6a2300dfca93b78dbd22c1a2e82d1e33e9bb657327a1875cb8afb72f871f66,../../strategies/DeepSeek-V4.1-Flash/11/strategy.py
+DeepSeek V4.1 Flash,12,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.2,3.0.0,bf07ea27be2a29b30523933b964a515e322928c77e8ca7cfb1f11c4a624c2d3e,../../strategies/DeepSeek-V4.1-Flash/12/strategy.py
+DeepSeek V4.1 Flash,13,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.1,3.0.0,4dbb9df503be114b07425dae52dd45e53134b662b533e68aa6491c5ff8f87553,../../strategies/DeepSeek-V4.1-Flash/13/strategy.py
+DeepSeek V4.1 Flash,14,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.2,3.0.0,0bc7478799322c12eef5a1a2f238c9cceba6facedb38f80c661dc4f1a2afcd50,../../strategies/DeepSeek-V4.1-Flash/14/strategy.py
+DeepSeek V4.1 Flash,15,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.0.1,4.0.0,54678779a5f97ebde52531bdfd3b720be9f822c1fb7d4e9ba655a6164054abd6,../../strategies/DeepSeek-V4.1-Flash/15/strategy.py
+DeepSeek V4.1 Flash,16,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,4.0.1,4.0.0,ca160cdbbe26614bbe150d06ad3926f636272d8515bf9857222c26a25d32bb1c,../../strategies/DeepSeek-V4.1-Flash/16/strategy.py
+DeepSeek V4.1 Flash,17,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.1,3.0.0,665dc44770fb6299c03b9292f174611c6000fbf0eeb3cd014b9dc802f02a1d43,../../strategies/DeepSeek-V4.1-Flash/17/strategy.py
+DeepSeek V4.1 Flash,18,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,3.0.2,3.0.0,10426af752e5e98d5462ee74d803746f9f8cbce1b829e81c63d091786bbea1c7,../../strategies/DeepSeek-V4.1-Flash/18/strategy.py
+DeepSeek V4.1 Flash,19,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,1.0.3,1.0.0,f963a915656c410c8cccd8f412cf5678d0d144b21205ba5a2b0e7c71995c19ad,../../strategies/DeepSeek-V4.1-Flash/19/strategy.py
+DeepSeek V4.1 Flash,20,max,Benchmark 服务,是,terminus-2 2.0.0,responses,393216,源码核对,0,1.0.1,1.0.0,9c6b351665bac7bbebcce150965c6da3610ce873711d1860f0f35bc3f0ee41d9,../../strategies/DeepSeek-V4.1-Flash/20/strategy.py
+Claude Fable 5.2,01,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,未核实,配置记录,0,6.0.1,6.0.0,52f01a16f273bea82f3700700c88c6e711be84bea5e23a3857fb50177bee50ec,../../strategies/Claude-Fable-5.2/01/strategy.py
+Claude Fable 5.2,02,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.1.1,4.1.0,35db6deb52e66a4c8f1909f225454fa71afeec59c6857f224f53f9d6ee61f187,../../strategies/Claude-Fable-5.2/02/strategy.py
+Claude Fable 5.2,03,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,d81295542b451253cd99514844ecb2999e4257495178f532344d2bf1d5c3226e,../../strategies/Claude-Fable-5.2/03/strategy.py
+Claude Fable 5.2,04,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.6.1,dynamic-6,0750d5e8043eee2558597cd36193efe56e311f2bda926a8f994c325d7f997e59,../../strategies/Claude-Fable-5.2/04/strategy.py
+Claude Fable 5.2,05,max,Benchmark 服务,是,terminus-2 2.0.0,chat,128000,源码核对,0,4.0.1,4.0.0,689e7fa684c02bb28681bc825ac830f934d11fe4dd17e57d1154f87e65574a3a,../../strategies/Claude-Fable-5.2/05/strategy.py
+Claude Fable 5.2,06,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.1.1,4.1.0,ce868453cee7847be40a27ac58e7cf645ea3c984660eb1be8523203dbd86cacf,../../strategies/Claude-Fable-5.2/06/strategy.py
+Claude Fable 5.2,07,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.0.1,4.0.0,60164ccea7d7023457bef40a5b954873b1ded45813429c179f3e40b830ce9930,../../strategies/Claude-Fable-5.2/07/strategy.py
+Claude Fable 5.2,08,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,2.0.1,2.0.0,98656d96f34cfbd4ea0a10883dd1ba569dcc5859eb3199adc8eb6ab6622566dd,../../strategies/Claude-Fable-5.2/08/strategy.py
+Claude Fable 5.2,09,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,a86ec2f10f0da95bee4080e5d1ad181075f9ba69cb8c3f5e887a89247935c7eb,../../strategies/Claude-Fable-5.2/09/strategy.py
+Claude Fable 5.2,10,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,未核实,配置记录,0,3.0.2,3.0.0,902fc1c926e055e167e6cd8b9710a8770a720e489fda2285cc5ddde1f2c5dffc,../../strategies/Claude-Fable-5.2/10/strategy.py
+Claude Fable 5.2,11,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,20321aaebbc050a4f7416bee998b9ad6d16b3de5fa192dbbe220831d8fecdec8,../../strategies/Claude-Fable-5.2/11/strategy.py
+Claude Fable 5.2,12,max,Benchmark 服务,是,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,bd519b936f20e1138ff73917c9903a47ce20b02bb237141b8534a7e353a87096,../../strategies/Claude-Fable-5.2/12/strategy.py
+Claude Fable 5.2,13,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,未核实,配置记录,1,3.0.1,3.0.0,cc819f648d4611b2429534494ddb02f6d808df321c426b3986b1e4a49610b931,../../strategies/Claude-Fable-5.2/13/strategy.py
+Claude Fable 5.2,14,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,a39e37b20f9e64db6246e8bfd9157801a92956081ca2ecfc19d69e8372841d41,../../strategies/Claude-Fable-5.2/14/strategy.py
+Claude Fable 5.2,15,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,未核实,配置记录,1,4.0.1,4.0.0,56410a9882a299cece11674fe3cb76e36b7fa402c58ce37b60a7776bd9b2d783,../../strategies/Claude-Fable-5.2/15/strategy.py
+Claude Fable 5.2,16,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.0.1,4.0.0,095fe94844e9fa70d20e54988c8442101c871587a32c2ce6b4753876337e00c7,../../strategies/Claude-Fable-5.2/16/strategy.py
+Claude Fable 5.2,17,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,1154b168a3d9011276872891f512de955bf6757441c90c6e3c9aff47c8c986df,../../strategies/Claude-Fable-5.2/17/strategy.py
+Claude Fable 5.2,18,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,5eac567c577ab6f2ceb956599df0b6791ab1d906908cbaf2569d9c104274e02c,../../strategies/Claude-Fable-5.2/18/strategy.py
+Claude Fable 5.2,19,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,1.0.3,1.0.0,d334ab65d5133b6cb04365b54ac4e67034a3d31549464790a11edd0bcf560b77,../../strategies/Claude-Fable-5.2/19/strategy.py
+Claude Fable 5.2,20,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,1.0.1,1.0.0,f75613e39853adddde7862d6d7065315bc184d5aada6f9e6afe77f36f907ed2a,../../strategies/Claude-Fable-5.2/20/strategy.py
+Claude Opus 5.6,01,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,6.0.1,6.0.0,7c7c4d60b27c28f3752ed0717c99678e072abf2697cb897a1fd1ac815aa52fad,../../strategies/Claude-Opus-5.6/01/strategy.py
+Claude Opus 5.6,02,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.1.1,4.1.0,ef0ca018dc61f2ae588cc867b3d7ef8f453bcfac384bccd3d74d3fff5c66adaf,../../strategies/Claude-Opus-5.6/02/strategy.py
+Claude Opus 5.6,03,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,c1a7fb8a15e689b7bfac2c8f4b0514f2a41dddc552f76bcce45b8784b912bf74,../../strategies/Claude-Opus-5.6/03/strategy.py
+Claude Opus 5.6,04,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.6.1,dynamic-6,3c6c90b4f572e5a3d18598314d91ab7003ab546a17057cbe8212c7e74e165599,../../strategies/Claude-Opus-5.6/04/strategy.py
+Claude Opus 5.6,05,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.0.1,4.0.0,0e7a3cc4e51a35d5bf7d6e2180dd8ddc9f10332f430cfdebf939854da3a0ac90,../../strategies/Claude-Opus-5.6/05/strategy.py
+Claude Opus 5.6,06,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,4.1.1,4.1.0,bcd5bf4355cb7b1a28c2fcf31ae6f359bfc62a97bc3fdeeda1389417125a6af0,../../strategies/Claude-Opus-5.6/06/strategy.py
+Claude Opus 5.6,07,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,4.0.1,4.0.0,44e3282bd4c4e8c004b8619b98d23e1c8032d96e3dbcbd7a0ff87497e6bc12ee,../../strategies/Claude-Opus-5.6/07/strategy.py
+Claude Opus 5.6,08,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,2.0.1,2.0.0,0834b8ecd0a528e9c52efb8b38070eae2258a2b7062ea67ce815d0d80f2833e6,../../strategies/Claude-Opus-5.6/08/strategy.py
+Claude Opus 5.6,09,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,3.0.1,3.0.0,1af022b6c00d56bf0f25446b7ff515ab3927f71db9245e856a31e89d6ccee173,../../strategies/Claude-Opus-5.6/09/strategy.py
+Claude Opus 5.6,10,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,a5841c596b492ce31e54b197b22b5c66264dde8a6a4e6eee8d6299057d3d911c,../../strategies/Claude-Opus-5.6/10/strategy.py
+Claude Opus 5.6,11,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,1ba8b100d000341b584c13ee0bbc4c839807a98020a7c9d110d043492ca31aba,../../strategies/Claude-Opus-5.6/11/strategy.py
+Claude Opus 5.6,12,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,a72ef551a1ce909ea66ce99f5e9ef0f181d5b70c0e422486ed3612acc146961a,../../strategies/Claude-Opus-5.6/12/strategy.py
+Claude Opus 5.6,13,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.1,3.0.0,cc9b92c6cff39f6e7f7823bf5e30e08b75b50d1cc7258bbb1ee82a03e5b3e797,../../strategies/Claude-Opus-5.6/13/strategy.py
+Claude Opus 5.6,14,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,ac20b292788c03c9c81b9a6693160fb9dc54a984dfc050626c255cfd427dc739,../../strategies/Claude-Opus-5.6/14/strategy.py
+Claude Opus 5.6,15,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,4.0.1,4.0.0,39217cc73b9413bc09fdf27885f283d84f8762f289ab05d056cd12ed4340b473,../../strategies/Claude-Opus-5.6/15/strategy.py
+Claude Opus 5.6,16,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,4.0.1,4.0.0,0be7d654c17040f96e33109e293bcee7d4b41a48c59d532a27f2584088fab4c6,../../strategies/Claude-Opus-5.6/16/strategy.py
+Claude Opus 5.6,17,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,3.0.1,3.0.0,d13a8ef9f78401625a340794088a2584632443400900447c0a4435611ec9c793,../../strategies/Claude-Opus-5.6/17/strategy.py
+Claude Opus 5.6,18,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,3.0.2,3.0.0,7e3531237bf19ba0d49cc897b7518e6161a2d7a86c9cdd5273384f6ac27460a7,../../strategies/Claude-Opus-5.6/18/strategy.py
+Claude Opus 5.6,19,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,0,1.0.3,1.0.0,8b2feac8a5f4927b411fc6466702b6221e3b28d72164237bc4feeaea6f413061,../../strategies/Claude-Opus-5.6/19/strategy.py
+Claude Opus 5.6,20,max,Benchmark 服务,未标注,terminus-2 2.0.0,chat,128000,源码核对,1,1.0.1,1.0.0,de40f924f17a65c144d3cad27ad89e3d5465b8e2f8eb3ce2977ae4160d1d6067,../../strategies/Claude-Opus-5.6/20/strategy.py
+Kimi K3.1 Pro,01,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,6.0.1,6.0.0,fda2af4132366dd68d19a4f245369c614f976451b6da31589aca624d61f7d84f,../../strategies/Kimi-K3.1-Pro/01/strategy.py
+Kimi K3.1 Pro,02,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.1.1,4.1.0,d73cd24679cb9021e9052cad46ca7dc7b706e9d4111238baf7034abfe3ff9a94,../../strategies/Kimi-K3.1-Pro/02/strategy.py
+Kimi K3.1 Pro,03,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,07fdb68df2eec6ab780cd38eb62fbe9ea138107b2fc965f16b3978fc33a6dc72,../../strategies/Kimi-K3.1-Pro/03/strategy.py
+Kimi K3.1 Pro,04,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.6.1,dynamic-6,d221097ee29417ad84b48a9acc879c15513f8b141136c18ac020eedd136ddf81,../../strategies/Kimi-K3.1-Pro/04/strategy.py
+Kimi K3.1 Pro,05,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,310d2bb00a3fbe8b0ee0a1af7cbbf5d861cb55927592589a82a63ed547d82eb9,../../strategies/Kimi-K3.1-Pro/05/strategy.py
+Kimi K3.1 Pro,06,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.1.1,4.1.0,6201c1486a4b527c850847ef011b3a09ea31b4e6c8f689df4f4e756f0d9d3a10,../../strategies/Kimi-K3.1-Pro/06/strategy.py
+Kimi K3.1 Pro,07,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,1d3fd1a1061bce420a749c558c691018a22f0a0b5d4762f6ed129a02c3aa2a7a,../../strategies/Kimi-K3.1-Pro/07/strategy.py
+Kimi K3.1 Pro,08,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,2.0.1,2.0.0,6c5bda6fd612f89af3f1bd23c162a16f9b25d7f85642a6fdf489ac99e729b42a,../../strategies/Kimi-K3.1-Pro/08/strategy.py
+Kimi K3.1 Pro,09,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,c3ec9aeb3fde2d4a3e7f688d26808758cdc8551a2f18362d59167662133cc7dc,../../strategies/Kimi-K3.1-Pro/09/strategy.py
+Kimi K3.1 Pro,10,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,655acddb69de5501d919f5fc7f9efbab711731472e87cf1f86e48a54e5eb8274,../../strategies/Kimi-K3.1-Pro/10/strategy.py
+Kimi K3.1 Pro,11,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,c991f0c7a4d742e4c834172d7cf907bee1b666c7d1daa9894e0c4d25fb43746c,../../strategies/Kimi-K3.1-Pro/11/strategy.py
+Kimi K3.1 Pro,12,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,a0b9a90a011b1cabeb2249cc3e558fc8a747fe435afc2294559485636ed469a0,../../strategies/Kimi-K3.1-Pro/12/strategy.py
+Kimi K3.1 Pro,13,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,10e1dc6d5ba07769bad898a8e3bb806d2ea627efcdaad574cf9ad21d5a17082b,../../strategies/Kimi-K3.1-Pro/13/strategy.py
+Kimi K3.1 Pro,14,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,b709748e8b46931a1d024e3056c00c32386729cfc8ae7d9ea89f6e689751905f,../../strategies/Kimi-K3.1-Pro/14/strategy.py
+Kimi K3.1 Pro,15,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,07f9adb5d1b99d3be3ebacf9293b8fc4b76b3b6f972454a361571e99e9b13e2c,../../strategies/Kimi-K3.1-Pro/15/strategy.py
+Kimi K3.1 Pro,16,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,4.0.1,4.0.0,12c0b358dcc76fe5b6acc51c362a107aa7f14a5f5d79dd6a63ced2d341070ce3,../../strategies/Kimi-K3.1-Pro/16/strategy.py
+Kimi K3.1 Pro,17,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.1,3.0.0,763913d151601876bfa20b0fbad4b6471c546728d81bda67901857761e73d41a,../../strategies/Kimi-K3.1-Pro/17/strategy.py
+Kimi K3.1 Pro,18,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,3.0.2,3.0.0,368e49435cf84e071506ff63bc9d6c1e291e756e4998004ee8790fe72cf8fd0d,../../strategies/Kimi-K3.1-Pro/18/strategy.py
+Kimi K3.1 Pro,19,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,1.0.3,1.0.0,0309df49ff6500f1962d9e2d2b53a50b9e8df0db09b03d88a26c0774a98f128f,../../strategies/Kimi-K3.1-Pro/19/strategy.py
+Kimi K3.1 Pro,20,high,Benchmark 服务,未标注,terminus-2 2.0.0,chat,131072,源码核对,0,1.0.1,1.0.0,ea92504e616fff49e83155603e0e42e36fea7a7eb0e84b8d006d7e7f11bed027,../../strategies/Kimi-K3.1-Pro/20/strategy.py

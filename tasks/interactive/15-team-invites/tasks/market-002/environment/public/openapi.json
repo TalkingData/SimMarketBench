@@ -1,0 +1,589 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "团队运营工作台",
+    "version": "4.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "按本期条款执行"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "properties": {
+          "batches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            },
+            "description": "可选的活动批次，每个空间每周至多出现在一批。"
+          },
+          "work": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "oneOf": [
+                {
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 480
+                    },
+                    {
+                      "const": "handoff"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5
+                    }
+                  ]
+                },
+                {
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 480
+                    },
+                    {
+                      "const": "review"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 6,
+                      "maximum": 8
+                    }
+                  ]
+                }
+              ]
+            },
+            "description": "每行依次为项目 ID、事项、项目内成员编号。handoff 指定内部成员接手，review 为外部成员开放评审权限。成员须在项目联系人名单中。每个项目每周每种事项至多一次。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Batch": {
+        "type": "object",
+        "properties": {
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 480
+            },
+            "uniqueItems": true
+          },
+          "audience": {
+            "enum": [
+              "staff",
+              "guest",
+              "all"
+            ],
+            "default": "staff"
+          },
+          "trigger": {
+            "enum": [
+              "join",
+              "joint"
+            ],
+            "default": "join"
+          },
+          "reward_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "workshop": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "teams"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "rounds": {
+            "const": 8
+          },
+          "cash_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "competitor_offer": {
+            "type": "boolean"
+          },
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 11,
+              "maxItems": 11,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 480,
+                  "description": "ID"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 5,
+                  "maximum": 9,
+                  "description": "通讯录"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 3,
+                  "maximum": 9,
+                  "description": "交付周"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9,
+                  "description": "加入"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 6,
+                  "description": "内部活跃"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "外部活跃"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8,
+                  "description": "新加入"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9,
+                  "description": "共同工作人数"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 12,
+                  "description": "连续周数"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "已签约"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3,
+                  "description": "外部人数"
+                }
+              ],
+              "items": false
+            },
+            "minItems": 480,
+            "maxItems": 480
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            ]
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            },
+            "minItems": 480,
+            "maxItems": 480
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "rounds",
+          "cash_fen",
+          "competitor_offer",
+          "teams",
+          "receipt",
+          "projects"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "实发消息数"
+          },
+          "joins": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "新加入人数（含自行加入）"
+          },
+          "joint_people": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "当周与其他人共同工作的人数"
+          },
+          "repeat_teams": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "已连续至少两周共同工作的空间数"
+          },
+          "contracts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "当周新签项目数"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "当周成交内部席位数"
+          },
+          "rewards_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "实际奖金，分"
+          },
+          "service_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "邀请消息、辅导、接手与评审安排费用合计，分。"
+          },
+          "income_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "席位净回款，分"
+          },
+          "completed_projects": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "messages",
+          "joins",
+          "joint_people",
+          "repeat_teams",
+          "contracts",
+          "seats",
+          "rewards_fen",
+          "service_fen",
+          "income_fen",
+          "completed_projects"
+        ]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "due": {
+            "type": "integer"
+          },
+          "author": {
+            "type": "integer"
+          },
+          "editor": {
+            "type": "integer",
+            "description": "初始接手人。除负责人外，本项目任一内部成员均可接手修订。"
+          },
+          "reviewer": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "初始外部评审对接人。需要外部评审时，本项目任一获授权的外部成员均可评审。null 表示无需外部评审。"
+          },
+          "file": {
+            "type": "string"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              ],
+              "minItems": 4,
+              "items": false
+            },
+            "description": "每行依次为周、成员编号、操作、文件名或指派对象编号。"
+          },
+          "edited": {
+            "type": "boolean"
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "review_access": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "minItems": 5,
+              "items": false
+            },
+            "description": "每行依次为周、办理或收件成员编号、事项、文件版本、来源成员编号。登记“沿用原工具”后，本期不再购买本方席位，teams 中本方已签约标志仍为 0。项目可继续操作并按约计费。"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ledger": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "minItems": 3,
+            "items": false,
+            "description": "累计席位净回款、服务费、奖励，单位分。"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stage": {
+            "type": "string",
+            "description": "办理状态。待接手、待评审、退回在途、待重新接手或已交付。"
+          },
+          "members": {
+            "type": "array",
+            "description": "项目成员记录。首周交接时仅负责人已加入且活跃。排期按个人列示内部成员有无可用时段（1 或 0），外部成员列示所在机构各项目共享的评审名额，尚未扣除本周申请。",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "项目内成员编号。0 为负责人，1–5 为其余内部成员，6–8 为外部成员。",
+                  "maximum": 8
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "是否已加入，1 为是，0 为否。",
+                  "maximum": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "上周是否活跃，1 为是，0 为否。",
+                  "maximum": 1
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "上周在本平台有共同工作的同伴人数。",
+                  "maximum": 8
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "活动前处理同类文件的次数。"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "本周排期余量。"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "下周排期余量。"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "外部评审机构编号。内部成员为 0，外部成员为正整数。"
+                }
+              ],
+              "minItems": 8,
+              "items": false
+            },
+            "minItems": 5,
+            "maxItems": 9
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "due",
+          "author",
+          "editor",
+          "reviewer",
+          "file",
+          "history",
+          "edited",
+          "complete",
+          "review_access",
+          "events",
+          "seats",
+          "ledger",
+          "version",
+          "stage",
+          "members"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

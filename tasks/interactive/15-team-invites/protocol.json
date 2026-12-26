@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/team-invites",
+  "task_version": "4.0.4",
+  "world_version": "4.0.0",
+  "rounds": 8,
+  "clearing_rounds": 4,
+  "period_word": "周",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    554901,
+    554902
+  ],
+  "operating_days": 56,
+  "clearing_period_unit": "week"
+}

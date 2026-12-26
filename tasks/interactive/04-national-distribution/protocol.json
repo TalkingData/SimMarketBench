@@ -1,0 +1,14 @@
+{
+  "task_id": "marketing-benchmark/nanchuang-annual",
+  "task_version": "5.6.4",
+  "world_version": "dynamic-6",
+  "rounds": 53,
+  "clearing_rounds": 8,
+  "period_word": "周",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    3249901,
+    3249902
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/washcare-auto-scale",
+  "task_version": "6.0.1",
+  "world_version": "6.0.0",
+  "rounds": 28,
+  "clearing_rounds": 4,
+  "period_word": "天",
+  "round_timeout_sec": 300,
+  "max_turns": 20,
+  "seeds": [
+    4319901,
+    4319902
+  ],
+  "operating_days": 28,
+  "clearing_period_unit": "natural_day"
+}

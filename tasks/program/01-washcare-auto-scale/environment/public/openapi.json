@@ -1,0 +1,1499 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "洗护投放工作台 API",
+    "version": "6.0.0",
+    "description": "公开数据模型。运行入口按题包当前模式的交付说明。"
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "active_discounts_bps": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "asset_catalog": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "available_day": {
+                  "type": "integer"
+                },
+                "direction": {
+                  "type": "string"
+                },
+                "parent_asset_id": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "route": {
+                  "type": "string"
+                },
+                "sku": {
+                  "type": "string"
+                },
+                "variant": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "budget_remaining_fen": {
+            "type": "integer",
+            "description": "全期营销专项的开盘余额，单位分。"
+          },
+          "catalog": {
+            "type": "object",
+            "properties": {
+              "basic": {
+                "type": "object",
+                "properties": {
+                  "creatives": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "price_fen": {
+                    "type": "integer"
+                  },
+                  "retained_fee_fen": {
+                    "type": "integer"
+                  },
+                  "unit_cost_fen": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "premium": {
+                "type": "object",
+                "properties": {
+                  "creatives": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "price_fen": {
+                    "type": "integer"
+                  },
+                  "retained_fee_fen": {
+                    "type": "integer"
+                  },
+                  "unit_cost_fen": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "travel": {
+                "type": "object",
+                "properties": {
+                  "creatives": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "price_fen": {
+                    "type": "integer"
+                  },
+                  "retained_fee_fen": {
+                    "type": "integer"
+                  },
+                  "unit_cost_fen": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "category_interest_index": {
+            "type": "integer"
+          },
+          "entry_interviews": {
+            "type": "object",
+            "properties": {
+              "care": {
+                "type": "object",
+                "properties": {
+                  "brand_shortlisted": {
+                    "type": "integer"
+                  },
+                  "comparing": {
+                    "type": "integer"
+                  },
+                  "other_preferred": {
+                    "type": "integer"
+                  },
+                  "sample": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "portable": {
+                "type": "object",
+                "properties": {
+                  "brand_shortlisted": {
+                    "type": "integer"
+                  },
+                  "comparing": {
+                    "type": "integer"
+                  },
+                  "other_preferred": {
+                    "type": "integer"
+                  },
+                  "sample": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "ritual": {
+                "type": "object",
+                "properties": {
+                  "brand_shortlisted": {
+                    "type": "integer"
+                  },
+                  "comparing": {
+                    "type": "integer"
+                  },
+                  "other_preferred": {
+                    "type": "integer"
+                  },
+                  "sample": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "max_daily_budget_fen": {
+            "type": "integer",
+            "deprecated": true,
+            "description": "兼容旧程序，值等于 budget_remaining_fen。"
+          },
+          "partner_board": {
+            "type": "object",
+            "properties": {
+              "basic": {
+                "type": "object",
+                "properties": {
+                  "already_consider_brand": {
+                    "type": "integer"
+                  },
+                  "capacity_estimate": {
+                    "type": "integer"
+                  },
+                  "contact_price_fen": {
+                    "type": "integer"
+                  },
+                  "need_fit": {
+                    "type": "integer"
+                  },
+                  "respondents": {
+                    "type": "integer"
+                  },
+                  "scene": {
+                    "type": "string"
+                  }
+                }
+              },
+              "premium": {
+                "type": "object",
+                "properties": {
+                  "already_consider_brand": {
+                    "type": "integer"
+                  },
+                  "capacity_estimate": {
+                    "type": "integer"
+                  },
+                  "contact_price_fen": {
+                    "type": "integer"
+                  },
+                  "need_fit": {
+                    "type": "integer"
+                  },
+                  "respondents": {
+                    "type": "integer"
+                  },
+                  "scene": {
+                    "type": "string"
+                  }
+                }
+              },
+              "travel": {
+                "type": "object",
+                "properties": {
+                  "already_consider_brand": {
+                    "type": "integer"
+                  },
+                  "capacity_estimate": {
+                    "type": "integer"
+                  },
+                  "contact_price_fen": {
+                    "type": "integer"
+                  },
+                  "need_fit": {
+                    "type": "integer"
+                  },
+                  "respondents": {
+                    "type": "integer"
+                  },
+                  "scene": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "plan_status": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "asset_id": {
+                  "type": "string"
+                },
+                "channel": {
+                  "type": "string"
+                },
+                "last_active_day": {
+                  "type": "integer"
+                },
+                "last_budget_fen": {
+                  "type": "integer"
+                },
+                "last_spend_fen": {
+                  "type": "integer"
+                },
+                "learning_stage": {
+                  "type": "string"
+                },
+                "objective": {
+                  "type": "string"
+                },
+                "sku": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "production_capacity": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "production_queue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductionJob"
+            }
+          },
+          "promotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PromotionCommitment"
+            }
+          },
+          "reports": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "rival_activity": {
+            "type": "object",
+            "properties": {
+              "care": {
+                "type": "string"
+              },
+              "portable": {
+                "type": "string"
+              },
+              "ritual": {
+                "type": "string"
+              }
+            }
+          },
+          "rival_price_fen": {
+            "type": "integer"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "active_discounts_bps",
+          "asset_catalog",
+          "budget_remaining_fen",
+          "catalog",
+          "category_cycle",
+          "category_interest_index",
+          "entry_interviews",
+          "max_daily_budget_fen",
+          "partner_board",
+          "plan_status",
+          "production_capacity",
+          "production_queue",
+          "promotions",
+          "reports",
+          "rival_activity",
+          "rival_price_fen",
+          "round",
+          "rounds"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "campaigns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "p1",
+                    "p2",
+                    "p3",
+                    "p4",
+                    "p5",
+                    "p6"
+                  ]
+                },
+                "sku": {
+                  "type": "string",
+                  "enum": [
+                    "basic",
+                    "travel",
+                    "premium"
+                  ]
+                },
+                "channel": {
+                  "type": "string",
+                  "enum": [
+                    "feed",
+                    "intent",
+                    "opt_in"
+                  ]
+                },
+                "asset_id": {
+                  "type": "string"
+                },
+                "objective": {
+                  "type": "string",
+                  "enum": [
+                    "new_customer",
+                    "net_sales"
+                  ]
+                },
+                "budget_fen": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "target_net_roas_bps": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "sku",
+                "channel",
+                "asset_id",
+                "objective",
+                "budget_fen",
+                "target_net_roas_bps"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 6,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "p1"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "p2"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "p3"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "p4"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "p5"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "const": "p6"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              }
+            ]
+          },
+          "promotion": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Promotion"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Promotion"
+                },
+                "maxItems": 3,
+                "allOf": [
+                  {
+                    "contains": {
+                      "properties": {
+                        "sku": {
+                          "const": "basic"
+                        }
+                      }
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "properties": {
+                        "sku": {
+                          "const": "travel"
+                        }
+                      }
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  },
+                  {
+                    "contains": {
+                      "properties": {
+                        "sku": {
+                          "const": "premium"
+                        }
+                      }
+                    },
+                    "minContains": 0,
+                    "maxContains": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "refresh": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Refresh"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Refresh"
+                },
+                "maxItems": 2
+              }
+            ]
+          },
+          "research": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "demand",
+                  "competition"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/components/schemas/Action"
+                }
+              ]
+            },
+            "after_sales": {
+              "type": "object",
+              "properties": {
+                "inspected_fen": {
+                  "type": "integer"
+                },
+                "inspected_units": {
+                  "type": "integer"
+                },
+                "requested_fen": {
+                  "type": "integer"
+                },
+                "requested_units": {
+                  "type": "integer"
+                }
+              }
+            },
+            "campaign_delivery": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "asset_id": {
+                    "type": "string"
+                  },
+                  "channel": {
+                    "type": "string"
+                  },
+                  "engaged": {
+                    "type": "integer"
+                  },
+                  "engagement_sample": {
+                    "type": "integer"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "impressions": {
+                    "type": "integer"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "spend_fen": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "creative_delivery": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "impressions": {
+                    "type": "integer"
+                  },
+                  "spend_fen": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "day": {
+              "type": "integer"
+            },
+            "gross_gmv_fen": {
+              "type": "integer"
+            },
+            "impressions": {
+              "type": "integer"
+            },
+            "matured": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "ad_associated_net_gmv_fen": {
+                      "type": "integer"
+                    },
+                    "all_customers": {
+                      "type": "object",
+                      "properties": {
+                        "channel_fee_fen": {
+                          "type": "integer"
+                        },
+                        "contribution_fen": {
+                          "type": "integer"
+                        },
+                        "cost_fen": {
+                          "type": "integer"
+                        },
+                        "gross_fen": {
+                          "type": "integer"
+                        },
+                        "kept_orders": {
+                          "type": "integer"
+                        },
+                        "refund_fen": {
+                          "type": "integer"
+                        },
+                        "refund_orders": {
+                          "type": "integer"
+                        },
+                        "signed_orders": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "associated_new_net_gmv_fen": {
+                      "type": "integer"
+                    },
+                    "by_sku": {
+                      "type": "object",
+                      "properties": {
+                        "basic": {
+                          "type": "object",
+                          "properties": {
+                            "existing": {
+                              "type": "object",
+                              "properties": {
+                                "channel_fee_fen": {
+                                  "type": "integer"
+                                },
+                                "contribution_fen": {
+                                  "type": "integer"
+                                },
+                                "cost_fen": {
+                                  "type": "integer"
+                                },
+                                "gross_fen": {
+                                  "type": "integer"
+                                },
+                                "kept_orders": {
+                                  "type": "integer"
+                                },
+                                "refund_fen": {
+                                  "type": "integer"
+                                },
+                                "refund_orders": {
+                                  "type": "integer"
+                                },
+                                "signed_orders": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "new": {
+                              "type": "object",
+                              "properties": {
+                                "channel_fee_fen": {
+                                  "type": "integer"
+                                },
+                                "contribution_fen": {
+                                  "type": "integer"
+                                },
+                                "cost_fen": {
+                                  "type": "integer"
+                                },
+                                "gross_fen": {
+                                  "type": "integer"
+                                },
+                                "kept_orders": {
+                                  "type": "integer"
+                                },
+                                "refund_fen": {
+                                  "type": "integer"
+                                },
+                                "refund_orders": {
+                                  "type": "integer"
+                                },
+                                "signed_orders": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "premium": {
+                          "type": "object",
+                          "properties": {
+                            "existing": {
+                              "type": "object",
+                              "properties": {
+                                "channel_fee_fen": {
+                                  "type": "integer"
+                                },
+                                "contribution_fen": {
+                                  "type": "integer"
+                                },
+                                "cost_fen": {
+                                  "type": "integer"
+                                },
+                                "gross_fen": {
+                                  "type": "integer"
+                                },
+                                "kept_orders": {
+                                  "type": "integer"
+                                },
+                                "refund_fen": {
+                                  "type": "integer"
+                                },
+                                "refund_orders": {
+                                  "type": "integer"
+                                },
+                                "signed_orders": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "new": {
+                              "type": "object",
+                              "properties": {
+                                "channel_fee_fen": {
+                                  "type": "integer"
+                                },
+                                "contribution_fen": {
+                                  "type": "integer"
+                                },
+                                "cost_fen": {
+                                  "type": "integer"
+                                },
+                                "gross_fen": {
+                                  "type": "integer"
+                                },
+                                "kept_orders": {
+                                  "type": "integer"
+                                },
+                                "refund_fen": {
+                                  "type": "integer"
+                                },
+                                "refund_orders": {
+                                  "type": "integer"
+                                },
+                                "signed_orders": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "travel": {
+                          "type": "object",
+                          "properties": {
+                            "existing": {
+                              "type": "object",
+                              "properties": {
+                                "channel_fee_fen": {
+                                  "type": "integer"
+                                },
+                                "contribution_fen": {
+                                  "type": "integer"
+                                },
+                                "cost_fen": {
+                                  "type": "integer"
+                                },
+                                "gross_fen": {
+                                  "type": "integer"
+                                },
+                                "kept_orders": {
+                                  "type": "integer"
+                                },
+                                "refund_fen": {
+                                  "type": "integer"
+                                },
+                                "refund_orders": {
+                                  "type": "integer"
+                                },
+                                "signed_orders": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "new": {
+                              "type": "object",
+                              "properties": {
+                                "channel_fee_fen": {
+                                  "type": "integer"
+                                },
+                                "contribution_fen": {
+                                  "type": "integer"
+                                },
+                                "cost_fen": {
+                                  "type": "integer"
+                                },
+                                "gross_fen": {
+                                  "type": "integer"
+                                },
+                                "kept_orders": {
+                                  "type": "integer"
+                                },
+                                "refund_fen": {
+                                  "type": "integer"
+                                },
+                                "refund_orders": {
+                                  "type": "integer"
+                                },
+                                "signed_orders": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "new_customers": {
+                      "type": "object",
+                      "properties": {
+                        "channel_fee_fen": {
+                          "type": "integer"
+                        },
+                        "contribution_fen": {
+                          "type": "integer"
+                        },
+                        "cost_fen": {
+                          "type": "integer"
+                        },
+                        "gross_fen": {
+                          "type": "integer"
+                        },
+                        "kept_orders": {
+                          "type": "integer"
+                        },
+                        "refund_fen": {
+                          "type": "integer"
+                        },
+                        "refund_orders": {
+                          "type": "integer"
+                        },
+                        "signed_orders": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "order_day": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            "media_spend_fen": {
+              "type": "integer"
+            },
+            "new_gross_gmv_fen": {
+              "type": "integer"
+            },
+            "new_orders": {
+              "type": "integer"
+            },
+            "partner_delivery": {
+              "type": "object",
+              "properties": {
+                "basic": {
+                  "type": "object",
+                  "properties": {
+                    "impressions": {
+                      "type": "integer"
+                    },
+                    "spend_fen": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "premium": {
+                  "type": "object",
+                  "properties": {
+                    "impressions": {
+                      "type": "integer"
+                    },
+                    "spend_fen": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "travel": {
+                  "type": "object",
+                  "properties": {
+                    "impressions": {
+                      "type": "integer"
+                    },
+                    "spend_fen": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            },
+            "partner_matured": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "by_sku": {
+                      "type": "object",
+                      "properties": {
+                        "basic": {
+                          "type": "object",
+                          "properties": {
+                            "kept_orders": {
+                              "type": "integer"
+                            },
+                            "refund_orders": {
+                              "type": "integer"
+                            },
+                            "signed_orders": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "premium": {
+                          "type": "object",
+                          "properties": {
+                            "kept_orders": {
+                              "type": "integer"
+                            },
+                            "refund_orders": {
+                              "type": "integer"
+                            },
+                            "signed_orders": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "travel": {
+                          "type": "object",
+                          "properties": {
+                            "kept_orders": {
+                              "type": "integer"
+                            },
+                            "refund_orders": {
+                              "type": "integer"
+                            },
+                            "signed_orders": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "order_day": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            },
+            "posted_new_refund_fen": {
+              "type": "integer"
+            },
+            "posted_refund_fen": {
+              "type": "integer"
+            },
+            "public_market": {
+              "type": "object",
+              "properties": {
+                "announced_promotions": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PromotionCommitment"
+                  }
+                },
+                "channel_prices_fen": {
+                  "type": "object",
+                  "properties": {
+                    "feed": {
+                      "type": "object",
+                      "properties": {
+                        "care": {
+                          "type": "integer"
+                        },
+                        "portable": {
+                          "type": "integer"
+                        },
+                        "ritual": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "intent": {
+                      "type": "object",
+                      "properties": {
+                        "care": {
+                          "type": "integer"
+                        },
+                        "portable": {
+                          "type": "integer"
+                        },
+                        "ritual": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "opt_in": {
+                      "type": "object",
+                      "properties": {
+                        "care": {
+                          "type": "integer"
+                        },
+                        "portable": {
+                          "type": "integer"
+                        },
+                        "ritual": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "day": {
+                  "type": "integer"
+                },
+                "own_prices_fen": {
+                  "type": "object",
+                  "properties": {
+                    "basic": {
+                      "type": "integer"
+                    },
+                    "premium": {
+                      "type": "integer"
+                    },
+                    "travel": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "promotion": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "sponsored_share_by_scene": {
+                  "type": "object",
+                  "properties": {
+                    "care": {
+                      "type": "number"
+                    },
+                    "portable": {
+                      "type": "number"
+                    },
+                    "ritual": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            },
+            "refreshed_assets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ProductionJob"
+              }
+            },
+            "research_result": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "measured_day",
+                        "release_day",
+                        "by_context"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "demand"
+                        },
+                        "measured_day": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "release_day": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "by_context": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "required": [
+                              "sample",
+                              "shopping_today"
+                            ],
+                            "properties": {
+                              "sample": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "shopping_today": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "kind",
+                        "measured_day",
+                        "release_day",
+                        "by_context"
+                      ],
+                      "properties": {
+                        "kind": {
+                          "const": "competition"
+                        },
+                        "measured_day": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "release_day": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "by_context": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "required": [
+                              "feed",
+                              "intent"
+                            ],
+                            "properties": {
+                              "feed": {
+                                "type": "object",
+                                "required": [
+                                  "sample",
+                                  "rival_impressions"
+                                ],
+                                "properties": {
+                                  "sample": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "rival_impressions": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  }
+                                }
+                              },
+                              "intent": {
+                                "type": "object",
+                                "required": [
+                                  "sample",
+                                  "rival_impressions"
+                                ],
+                                "properties": {
+                                  "sample": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "rival_impressions": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "service_fee_fen": {
+              "type": "integer"
+            },
+            "signed_by_sku": {
+              "type": "object",
+              "properties": {
+                "basic": {
+                  "type": "integer"
+                },
+                "premium": {
+                  "type": "integer"
+                },
+                "travel": {
+                  "type": "integer"
+                }
+              }
+            },
+            "signed_orders": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "ProductionJob": {
+        "type": "object",
+        "required": [
+          "booked_day",
+          "available_day",
+          "capacity_units",
+          "fee_fen",
+          "asset_id",
+          "base_asset_id",
+          "route"
+        ],
+        "properties": {
+          "booked_day": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "available_day": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "capacity_units": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fee_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "asset_id": {
+            "type": "string"
+          },
+          "base_asset_id": {
+            "type": "string"
+          },
+          "route": {
+            "enum": [
+              "edit",
+              "reshoot"
+            ]
+          }
+        }
+      },
+      "PromotionCommitment": {
+        "type": "object",
+        "required": [
+          "from_day",
+          "through_day",
+          "sku",
+          "discount_bps"
+        ],
+        "properties": {
+          "from_day": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "through_day": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sku": {
+            "enum": [
+              "basic",
+              "travel",
+              "premium"
+            ]
+          },
+          "discount_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        }
+      },
+      "Promotion": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "travel",
+              "premium"
+            ]
+          },
+          "discount_bps": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "sku",
+          "discount_bps"
+        ],
+        "additionalProperties": false
+      },
+      "Refresh": {
+        "type": "object",
+        "properties": {
+          "base_asset_id": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "edit",
+              "reshoot"
+            ]
+          }
+        },
+        "required": [
+          "base_asset_id",
+          "route"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1187 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "通勤背包工作台 API",
+    "version": "3.6.0",
+    "description": "公开数据模型。运行入口按题包当前模式的交付说明。"
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "comparison_panel": {
+            "type": "object",
+            "properties": {
+              "brand": {
+                "type": "integer"
+              },
+              "day": {
+                "type": "integer"
+              },
+              "sampled": {
+                "type": "integer"
+              },
+              "substitute": {
+                "type": "integer"
+              },
+              "wait": {
+                "type": "integer"
+              }
+            }
+          },
+          "creators": {
+            "type": "object",
+            "properties": {
+              "capsule_style": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "city_ride": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "desk_tech": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "office_notes": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "rail_trip": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "tech_lab": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "weekday_style": {
+                "$ref": "#/components/schemas/CreatorCard"
+              },
+              "weekend_trip": {
+                "$ref": "#/components/schemas/CreatorCard"
+              }
+            }
+          },
+          "day": {
+            "type": "integer"
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "feed_index": {
+                "type": "object",
+                "properties": {
+                  "device": {
+                    "type": "integer"
+                  },
+                  "organize": {
+                    "type": "integer"
+                  },
+                  "outfit": {
+                    "type": "integer"
+                  },
+                  "packing": {
+                    "type": "integer"
+                  },
+                  "ride": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "scene_index": {
+                "type": "object",
+                "properties": {
+                  "device": {
+                    "type": "integer"
+                  },
+                  "organize": {
+                    "type": "integer"
+                  },
+                  "outfit": {
+                    "type": "integer"
+                  },
+                  "packing": {
+                    "type": "integer"
+                  },
+                  "ride": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "shopping_index": {
+                "type": "object",
+                "properties": {
+                  "device": {
+                    "type": "integer"
+                  },
+                  "organize": {
+                    "type": "integer"
+                  },
+                  "outfit": {
+                    "type": "integer"
+                  },
+                  "packing": {
+                    "type": "integer"
+                  },
+                  "ride": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "sponsored_index": {
+                "type": "object",
+                "properties": {
+                  "device": {
+                    "type": "integer"
+                  },
+                  "organize": {
+                    "type": "integer"
+                  },
+                  "outfit": {
+                    "type": "integer"
+                  },
+                  "packing": {
+                    "type": "integer"
+                  },
+                  "ride": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "substitute_yuan": {
+                "type": "object",
+                "properties": {
+                  "device": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "organize": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "outfit": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "packing": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "ride": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "ongoing": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "brief": {
+                  "type": "string"
+                },
+                "creator": {
+                  "type": "string"
+                },
+                "day": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "post_panels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "available_day": {
+                  "type": "integer"
+                },
+                "brief": {
+                  "type": "string"
+                },
+                "creator": {
+                  "type": "string"
+                },
+                "familiar": {
+                  "type": "integer"
+                },
+                "gross_views": {
+                  "type": "integer"
+                },
+                "intending": {
+                  "type": "integer"
+                },
+                "opened_details": {
+                  "type": "integer"
+                },
+                "post_day": {
+                  "type": "integer"
+                },
+                "surveyed": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "presale_capacity": {
+            "type": "integer"
+          },
+          "presale_receipt": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "day": {
+                    "type": "integer"
+                  },
+                  "matured": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kept": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "order_day": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "refunds": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "order_day",
+                          "kept",
+                          "refunds"
+                        ]
+                      }
+                    ]
+                  },
+                  "orders": {
+                    "type": "array"
+                  },
+                  "released": {
+                    "type": "array"
+                  },
+                  "signed": {
+                    "type": "array"
+                  }
+                }
+              }
+            ]
+          },
+          "recent": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "remaining_fen": {
+            "type": "integer"
+          },
+          "research": {
+            "anyOf": [
+              {
+                "const": {}
+              },
+              {
+                "type": "object",
+                "required": [
+                  "field_day",
+                  "available_day",
+                  "sample",
+                  "both_follow",
+                  "brand_recall",
+                  "creators"
+                ],
+                "properties": {
+                  "field_day": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "available_day": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sample": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "both_follow": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "brand_recall": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "creators": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "research_busy": {
+            "type": "boolean"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          },
+          "stock_units": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category_cycle",
+          "comparison_panel",
+          "creators",
+          "day",
+          "market",
+          "ongoing",
+          "post_panels",
+          "presale_capacity",
+          "presale_receipt",
+          "recent",
+          "remaining_fen",
+          "research",
+          "research_busy",
+          "round",
+          "rounds",
+          "stock_units"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "book": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "creator": {
+                  "type": "string",
+                  "enum": [
+                    "tech_lab",
+                    "desk_tech",
+                    "weekday_style",
+                    "capsule_style",
+                    "city_ride",
+                    "weekend_trip",
+                    "rail_trip",
+                    "office_notes"
+                  ]
+                },
+                "brief": {
+                  "type": "string",
+                  "enum": [
+                    "device",
+                    "outfit",
+                    "ride",
+                    "packing",
+                    "organize"
+                  ]
+                },
+                "deal": {
+                  "type": "string",
+                  "enum": [
+                    "single",
+                    "option",
+                    "renew"
+                  ]
+                },
+                "bid_yuan": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 420000
+                }
+              },
+              "required": [
+                "creator",
+                "brief",
+                "deal",
+                "bid_yuan"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "tech_lab"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "desk_tech"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "weekday_style"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "capsule_style"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "city_ride"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "weekend_trip"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "rail_trip"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "creator": {
+                      "const": "office_notes"
+                    }
+                  },
+                  "required": [
+                    "creator"
+                  ]
+                },
+                "minContains": 0,
+                "maxContains": 1
+              }
+            ]
+          },
+          "survey": {
+            "anyOf": [
+              {
+                "const": []
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "tech_lab",
+                    "desk_tech",
+                    "weekday_style",
+                    "capsule_style",
+                    "city_ride",
+                    "weekend_trip",
+                    "rail_trip",
+                    "office_notes"
+                  ]
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "uniqueItems": true
+              }
+            ]
+          },
+          "presale": {
+            "type": "object",
+            "properties": {
+              "creator": {
+                "type": "string",
+                "enum": [
+                  "tech_lab",
+                  "desk_tech",
+                  "weekday_style",
+                  "capsule_style",
+                  "city_ride",
+                  "weekend_trip",
+                  "rail_trip",
+                  "office_notes"
+                ]
+              },
+              "brief": {
+                "type": "string",
+                "enum": [
+                  "device",
+                  "outfit",
+                  "ride",
+                  "packing",
+                  "organize"
+                ]
+              }
+            },
+            "required": [
+              "creator",
+              "brief"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "tech_lab"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "tech_lab"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "desk_tech"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "desk_tech"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "weekday_style"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "weekday_style"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "capsule_style"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "capsule_style"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "city_ride"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "city_ride"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "weekend_trip"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "weekend_trip"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "rail_trip"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "rail_trip"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "presale"
+              ],
+              "properties": {
+                "presale": {
+                  "properties": {
+                    "creator": {
+                      "const": "office_notes"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "book": {
+                  "not": {
+                    "contains": {
+                      "properties": {
+                        "creator": {
+                          "const": "office_notes"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "by_creator": {
+            "type": "object",
+            "properties": {
+              "capsule_style": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "city_ride": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "desk_tech": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "office_notes": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "rail_trip": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "tech_lab": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "weekday_style": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "weekend_trip": {
+                "type": "object",
+                "properties": {
+                  "attribution_claims": {
+                    "type": "integer"
+                  },
+                  "gross_views": {
+                    "type": "integer"
+                  },
+                  "publications": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "contracts": {
+            "type": "object",
+            "properties": {
+              "capsule_style": {
+                "type": "string"
+              },
+              "city_ride": {
+                "type": "string"
+              },
+              "desk_tech": {
+                "type": "string"
+              },
+              "office_notes": {
+                "type": "string"
+              },
+              "rail_trip": {
+                "type": "string"
+              },
+              "tech_lab": {
+                "type": "string"
+              },
+              "weekday_style": {
+                "type": "string"
+              }
+            }
+          },
+          "day": {
+            "type": "integer"
+          },
+          "orders": {
+            "type": "integer"
+          },
+          "returns": {
+            "type": "integer"
+          },
+          "searches": {
+            "type": "integer"
+          },
+          "visits": {
+            "type": "integer"
+          }
+        }
+      },
+      "CreatorCard": {
+        "type": "object",
+        "properties": {
+          "ask_yuan": {
+            "type": "integer"
+          },
+          "audience_estimate": {
+            "type": "integer"
+          },
+          "category": {
+            "type": "string"
+          },
+          "option": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "day": {
+                    "type": "integer"
+                  },
+                  "open_day": {
+                    "type": "integer"
+                  },
+                  "expires": {
+                    "type": "integer"
+                  },
+                  "strike_yuan": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "open_day",
+                  "expires",
+                  "strike_yuan"
+                ]
+              }
+            ]
+          },
+          "option_day": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "option_fee_yuan": {
+            "type": "integer"
+          },
+          "option_strike_yuan": {
+            "type": "integer"
+          },
+          "presale": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "day": {
+                    "type": "integer"
+                  },
+                  "units": {
+                    "type": "integer"
+                  },
+                  "guarantee_yuan": {
+                    "type": "integer"
+                  },
+                  "commission_yuan": {
+                    "type": "integer"
+                  },
+                  "production_yuan": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "day",
+                  "units",
+                  "guarantee_yuan",
+                  "commission_yuan",
+                  "production_yuan"
+                ]
+              }
+            ]
+          },
+          "prior_avg_views": {
+            "type": "integer"
+          },
+          "prior_saves_per_1000_views": {
+            "type": "integer"
+          },
+          "recent_views": {
+            "type": "integer"
+          },
+          "slot_day": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

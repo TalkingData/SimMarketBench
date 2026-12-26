@@ -1,0 +1,469 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "听众运营工作台",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "按本期条款执行"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "batches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            },
+            "description": "同一个ID在本周各批次中只能出现一次。"
+          }
+        }
+      },
+      "Batch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "uniqueItems": true
+          },
+          "message": {
+            "type": "string",
+            "enum": [
+              "continue",
+              "release"
+            ]
+          },
+          "trial": {
+            "type": "boolean"
+          },
+          "discount_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 28
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "rounds": {
+            "const": 8
+          },
+          "updates": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "rival_releases": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "latest": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "listeners": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "description": "ID"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "作品"
+                },
+                {
+                  "type": "integer",
+                  "minimum": -15,
+                  "maximum": 12,
+                  "description": "最近收听周"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "进度"
+                },
+                {
+                  "type": "integer",
+                  "minimum": -99,
+                  "maximum": 15,
+                  "description": "会员有效至"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "授权"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "可联系"
+                }
+              ],
+              "items": false
+            },
+            "description": "当前名单",
+            "minItems": 10000,
+            "maxItems": 10000
+          },
+          "past_calendar": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": -15,
+                  "maximum": 0,
+                  "description": "周"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "作品0最新"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "作品1最新"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "竞品0"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "竞品1"
+                }
+              ],
+              "items": false
+            },
+            "description": "交接期周历"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "description": "ID"
+                },
+                {
+                  "type": "integer",
+                  "minimum": -15,
+                  "maximum": 0,
+                  "description": "周"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "有效收听集号"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "消息"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 29,
+                  "description": "实付元"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "退款"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "撤权"
+                }
+              ],
+              "items": false
+            },
+            "description": "交接期逐人记录"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 10,
+              "maxItems": 10,
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "description": "ID"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "实发"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "更新主题"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "试听"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 28,
+                  "description": "立减"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "收听"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "进度"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 29,
+                  "description": "实付元"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "退款"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "撤权"
+                }
+              ],
+              "items": false
+            },
+            "description": "上周逐人流水"
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              },
+              {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            ]
+          }
+        },
+        "required": [
+          "round",
+          "rounds",
+          "updates",
+          "rival_releases",
+          "latest",
+          "listeners",
+          "past_calendar",
+          "history",
+          "events",
+          "receipt"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sent": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "returns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contact_returns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disabled": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "full_price": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "discounted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refunds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "income_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "royalty_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "trial_fen": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "send_fen": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sent",
+          "returns",
+          "contact_returns",
+          "disabled",
+          "full_price",
+          "discounted",
+          "refunds",
+          "income_fen",
+          "royalty_fen",
+          "trial_fen",
+          "send_fen"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

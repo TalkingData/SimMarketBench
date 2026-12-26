@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/nut-gifting",
+  "task_version": "4.0.1",
+  "world_version": "4.0.0",
+  "rounds": 35,
+  "clearing_rounds": 14,
+  "period_word": "轮",
+  "round_timeout_sec": 300,
+  "max_turns": 20,
+  "seeds": [
+    4059901,
+    4059902
+  ],
+  "operating_days": 35,
+  "clearing_period_unit": "natural_day"
+}

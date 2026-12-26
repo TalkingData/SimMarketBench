@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/outdoor-store",
+  "task_version": "3.0.2",
+  "world_version": "3.0.0",
+  "rounds": 42,
+  "clearing_rounds": 18,
+  "period_word": "天",
+  "round_timeout_sec": 300,
+  "max_turns": 20,
+  "seeds": [
+    4109901,
+    4109902
+  ],
+  "operating_days": 42,
+  "clearing_period_unit": "natural_day"
+}

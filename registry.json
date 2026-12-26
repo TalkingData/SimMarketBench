@@ -1,0 +1,402 @@
+{
+  "01": {
+    "source": "washcare_auto_scale_v60",
+    "C_yuan": 3000000,
+    "task_id": "marketing-benchmark/washcare-auto-scale",
+    "world": "6.0.0",
+    "seeds": [
+      4319901,
+      4319902
+    ],
+    "program": {
+      "path": "tasks/program/01-washcare-auto-scale",
+      "version": "6.0.1",
+      "manifest_sha256": "751f85d651d16821756383c2efc2d03041ba24e98b386f1a111b5794b18b8a6d"
+    },
+    "interactive": {
+      "path": "tasks/interactive/01-washcare-auto-scale",
+      "version": "6.0.4",
+      "manifest_sha256": "fb1585c3578e16f585d3f7e1432de33becb2f7b0ce4178ad8573b85ae6ecf73f"
+    }
+  },
+  "02": {
+    "source": "cleaning_lead_acquisition_v41",
+    "C_yuan": 100000,
+    "task_id": "marketing-benchmark/cleaning-lead-acquisition",
+    "world": "4.1.0",
+    "seeds": [
+      4629901,
+      4629902
+    ],
+    "program": {
+      "path": "tasks/program/02-cleaning-lead-acquisition",
+      "version": "4.1.1",
+      "manifest_sha256": "67ee856c40d24ec89d60397fd2b70c1b9332a1f53d95bf45b52634a76369aed6"
+    },
+    "interactive": {
+      "path": "tasks/interactive/02-cleaning-lead-acquisition",
+      "version": "4.1.4",
+      "manifest_sha256": "333d82adc853c49ded2e9386931e44b294f6eb1d8812601efff30cf0a9300880"
+    }
+  },
+  "03": {
+    "source": "sport_earphones_v30",
+    "C_yuan": 360000,
+    "task_id": "marketing-benchmark/sport-earphones",
+    "world": "3.0.0",
+    "seeds": [
+      3384901,
+      3384902
+    ],
+    "program": {
+      "path": "tasks/program/03-sport-earphones",
+      "version": "3.0.1",
+      "manifest_sha256": "d9f66bdd07240417c4a3961cf432ab6c1dde2bd60801df83819e741ebd826f9d"
+    },
+    "interactive": {
+      "path": "tasks/interactive/03-sport-earphones",
+      "version": "3.0.4",
+      "manifest_sha256": "a48eb967d599ef0f8eab4a0299246af27c60577621ba0120d8f17ef1833fde9d"
+    }
+  },
+  "04": {
+    "source": "nanchuang_api_v46",
+    "C_yuan": 30000000,
+    "task_id": "marketing-benchmark/nanchuang-annual",
+    "world": "dynamic-6",
+    "seeds": [
+      3249901,
+      3249902
+    ],
+    "program": {
+      "path": "tasks/program/04-national-distribution",
+      "version": "4.6.1",
+      "manifest_sha256": "e67a0bb3af4c741b592b5e1faec3644eb8fd8f2d63553864bac2d18155ac89a8"
+    },
+    "interactive": {
+      "path": "tasks/interactive/04-national-distribution",
+      "version": "5.6.4",
+      "manifest_sha256": "7fbedea44c2160bbfae64c368c003013a002e1012ae44548511951a3feaf4066"
+    }
+  },
+  "05": {
+    "source": "nut_gifting_v40",
+    "C_yuan": 190000,
+    "task_id": "marketing-benchmark/nut-gifting",
+    "world": "4.0.0",
+    "seeds": [
+      4059901,
+      4059902
+    ],
+    "program": {
+      "path": "tasks/program/05-nut-gifting",
+      "version": "4.0.1",
+      "manifest_sha256": "f8750dde8a53394fea240001194c4bbb1dbf0f222e22a5654e541ecb0bbb8349"
+    },
+    "interactive": {
+      "path": "tasks/interactive/05-nut-gifting",
+      "version": "4.0.4",
+      "manifest_sha256": "9705dd76c4e9f5eaf7d699702e008281b2c57f091c918e655ef7077ec25f4ce4"
+    }
+  },
+  "06": {
+    "source": "commute_shoes_v41",
+    "C_yuan": 280000,
+    "task_id": "marketing-benchmark/commute-shoes",
+    "world": "4.1.0",
+    "seeds": [
+      4609901,
+      4609902
+    ],
+    "program": {
+      "path": "tasks/program/06-commute-shoes",
+      "version": "4.1.1",
+      "manifest_sha256": "2aa08aea3c9abb478a370a7b8624377fbd663b69083339b642f6a5bd9d99808e"
+    },
+    "interactive": {
+      "path": "tasks/interactive/06-commute-shoes",
+      "version": "4.1.4",
+      "manifest_sha256": "2e57b5a948a173b14d021bd16223d33370d786aed5804328c802c41f27048654"
+    }
+  },
+  "07": {
+    "source": "commute_backpack_v40",
+    "C_yuan": 420000,
+    "task_id": "marketing-benchmark/commute-backpack",
+    "world": "4.0.0",
+    "seeds": [
+      4379901,
+      4379902
+    ],
+    "program": {
+      "path": "tasks/program/07-commute-backpack",
+      "version": "4.0.1",
+      "manifest_sha256": "8c284f325369b5c68f05e385f8003985986a7363712c326f860a256e154c13d2"
+    },
+    "interactive": {
+      "path": "tasks/interactive/07-commute-backpack",
+      "version": "4.0.4",
+      "manifest_sha256": "2e73367d716451e9088c9c674198d6fc0c0264ed21e2452d827c33657e54c031"
+    }
+  },
+  "08": {
+    "source": "rental_cleaning_v20",
+    "C_yuan": 220000,
+    "task_id": "marketing-benchmark/rental-cleaning",
+    "world": "2.0.0",
+    "seeds": [
+      4389901,
+      4389902
+    ],
+    "program": {
+      "path": "tasks/program/08-rental-cleaning",
+      "version": "2.0.1",
+      "manifest_sha256": "b9005346f7f471a2a79aa1b3ad1432c6398f5ebf7b85f4ef2e8e46956fa219d7"
+    },
+    "interactive": {
+      "path": "tasks/interactive/08-rental-cleaning",
+      "version": "2.0.4",
+      "manifest_sha256": "f2705a1196330e57b57af01e65f16de6621d54f7fa4c9c20716c6b7e09852e57"
+    }
+  },
+  "09": {
+    "source": "restaurant_saas_v30",
+    "C_yuan": 260000,
+    "task_id": "marketing-benchmark/restaurant-saas",
+    "world": "3.0.0",
+    "seeds": [
+      4399901,
+      4399902
+    ],
+    "program": {
+      "path": "tasks/program/09-restaurant-saas",
+      "version": "3.0.1",
+      "manifest_sha256": "8e3c38e3bd49c765a888b33bb367a3cf7c4e824bccb9a3017f0a1f3f23868c2c"
+    },
+    "interactive": {
+      "path": "tasks/interactive/09-restaurant-saas",
+      "version": "3.0.4",
+      "manifest_sha256": "5451ec5b9fc9f7740a7af400f0f799604283867c8db12171c1e4ac19d0d9bfe3"
+    }
+  },
+  "10": {
+    "source": "outdoor_store_v30",
+    "C_yuan": 520000,
+    "task_id": "marketing-benchmark/outdoor-store",
+    "world": "3.0.0",
+    "seeds": [
+      4109901,
+      4109902
+    ],
+    "program": {
+      "path": "tasks/program/10-outdoor-store",
+      "version": "3.0.2",
+      "manifest_sha256": "6ff5e80f03ea037f2b313129d5154a6c590e1afaa333b342505513148dd723cb"
+    },
+    "interactive": {
+      "path": "tasks/interactive/10-outdoor-store",
+      "version": "3.0.5",
+      "manifest_sha256": "a4dc670ba956e9d1f0c68f089c61de1ed5c32daad80fc79d6854d5eca82cfb83"
+    }
+  },
+  "11": {
+    "source": "apparel_live_v3",
+    "C_yuan": 136983,
+    "task_id": "marketing-benchmark/apparel-live",
+    "world": "3.0.0",
+    "seeds": [
+      4619901,
+      4619902
+    ],
+    "program": {
+      "path": "tasks/program/11-apparel-live",
+      "version": "3.0.1",
+      "manifest_sha256": "ecebaa7b581b6d0f9b1edad7a8181104fd75e86c94e803d74dd748978715669e"
+    },
+    "interactive": {
+      "path": "tasks/interactive/11-apparel-live",
+      "version": "3.0.4",
+      "manifest_sha256": "347204d1b9f0f59ef353f950f95ff0cf6c3c61cee1b4a7b7952c2b35e69eed66"
+    }
+  },
+  "12": {
+    "source": "dining_v3",
+    "C_yuan": 59000,
+    "task_id": "marketing-benchmark/dining",
+    "world": "3.0.0",
+    "seeds": [
+      1294901,
+      1294902
+    ],
+    "program": {
+      "path": "tasks/program/12-dining",
+      "version": "3.0.2",
+      "manifest_sha256": "54b333fa717a60d5011a7568460b09494fcc541ee93a63ddcbad5a2f72f4da86"
+    },
+    "interactive": {
+      "path": "tasks/interactive/12-dining",
+      "version": "3.0.5",
+      "manifest_sha256": "a075ce183aae957ce93e2029b4204e03994688680794dd5eea14ba5a03c29873"
+    }
+  },
+  "13": {
+    "source": "note_activation_v3",
+    "C_yuan": 175000,
+    "task_id": "marketing-benchmark/note-activation",
+    "world": "3.0.0",
+    "seeds": [
+      4539901,
+      4539902
+    ],
+    "program": {
+      "path": "tasks/program/13-note-activation",
+      "version": "3.0.1",
+      "manifest_sha256": "841fadf3a744bd09d691a5495d9c5daad9d76fff684f10d6285e29ac62fb3978"
+    },
+    "interactive": {
+      "path": "tasks/interactive/13-note-activation",
+      "version": "3.0.4",
+      "manifest_sha256": "d322578b92bd8050b8eede1a66da73bced18e372aa30235989ff0f54b4ed7fdb"
+    }
+  },
+  "14": {
+    "source": "audio_recall_v3",
+    "C_yuan": 20300,
+    "task_id": "marketing-benchmark/audio-recall",
+    "world": "3.0.0",
+    "seeds": [
+      4549901,
+      4549902
+    ],
+    "program": {
+      "path": "tasks/program/14-audio-recall",
+      "version": "3.0.2",
+      "manifest_sha256": "e8e512ef83e5246e5542007454ba3d8044ee44c53a3c9fce526d11b7fcd91689"
+    },
+    "interactive": {
+      "path": "tasks/interactive/14-audio-recall",
+      "version": "3.0.5",
+      "manifest_sha256": "eb690c4a86aa84987da59f7c09a781ed9d1e44ba154a43a2314423f626d86b2d"
+    }
+  },
+  "15": {
+    "source": "team_invites_v4",
+    "C_yuan": 147000,
+    "task_id": "marketing-benchmark/team-invites",
+    "world": "4.0.0",
+    "seeds": [
+      554901,
+      554902
+    ],
+    "program": {
+      "path": "tasks/program/15-team-invites",
+      "version": "4.0.1",
+      "manifest_sha256": "690dc07f9fe94c4b6cdb37e5b3e74d9b08e641d874d03a72608835df15aa79c4"
+    },
+    "interactive": {
+      "path": "tasks/interactive/15-team-invites",
+      "version": "4.0.4",
+      "manifest_sha256": "aa6d16e8bcce4503f77e14479be5d1e481c813e0e2400786ee2f5c534bc90322"
+    }
+  },
+  "16": {
+    "source": "merchant_recruit_v4",
+    "C_yuan": 1910000,
+    "task_id": "marketing-benchmark/merchant-recruit",
+    "world": "4.0.0",
+    "seeds": [
+      4669901,
+      4669902
+    ],
+    "program": {
+      "path": "tasks/program/16-merchant-recruit",
+      "version": "4.0.1",
+      "manifest_sha256": "68fa318727dc188dd040f49bb59e27b64319ed08f16ef14ee4d67bced14aaa81"
+    },
+    "interactive": {
+      "path": "tasks/interactive/16-merchant-recruit",
+      "version": "4.0.4",
+      "manifest_sha256": "962db7983aa9250752f7a6a2d8b6f339422d453b871329f5ad01cd5957cf3613"
+    }
+  },
+  "17": {
+    "source": "ride_incentives_v3",
+    "C_yuan": 300000,
+    "task_id": "marketing-benchmark/ride-incentives",
+    "world": "3.0.0",
+    "seeds": [
+      4579901,
+      4579902
+    ],
+    "program": {
+      "path": "tasks/program/17-ride-incentives",
+      "version": "3.0.1",
+      "manifest_sha256": "96a0a9726c9157767a541bc56b061e79fc827e9a110062d8ca2fd0d03137c54c"
+    },
+    "interactive": {
+      "path": "tasks/interactive/17-ride-incentives",
+      "version": "3.0.4",
+      "manifest_sha256": "f422dad804778912563c3002e45ff1609f549252ab17f0c9aea54d9df22b8463"
+    }
+  },
+  "18": {
+    "source": "county_partners_v3",
+    "C_yuan": 2000000,
+    "task_id": "marketing-benchmark/county-partners",
+    "world": "3.0.0",
+    "seeds": [
+      3224901,
+      3224902
+    ],
+    "program": {
+      "path": "tasks/program/18-county-partners",
+      "version": "3.0.2",
+      "manifest_sha256": "58dc7d65e6db4cd23994791d64a2cb73d69690d12da76789d58881cf1c5c6883"
+    },
+    "interactive": {
+      "path": "tasks/interactive/18-county-partners",
+      "version": "3.0.5",
+      "manifest_sha256": "e4ef53a7618abe4788a81c21b42c681811469829c6d3dc5082cd4f6e95e9af0b"
+    }
+  },
+  "19": {
+    "source": "convention_hotel_v101",
+    "C_yuan": 2500000,
+    "task_id": "marketing-benchmark/convention-hotel",
+    "world": "1.0.0",
+    "seeds": [
+      4799901,
+      4799902
+    ],
+    "program": {
+      "path": "tasks/program/19-convention-hotel",
+      "version": "1.0.3",
+      "manifest_sha256": "ab3252a6bc86cbde5a0b90a437b716188ec05a3e6dade7078cb6ec0a90905444"
+    },
+    "interactive": {
+      "path": "tasks/interactive/19-convention-hotel",
+      "version": "1.0.6",
+      "manifest_sha256": "9438be5f70b1032825f9b0781dce9a88f916c9cf88c11946123e492d1dcc1e90"
+    }
+  },
+  "20": {
+    "source": "phone_buyback_v1",
+    "C_yuan": 5740000,
+    "task_id": "marketing-benchmark/phone-buyback",
+    "world": "1.0.0",
+    "seeds": [
+      4709901,
+      4709902
+    ],
+    "program": {
+      "path": "tasks/program/20-phone-buyback",
+      "version": "1.0.1",
+      "manifest_sha256": "e0bbe38b556d385117a64c021951f525096928050a8909b427c03426569ada07"
+    },
+    "interactive": {
+      "path": "tasks/interactive/20-phone-buyback",
+      "version": "1.0.4",
+      "manifest_sha256": "b53f4ae5bc9e5b4eec99f558f30361d2ff2a3e20a75066a74a8ce93a6bed7636"
+    }
+  }
+}

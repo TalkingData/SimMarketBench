@@ -1,0 +1,24 @@
+.env*
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+jobs/
+.DS_Store
+
+runs/
+
+# Rebuilt by experiments/program/analysis/annotate.py
+/experiments/program/analysis/tables/ledger/*_mean.csv
+/experiments/program/analysis/tables/contrasts.csv
+/experiments/program/analysis/tables/contributions.csv
+/experiments/program/analysis/tables/styles.csv
+/experiments/program/analysis/tables/markets.csv
+/experiments/program/analysis/tables/strategies.csv
+/experiments/program/analysis/tables/pairs.csv
+/experiments/program/analysis/tables/by_question.csv
+
+# Rebuilt by experiments/program/analysis/render.py
+/experiments/program/analysis/report.html
+/experiments/program/analysis/SimMarketBench-Experiments.html
+/docs/figures/program-*.svg

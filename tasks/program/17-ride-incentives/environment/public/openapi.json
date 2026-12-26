@@ -1,0 +1,521 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "网约车城市运营工作台",
+    "version": "3.0.0",
+    "description": "描述开盘与提交操作的数据合同。实际交付路径见本次交付说明。"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "operationId": "readOpeningObservation",
+        "summary": "读取开盘报表",
+        "responses": {
+          "200": {
+            "description": "当天开盘报表，含最近已公布的经营记录。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/action": {
+      "post": {
+        "operationId": "submitAction",
+        "summary": "提交当天活动安排",
+        "requestBody": {
+          "required": true,
+          "description": "当天唯一的动作。金额和名额必须以十进制 JSON 整数字面量编码。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "动作受理，当日收盘后形成回单。"
+          },
+          "422": {
+            "description": "字段、格式、重复区段或资金承诺无效，本市场交付无效。"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "properties": {
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "description": "仅在当日有效。每个片区和时段组合最多出现一次。两项活动各自面额乘申请名额，合计不得超过 available_fen。当天申请总额超过专项余额时，按各项申请金额占比分配专项余额。依早、午、晚排序，同一时段依居住区、商务区、交通枢纽排序，同一区段先乘客券后司机奖。各项累计申请金额乘以专项余额再除以申请总额，四舍五入到分。与前一项累计值之差为该项份额，首项从零起算。份额除以面额向下取整即为批准名额。未超额时正面额活动按申请数批准。零面额批准零份。",
+            "maxItems": 9,
+            "default": []
+          }
+        },
+        "additionalProperties": false
+      },
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "business",
+              "hub"
+            ],
+            "description": "居住区、商务区、交通枢纽。"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "midday",
+              "evening"
+            ],
+            "description": "早间、午间、晚间。"
+          },
+          "coupon_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔合资格完单可抵扣的乘客券面额，分/单。",
+            "maximum": 3200,
+            "default": 0
+          },
+          "coupon_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该区段乘客券申请名额，张。",
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "bonus_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔合资格完单额外支付给司机的奖励，分/单。",
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "bonus_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该区段司机奖励申请名额，笔。",
+            "maximum": 9007199254740991,
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "zone",
+          "slot"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "当前经营日，从 1 开始。",
+            "maximum": 14
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "经营日总数。",
+            "const": 14
+          },
+          "available_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "开盘可用资金，分。当天全城活动申请总额的上限。"
+          },
+          "incentive_balance_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "开盘专项激励余额，分。每日按实付乘客券及司机奖励扣减，车费回款不增加额度。",
+            "maximum": 15000000
+          },
+          "tariff": {
+            "$ref": "#/components/schemas/Tariff"
+          },
+          "board": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BoardRow"
+            },
+            "description": "当天开盘看板，三个片区与三个时段各一行。",
+            "minItems": 9,
+            "maxItems": 9
+          },
+          "last_receipt": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Receipt"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "已公布的上日回单，第一天为 null。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "rounds",
+          "available_fen",
+          "incentive_balance_fen",
+          "tariff",
+          "board",
+          "last_receipt"
+        ]
+      },
+      "Tariff": {
+        "type": "object",
+        "properties": {
+          "fare_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔完单基本车费，分。"
+          },
+          "driver_base_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔完单司机基础结算款，分。"
+          },
+          "service_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每笔完单的平台履约成本，分。"
+          },
+          "daily_project_fee_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "每个经营日收取的专项值守费，分。"
+          },
+          "settlement_lag_days": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "基本车费与司机基本结算款的差额到账所隔的天数。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "fare_fen",
+          "driver_base_fen",
+          "service_cost_fen",
+          "daily_project_fee_fen",
+          "settlement_lag_days"
+        ]
+      },
+      "BoardRow": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "business",
+              "hub"
+            ],
+            "description": "居住区、商务区、交通枢纽。"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "midday",
+              "evening"
+            ],
+            "description": "早间、午间、晚间。"
+          },
+          "recent_requests": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上日同格本平台叫车请求数，首日为交接记录。"
+          },
+          "recent_completed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上日同格本平台完单数，首日为交接记录。"
+          },
+          "recent_online": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上日同格本平台可接单司机人数，按人去重。首日为交接记录。"
+          },
+          "recent_cancelled": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上日同格本平台配车后、接驾阶段取消的单数，首日为交接记录。"
+          },
+          "search_index": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "该区段当天开盘前的出行相关搜索热度指数。各区段统一以历史基准 100 计。"
+          },
+          "driver_plans": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "开盘前在本平台申报有意在该区段接单的司机人数，包含多平台司机，意向可更改。",
+            "maximum": 6000
+          },
+          "rival_coupon_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "同行当日公开乘客券面额，分/单。"
+          },
+          "rival_bonus_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "同行当日公开司机奖励，分/单。"
+          },
+          "notice": {
+            "type": "string",
+            "enum": [
+              "routine",
+              "metro_service_change",
+              "rail_arrivals",
+              "roadworks"
+            ],
+            "description": "该片区当天该窗口的公开交通通告，依次为常规、地铁服务调整、铁路到站、道路施工。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "zone",
+          "slot",
+          "recent_requests",
+          "recent_completed",
+          "recent_online",
+          "recent_cancelled",
+          "search_index",
+          "driver_plans",
+          "rival_coupon_fen",
+          "rival_bonus_fen",
+          "notice"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "已结束的经营日。",
+            "maximum": 14
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CellReceipt"
+            },
+            "description": "按片区和时段出具的逐格回单。",
+            "minItems": 9,
+            "maxItems": 9
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "全城该日完单数。"
+          },
+          "coupon_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "全城该日实付乘客券总额，分。"
+          },
+          "bonus_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "全城该日实付司机奖励总额，分。"
+          },
+          "service_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "全城该日完单履约费用，分。"
+          },
+          "daily_project_fee_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "全城该日专项值守费，分。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "day",
+          "cells",
+          "completed",
+          "coupon_cost_fen",
+          "bonus_cost_fen",
+          "service_cost_fen",
+          "daily_project_fee_fen"
+        ]
+      },
+      "CellReceipt": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "enum": [
+              "residential",
+              "business",
+              "hub"
+            ],
+            "description": "居住区、商务区、交通枢纽。"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "midday",
+              "evening"
+            ],
+            "description": "早间、午间、晚间。"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该上车区、该时段的本平台叫车请求数。"
+          },
+          "online": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该区、该时段本平台可接单司机人数，按人去重。"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该上车区、该时段的本平台完单数。"
+          },
+          "unmatched": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该上车区、该时段本平台未能配到车的请求数。"
+          },
+          "cancelled": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该上车区、该时段本平台配车后在接驾阶段取消的单数。"
+          },
+          "arrivals": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台载客完单后在该区到达的车次，按目的区统计。"
+          },
+          "empty_departures": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台在线司机从该区空驶前往其他区的车次。"
+          },
+          "coupon_approved": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该区段当日批准发放的乘客券名额，张。"
+          },
+          "bonus_approved": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该区段当日批准发布的司机奖励名额，笔。"
+          },
+          "coupon_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台在该上车区与时段实际兑付的乘客券张数。"
+          },
+          "bonus_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台在该上车区与时段实际兑付的司机奖励笔数。"
+          },
+          "coupon_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该格实付乘客券总额，分。"
+          },
+          "bonus_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该格实付司机奖励总额，分。"
+          },
+          "mean_pickup_minutes": {
+            "type": "number",
+            "minimum": 0,
+            "description": "已配车请求的平均预计接驾分钟数，含配车后取消，无配车时为 0。"
+          },
+          "coupon_reached": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台该格正面额乘客券实际发送到的人数。"
+          },
+          "bonus_reached": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台该格正面额司机奖励通知实际发送到的人数。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "zone",
+          "slot",
+          "requests",
+          "online",
+          "completed",
+          "unmatched",
+          "cancelled",
+          "arrivals",
+          "empty_departures",
+          "coupon_approved",
+          "bonus_approved",
+          "coupon_count",
+          "bonus_count",
+          "coupon_cost_fen",
+          "bonus_cost_fen",
+          "mean_pickup_minutes",
+          "coupon_reached",
+          "bonus_reached"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "当天唯一的动作。金额和名额必须以十进制 JSON 整数字面量编码。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当天开盘报表，含最近已公布的经营记录。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

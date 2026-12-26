@@ -1,0 +1,498 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "二手手机回收工作台",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "按本期条款执行"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "properties": {
+          "desk1": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "desk2": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "visit1": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "visit2": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "mail1": {
+            "$ref": "#/components/schemas/Instruction"
+          },
+          "mail2": {
+            "$ref": "#/components/schemas/Instruction"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Instruction": {
+        "type": "object",
+        "properties": {
+          "budget": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "推广预算，元"
+          },
+          "checks": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "申请预核验份数"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "整行当日预约上限"
+          },
+          "direct": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "非负整数"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "基础报价，依次为保底、A 加价、B 加价，元。null 表示不报价。"
+          },
+          "clear": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "非负整数"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "未见异常，依次为保底、A 加价、B 加价，元。null 表示不报价。"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "非负整数"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "需复核，依次为保底、A 加价、B 加价，元。null 表示不报价。"
+          },
+          "missing": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "非负整数"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "资料不足，依次为保底、A 加价、B 加价，元。null 表示不报价。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          },
+          "rounds": {
+            "type": "integer",
+            "const": 28
+          },
+          "available_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "可用整元"
+          },
+          "held_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "冻结款，分"
+          },
+          "receivable_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "未到账净款，分"
+          },
+          "remitted_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "已到账净款，分"
+          },
+          "stock": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "非负整数"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "inspection_slots": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "非负整数"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "wholesale": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "remittance_days": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "enum": [
+                2,
+                3
+              ]
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "channels": {
+            "type": "object",
+            "properties": {
+              "desk1": {
+                "$ref": "#/components/schemas/Channel"
+              },
+              "desk2": {
+                "$ref": "#/components/schemas/Channel"
+              },
+              "visit1": {
+                "$ref": "#/components/schemas/Channel"
+              },
+              "visit2": {
+                "$ref": "#/components/schemas/Channel"
+              },
+              "mail1": {
+                "$ref": "#/components/schemas/Channel"
+              },
+              "mail2": {
+                "$ref": "#/components/schemas/Channel"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "desk1",
+              "desk2",
+              "visit1",
+              "visit2",
+              "mail1",
+              "mail2"
+            ]
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "rounds",
+          "available_yuan",
+          "held_fen",
+          "receivable_fen",
+          "remitted_fen",
+          "stock",
+          "inspection_slots",
+          "wholesale",
+          "remittance_days",
+          "channels",
+          "receipt"
+        ]
+      },
+      "Channel": {
+        "type": "object",
+        "properties": {
+          "contact_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "单价，元"
+          },
+          "positions": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "推广位置"
+          },
+          "peer_yuan": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "contact_yuan",
+          "positions",
+          "peer_yuan"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 27
+          },
+          "panel": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "minItems": 15,
+              "maxItems": 15
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "flow": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "minItems": 13,
+              "maxItems": 13
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "minItems": 16,
+              "maxItems": 16
+            }
+          },
+          "spent_fen": {
+            "type": "object",
+            "properties": {
+              "fixed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "promotion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "checks": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "intake": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "returned": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "purchase": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              },
+              "shipping": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "非负整数"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "maxProperties": 0
+          },
+          {
+            "required": [
+              "day",
+              "panel",
+              "flow",
+              "lots",
+              "spent_fen"
+            ]
+          }
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

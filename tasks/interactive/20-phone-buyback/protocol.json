@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/phone-buyback",
+  "task_version": "1.0.4",
+  "world_version": "1.0.0",
+  "rounds": 28,
+  "clearing_rounds": 10,
+  "period_word": "天",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    4709901,
+    4709902
+  ],
+  "operating_days": 28,
+  "clearing_period_unit": "natural_day"
+}

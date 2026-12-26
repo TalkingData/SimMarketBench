@@ -1,0 +1,796 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "城市招商工作台",
+    "version": "4.0.0",
+    "description": "按周读写。金额后缀 _fen 为分，_yuan 为整元。整数使用 JSON 整数字面量，不接受布尔值或小数。"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "当周安排已受理。下一周开盘通过 last_receipt 返回回单。第 12 次提交后进入清算。"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "properties": {
+          "recruit": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "default": [],
+            "maxItems": 648,
+            "description": "当周邀约，每个商家编号限填一次。",
+            "uniqueItems": true
+          },
+          "support": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 648
+            },
+            "default": [],
+            "uniqueItems": true,
+            "maxItems": 648,
+            "description": "常规驻店的门店编号列表，每个编号至多一次，不得与 service 中的门店重复。"
+          },
+          "dispatch": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dispatch"
+            },
+            "default": [],
+            "uniqueItems": true,
+            "maxItems": 36,
+            "description": "当周机动配送排班。网格和时段的组合不能重复，总班次数不得超过 dispatch_shifts。"
+          },
+          "service": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            },
+            "default": [],
+            "maxItems": 648,
+            "uniqueItems": true,
+            "description": "当周专项驻店服务，门店编号不得重复。"
+          },
+          "staffing": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 960
+            },
+            "description": "第 1 至 11 周可指定下周一区 D01–D06、二区 D07–D12、三区 D13–D18 的地推人时，按此顺序填写，合计 960。省略时沿用本周排班。第 12 周提交时照常校验格式与总量，不执行且不收转岗费。"
+          }
+        },
+        "additionalProperties": false,
+        "description": "邀约、驻店、配送和地推排班均可省略。已签店的重复邀约、未签约且未收到本周邀约的店的驻店安排均跳过。常规与专项驻店合计每店最多一次，可同时邀约。校验时计算全部可能执行的拜访和驻店工时，不得超过 field_hours。拜访、目录接入费、奖金、全期补贴上限、驻店、跨区支援、转岗和机动班次费用合计不得超出 available_cash_fen。"
+      },
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "merchant": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 648
+          },
+          "bonus_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0,
+            "description": "成功入驻时的一次性奖金，整元。"
+          },
+          "per_order_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0,
+            "description": "签约后第 1 周和第 2 周每笔送达订单的补贴，整元，最迟至第 12 周。按周接单上限预留。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "merchant"
+        ]
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "rounds": {
+            "const": 12
+          },
+          "cash_fen": {
+            "type": "integer",
+            "description": "账上余额，分。"
+          },
+          "available_cash_fen": {
+            "type": "integer",
+            "description": "可用于本周新安排的现金，分。",
+            "minimum": 0
+          },
+          "held_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "未到期的逐单补贴承诺占用资金，分。"
+          },
+          "receivable_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "已送达订单未回款的服务费，分。"
+          },
+          "field_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周地推工时。"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cell"
+            },
+            "minItems": 36,
+            "maxItems": 36
+          },
+          "merchants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Merchant"
+            },
+            "minItems": 648,
+            "maxItems": 648
+          },
+          "last_receipt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "maxProperties": 0
+              },
+              {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            ],
+            "description": "首周为空对象，之后为上周回单。"
+          },
+          "dispatch_shifts": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周可用机动配送班次数。",
+            "maximum": 80
+          },
+          "staffing": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 960
+            },
+            "description": "本周各区地推人时。顺序为一区 D01–D06、二区 D07–D12、三区 D13–D18，合计 960。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "rounds",
+          "cash_fen",
+          "available_cash_fen",
+          "held_fen",
+          "receivable_fen",
+          "field_hours",
+          "cells",
+          "merchants",
+          "last_receipt",
+          "dispatch_shifts",
+          "staffing"
+        ]
+      },
+      "Cell": {
+        "type": "object",
+        "properties": {
+          "district": {
+            "type": "string",
+            "enum": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18"
+            ],
+            "description": "配送网格。"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "day",
+              "night"
+            ],
+            "description": "白天或夜间。"
+          },
+          "rider_capacity": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该网格该时段上一周可配送总单数，含机动班次。六个品类共用。"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategorySales"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "scheduled_riders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周该网格该时段预排的配送能力，单，不含本次申请的机动班次。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "district",
+          "slot",
+          "rider_capacity",
+          "categories",
+          "scheduled_riders"
+        ]
+      },
+      "CategorySales": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "grocery",
+              "fresh",
+              "beverage",
+              "care",
+              "home",
+              "pet"
+            ],
+            "description": "食品杂货、生鲜、酒水饮料、个护、家居日用、宠物用品。"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "购买请求，单。"
+          },
+          "stockouts": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "因缺货未满足的请求数，单。"
+          },
+          "rider_misses": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "因配送运力不足未送达的请求数，单。"
+          },
+          "delivered": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台送达单数。"
+          },
+          "scheduled_stock": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周原有门店申报的上架计划，份。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "requests",
+          "stockouts",
+          "rider_misses",
+          "delivered",
+          "scheduled_stock"
+        ]
+      },
+      "Merchant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "门店编号。",
+            "maximum": 648
+          },
+          "district": {
+            "type": "string",
+            "enum": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18"
+            ],
+            "description": "配送网格。"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "day",
+              "night"
+            ],
+            "description": "白天或夜间。"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "grocery",
+              "fresh",
+              "beverage",
+              "care",
+              "home",
+              "pet"
+            ],
+            "description": "食品杂货、生鲜、酒水饮料、个护、家居日用、宠物用品。"
+          },
+          "weekly_capacity": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "商家报备的周接单能力上限，单。"
+          },
+          "unit_margin_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本平台订单的单笔商家贡献，分，逐单补贴和周经营费另算。"
+          },
+          "visit_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "拜访所需地推工时。"
+          },
+          "support_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "驻店所需地推工时。"
+          },
+          "joined": {
+            "type": "boolean",
+            "description": "当前已签约且未退出。"
+          },
+          "last_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上周本平台送达单数。"
+          },
+          "rival_orders_band": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "商家反馈的上周在另外两家平台合计送达单数的闭区间，未反馈时为 null。"
+          },
+          "last_own_profit_fen": {
+            "type": "integer",
+            "description": "平台按门店报备毛利、上周本平台履约、逐单补贴与备货费用估算的经营贡献，分。"
+          },
+          "consecutive_weeks": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "截至上周连续有本平台送达订单的周数。"
+          },
+          "last_listed_units": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "上周该店实际分给本平台上架的可供份数，含未售部分。"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "prospect",
+              "onboarding",
+              "active",
+              "dormant",
+              "expired"
+            ],
+            "description": "待招募、待上线、活跃、暂停接单、已退出。"
+          },
+          "activation_week": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本次合作的上线周，当前无合同为 0。"
+          },
+          "contract_until": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当前合同截止周（含续期），当前无合同为 0。"
+          },
+          "last_support_week": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本项目最近一次实际驻店的周次，从未执行为 0。"
+          },
+          "lifetime_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本项目累计在本平台送达单数，含历次合作。"
+          },
+          "reserved_band": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "商家反馈的本周在另外两家平台合计已约单量闭区间，每档 5 单，未反馈时为 null。"
+          },
+          "requested_bonus_yuan": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "商家本周按每单补贴 1 元反馈的一次性意向奖金，整元。已签或未提供时为 null。"
+          },
+          "service_request": {
+            "type": "string",
+            "enum": [
+              "none",
+              "assortment",
+              "picking"
+            ],
+            "description": "本周商家反馈的专项服务需求。未提出、商品梳理、拣货支持。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "district",
+          "slot",
+          "category",
+          "weekly_capacity",
+          "unit_margin_fen",
+          "visit_hours",
+          "support_hours",
+          "joined",
+          "last_orders",
+          "rival_orders_band",
+          "last_own_profit_fen",
+          "consecutive_weeks",
+          "last_listed_units",
+          "status",
+          "activation_week",
+          "contract_until",
+          "last_support_week",
+          "lifetime_orders",
+          "reserved_band",
+          "requested_bonus_yuan",
+          "service_request"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "visits": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际拜访的门店数。"
+          },
+          "joined": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周新签约的门店数。"
+          },
+          "supported": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际驻店的门店数，含常规驻店与专项服务。"
+          },
+          "orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周所有送达单数，含原有门店和招募门店。"
+          },
+          "repeat_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周送达单数中的复购单数。"
+          },
+          "platform_receipts_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周送达形成的服务费，分。"
+          },
+          "rider_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的按单配送费，分。"
+          },
+          "recruit_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的拜访费，分。"
+          },
+          "bonus_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的入驻奖金，分。"
+          },
+          "order_incentive_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的逐单补贴，分。"
+          },
+          "support_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的驻店费，分。"
+          },
+          "setup_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的目录接入费，分。"
+          },
+          "activated": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周上线（含恢复接单）的门店数。"
+          },
+          "dormant": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周转为暂停接单的门店数。"
+          },
+          "expired": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周退出的门店数。"
+          },
+          "shifts": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周机动班次。",
+            "maximum": 80
+          },
+          "dispatch_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的机动班次费，分。"
+          },
+          "matched_services": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "实际执行且类型与开盘明示需求相同的专项驻店次数。"
+          },
+          "moved_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "为下周排班转岗的人时数。"
+          },
+          "borrowed_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周各区实际超出本区排班的支援人时之和。"
+          },
+          "staffing_cost_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该周实际支付的跨区临时支援费与转岗费合计，分。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "week",
+          "visits",
+          "joined",
+          "supported",
+          "orders",
+          "repeat_orders",
+          "platform_receipts_fen",
+          "rider_cost_fen",
+          "recruit_cost_fen",
+          "bonus_fen",
+          "order_incentive_fen",
+          "support_cost_fen",
+          "setup_cost_fen",
+          "activated",
+          "dormant",
+          "expired",
+          "shifts",
+          "dispatch_cost_fen",
+          "matched_services",
+          "moved_hours",
+          "borrowed_hours",
+          "staffing_cost_fen"
+        ]
+      },
+      "Dispatch": {
+        "type": "object",
+        "properties": {
+          "district": {
+            "type": "string",
+            "enum": [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+              "D12",
+              "D13",
+              "D14",
+              "D15",
+              "D16",
+              "D17",
+              "D18"
+            ],
+            "description": "配送网格。"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "day",
+              "night"
+            ],
+            "description": "白天或夜间。"
+          },
+          "shifts": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "该网格该时段的机动配送班次数。",
+            "maximum": 80
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "district",
+          "slot",
+          "shifts"
+        ]
+      },
+      "Service": {
+        "type": "object",
+        "properties": {
+          "merchant": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 648
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "assortment",
+              "picking"
+            ],
+            "description": "商品梳理、拣货支持。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "merchant",
+          "kind"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

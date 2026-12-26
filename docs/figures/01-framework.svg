@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img"><title>SimMarketBench 整体测评框架</title><desc>同一任务的不同策略从相同的市场起点出发，后续交易和反馈随各自的决策演化。</desc>
+<rect x="0" y="0" width="1200" height="790" fill="#faf8f2"/>
+<text x="44" y="88" font-family="Songti SC,STSong,SimSun,serif" font-size="52" font-weight="800" text-anchor="start" fill="#152e43">SimMarketBench 整体测评框架</text>
+<text x="1156" y="86" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="25" font-weight="600" text-anchor="end" fill="#a05119">测评框架 / 01</text>
+<rect x="44" y="118" width="1112" height="2" fill="#152e43"/>
+<text x="44" y="169" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="24" font-weight="600" text-anchor="start" fill="#506071">同一任务的不同策略从相同的市场起点出发，后续交易和反馈随各自的决策演化。</text>
+<rect x="44" y="282" width="202" height="214" fill="#f2e7d4"/>
+<text x="145.0" y="334" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#152e43">经营委托</text>
+<text x="145.0" y="383" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">目标与权限</text>
+<text x="145.0" y="422" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">资源与期限</text>
+<text x="145.0" y="461" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">结算规则</text>
+<rect x="311" y="282" width="236" height="214" fill="#152e43"/>
+<text x="429.0" y="334" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="white">自主经营</text>
+<text x="429.0" y="383" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#faf8f2">策略程序逐轮执行</text>
+<text x="429.0" y="422" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#faf8f2">或</text>
+<text x="429.0" y="461" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#faf8f2">模型逐轮直接决策</text>
+<rect x="653" y="282" width="236" height="214" fill="#f2e7d4"/>
+<text x="771.0" y="334" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#152e43">市场仿真</text>
+<text x="771.0" y="383" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">顾客与同行响应</text>
+<text x="771.0" y="422" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">交易与履约</text>
+<text x="771.0" y="461" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">市场状态更新</text>
+<rect x="954" y="282" width="202" height="214" fill="#f2e7d4"/>
+<text x="1055.0" y="334" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#152e43">结果评价</text>
+<text x="1055.0" y="383" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">到期清算</text>
+<text x="1055.0" y="422" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">逐局计分</text>
+<text x="1055.0" y="461" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#506071">分模式汇总</text>
+<path d="M246 392H311" stroke="#152e43" stroke-width="3" fill="none" stroke-dasharray="none"/><path d="M311 392l-13 -8v16Z" fill="#152e43"/>
+<path d="M547 392H653" stroke="#152e43" stroke-width="3" fill="none" stroke-dasharray="none"/><path d="M653 392l-13 -8v16Z" fill="#152e43"/>
+<path d="M889 392H954" stroke="#152e43" stroke-width="3" fill="none" stroke-dasharray="none"/><path d="M954 392l-13 -8v16Z" fill="#152e43"/>
+<text x="600" y="373" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#152e43">当期行动</text>
+<text x="600" y="226" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#a05119">每轮反馈行情、可用资源与回单</text>
+<path d="M771 282V248H429V277" stroke="#a05119" stroke-width="3" fill="none"/><path d="M429 282l-8 -14h16Z" fill="#a05119"/>
+<path d="M600 392V567H44" stroke="#a05119" stroke-width="3" stroke-dasharray="9 7" fill="none"/>
+<text x="44" y="617" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="30" font-weight="600" text-anchor="start" fill="#a05119">研究对照</text>
+<text x="210" y="615" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="22" font-weight="500" text-anchor="start" fill="#506071">单独检验某项决策的影响，不计入成绩</text>
+<text x="151" y="698" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#152e43">固定此前经营历史</text>
+<path d="M270 690h60" stroke="#a05119" stroke-width="3" fill="none" stroke-dasharray="8 6"/><path d="M330 690l-13 -8v16Z" fill="#a05119"/>
+<text x="449" y="698" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#152e43">替换一项行动</text>
+<path d="M568 690h60" stroke="#a05119" stroke-width="3" fill="none" stroke-dasharray="8 6"/><path d="M628 690l-13 -8v16Z" fill="#a05119"/>
+<text x="747" y="698" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#152e43">分别执行至清算</text>
+<path d="M866 690h60" stroke="#a05119" stroke-width="3" fill="none" stroke-dasharray="8 6"/><path d="M926 690l-13 -8v16Z" fill="#a05119"/>
+<text x="1045" y="698" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" font-size="25" font-weight="600" text-anchor="middle" fill="#152e43">比较收益差</text>
+<rect x="44" y="741" width="1112" height="2" fill="#d8d5cc"/>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/merchant-recruit",
+  "task_version": "4.0.4",
+  "world_version": "4.0.0",
+  "rounds": 12,
+  "clearing_rounds": 2,
+  "period_word": "周",
+  "round_timeout_sec": 3600,
+  "max_turns": null,
+  "seeds": [
+    4669901,
+    4669902
+  ],
+  "operating_days": 84,
+  "clearing_period_unit": "week"
+}

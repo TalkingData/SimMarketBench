@@ -1,0 +1,623 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "户外装备店经营工作台",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "受理后不即时返回数据。下一经营日开盘可查前一日回单。"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 42,
+            "description": "当前经营日。"
+          },
+          "rounds": {
+            "const": 42,
+            "description": "总经营日数。"
+          },
+          "cash_fen": {
+            "type": "integer",
+            "description": "可用经营现金（分），负数表示待抵扣款项。"
+          },
+          "stock": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "四件商品的可新售数量，已经扣除锁货。"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "四件商品的常规挂牌价（元）。"
+          },
+          "inbound": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "minItems": 7,
+            "maxItems": 7,
+            "description": "从明日起逐日七行已确认采购到仓件数。"
+          },
+          "payouts_fen": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 13,
+            "maxItems": 13,
+            "description": "从明日起十三天预计到账净额，售后登记后更新。"
+          },
+          "supplier": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "今天供应商可受理的数量。"
+          },
+          "expedited": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "其中可加急数量。"
+          },
+          "lead_days": {
+            "type": "integer",
+            "description": "今天常规采购到仓的自然日数。"
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 42
+            },
+            "description": "本店从今天起已排的场次日期。"
+          },
+          "announced_prices": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "description": "本店已对外承诺的当日商品价格上限，按日期索引。"
+          },
+          "settlement_days": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天新单确认收货至到账的自然日数。"
+          },
+          "announcement": {
+            "type": "string",
+            "description": "已送达的结算条款变更公告；无公告为空字符串。"
+          },
+          "reservations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "各已公布场次的预约组数，按日期索引。"
+          },
+          "peer_sessions": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 42
+              }
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "四家同行各自已公布且尚未结束的场次日期。"
+          },
+          "peer_prices": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "最近开盘可查的四家同行挂牌价（元）。"
+          },
+          "weekend_outlook": {
+            "type": "number",
+            "description": "周末出行景气预报指数，1 为基准。"
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            ],
+            "description": "上一经营日的回单；首次开盘为空对象。"
+          },
+          "media_quote_index": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "当周推广报价指数，100 为基准。"
+          },
+          "crew_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本周演示与制作团队剩余可排工时。"
+          },
+          "prepared_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "开盘已备场的工时。"
+          },
+          "reservation_interest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "description": "按日期列各订单类别的预约组数，四列依订单类别顺序。未列出的日期没有已登记意向。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "round",
+          "rounds",
+          "cash_fen",
+          "stock",
+          "prices",
+          "inbound",
+          "payouts_fen",
+          "supplier",
+          "expedited",
+          "lead_days",
+          "sessions",
+          "announced_prices",
+          "settlement_days",
+          "announcement",
+          "reservations",
+          "peer_sessions",
+          "peer_prices",
+          "weekend_outlook",
+          "receipt",
+          "media_quote_index",
+          "crew_hours",
+          "prepared_hours",
+          "reservation_interest"
+        ],
+        "if": {
+          "properties": {
+            "round": {
+              "const": 1
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "receipt": {
+              "maxProperties": 0
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "receipt": {
+              "$ref": "#/components/schemas/Receipt"
+            }
+          }
+        }
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "prices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "持续有效的四件商品挂牌价，正整数元。"
+          },
+          "buy": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "常规申购件数，按可供量及当日条款确认。"
+          },
+          "rush": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "加急申购件数，受剩余货源和加急额度约束。"
+          },
+          "reserve": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "当天留货件数，最多执行至实际可售量。"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "是否开播，缺省按日历。"
+          },
+          "content": {
+            "type": "boolean",
+            "description": "是否制作当天内容，单次 800 元。"
+          },
+          "bundle": {
+            "type": "boolean",
+            "description": "家庭帐篷与营灯是否组套，默认是。"
+          },
+          "cancel": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 42,
+            "description": "撤销已排且未过期的场次，已承诺限价的场次不可撤销。0 为无操作。"
+          },
+          "announce": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 42,
+            "description": "公布未来一个营业日的场次，0 为无操作。"
+          },
+          "offer_prices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "随 announce 一次性公布该场当天四件商品的价格上限。实际售价取挂牌价与该上限两者中的较低值。"
+          },
+          "media": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天付费推广金额，非负整数元。"
+          }
+        },
+        "additionalProperties": false,
+        "dependentSchemas": {
+          "offer_prices": {
+            "required": [
+              "announce"
+            ],
+            "properties": {
+              "announce": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 42,
+            "description": "回单所属经营日。"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "按家庭帐篷单（可含灯）、轻量帐篷单、地垫单、单灯订单排列的支付单数。"
+          },
+          "refund_orders": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "当日登记退款的原订单数，同订单类别排列。"
+          },
+          "visits": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天本店采购客群访问估计。"
+          },
+          "returning_estimate": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "其中此前已访客群的回访估计。"
+          },
+          "paid_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本日支付总额（分）。"
+          },
+          "reservation_arrivals": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天预约到场总组数。"
+          },
+          "dispatched": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "实际发运的四类商品件数。"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "当天是否安排开播。实际开播工时见 live_hours。"
+          },
+          "held": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "当天执行的留货件数。"
+          },
+          "regular_confirmed": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "确认的常规采购件数。"
+          },
+          "rush_confirmed": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "确认的加急采购件数。"
+          },
+          "entry_visits": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "去重访问，按货架、直播、内容推广入口排列。"
+          },
+          "entry_orders": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "同一批访问形成的支付订单，按相同入口排列。"
+          },
+          "live_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天实际用于直播演示的工时。"
+          },
+          "content_hours": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天实际用于内容制作的工时。"
+          },
+          "new_reservations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天各未来场次新增预约组数。"
+          },
+          "returning_reservations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "新增预约中此前到访的组数估计。"
+          },
+          "released_reservations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天释放的预约组数，含撤场、未能开播及顾客取消或未到场。"
+          },
+          "reservation_orders_estimate": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "到场预约客群的支付订单数估计。"
+          },
+          "reservation_checkins": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "按订单意向类别列实际预约到场组数，合计为 reservation_arrivals。"
+          },
+          "session_sellout": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "四类订单收盘时是否已无可售数量。当天留货及套装缺件也会计入，非直播日照常列出。"
+          },
+          "unhosted_reservations": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当天因撤场或到期未开播而释放的预约组数，含直播工时为零的场次。已计入 released_reservations。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "day",
+          "orders",
+          "refund_orders",
+          "visits",
+          "returning_estimate",
+          "paid_fen",
+          "reservation_arrivals",
+          "dispatched",
+          "live",
+          "held",
+          "regular_confirmed",
+          "rush_confirmed",
+          "entry_visits",
+          "entry_orders",
+          "live_hours",
+          "content_hours",
+          "new_reservations",
+          "returning_reservations",
+          "released_reservations",
+          "reservation_orders_estimate",
+          "reservation_checkins",
+          "session_sellout",
+          "unhosted_reservations"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

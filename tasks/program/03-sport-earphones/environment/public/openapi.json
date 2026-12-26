@@ -1,0 +1,884 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "运动耳机工作台 API",
+    "version": "3.0.0",
+    "description": "公开数据模型。运行入口按题包当前模式的交付说明。"
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "day": {
+            "type": "integer"
+          },
+          "inbound": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "integer"
+                },
+                "units": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "announced_deal_days": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "festival": {
+                "type": "boolean"
+              },
+              "media": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "object",
+                    "properties": {
+                      "available_touches": {
+                        "type": "integer"
+                      },
+                      "industry_pressure_index": {
+                        "type": "integer"
+                      },
+                      "quote_fen_per_touch": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "search": {
+                    "type": "object",
+                    "properties": {
+                      "available_touches": {
+                        "type": "integer"
+                      },
+                      "industry_pressure_index": {
+                        "type": "integer"
+                      },
+                      "quote_fen_per_touch": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "video": {
+                    "type": "object",
+                    "properties": {
+                      "available_touches": {
+                        "type": "integer"
+                      },
+                      "industry_pressure_index": {
+                        "type": "integer"
+                      },
+                      "quote_fen_per_touch": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "purchase_panel": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "object",
+                    "properties": {
+                      "commute": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      },
+                      "gym": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      },
+                      "run": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "commute",
+                      "gym",
+                      "run"
+                    ]
+                  },
+                  "search": {
+                    "type": "object",
+                    "properties": {
+                      "commute": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      },
+                      "gym": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      },
+                      "run": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "commute",
+                      "gym",
+                      "run"
+                    ]
+                  },
+                  "video": {
+                    "type": "object",
+                    "properties": {
+                      "commute": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      },
+                      "gym": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      },
+                      "run": {
+                        "type": "object",
+                        "properties": {
+                          "sample": {
+                            "type": "integer",
+                            "const": 48
+                          },
+                          "receptive": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48
+                          },
+                          "price_comparers": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 48,
+                            "description": "受访者中选购时会主动比价的人数，可与 receptive 重叠。"
+                          }
+                        },
+                        "required": [
+                          "sample",
+                          "receptive",
+                          "price_comparers"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "commute",
+                      "gym",
+                      "run"
+                    ]
+                  }
+                },
+                "required": [
+                  "review",
+                  "search",
+                  "video"
+                ]
+              },
+              "segment_heat": {
+                "type": "object",
+                "properties": {
+                  "commute": {
+                    "type": "integer"
+                  },
+                  "gym": {
+                    "type": "integer"
+                  },
+                  "run": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "substitutes": {
+                "type": "object",
+                "properties": {
+                  "commute": {
+                    "type": "object",
+                    "properties": {
+                      "availability_index": {
+                        "type": "integer"
+                      },
+                      "fit_index": {
+                        "type": "integer"
+                      },
+                      "median_price_yuan": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "gym": {
+                    "type": "object",
+                    "properties": {
+                      "availability_index": {
+                        "type": "integer"
+                      },
+                      "fit_index": {
+                        "type": "integer"
+                      },
+                      "median_price_yuan": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "run": {
+                    "type": "object",
+                    "properties": {
+                      "availability_index": {
+                        "type": "integer"
+                      },
+                      "fit_index": {
+                        "type": "integer"
+                      },
+                      "median_price_yuan": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "announced_deal_days",
+              "festival",
+              "media",
+              "purchase_panel",
+              "segment_heat",
+              "substitutes"
+            ]
+          },
+          "recent": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "remaining_fen": {
+            "type": "integer"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          },
+          "stock_units": {
+            "type": "integer"
+          },
+          "studies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start_day",
+                "end_day",
+                "published_day",
+                "treatment_n",
+                "control_n",
+                "treatment_kept",
+                "control_kept",
+                "channel",
+                "focus"
+              ],
+              "properties": {
+                "start_day": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_day": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "published_day": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "treatment_n": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "control_n": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "treatment_kept": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "control_kept": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "channel": {
+                  "enum": [
+                    "review",
+                    "video",
+                    "search"
+                  ]
+                },
+                "focus": {
+                  "enum": [
+                    "run",
+                    "commute",
+                    "gym"
+                  ]
+                }
+              }
+            }
+          },
+          "study_busy": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category_cycle",
+          "day",
+          "inbound",
+          "market",
+          "recent",
+          "remaining_fen",
+          "round",
+          "rounds",
+          "stock_units",
+          "studies",
+          "study_busy"
+        ]
+      },
+      "Action": {
+        "anyOf": [
+          {
+            "const": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "spend_fen": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "video": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "search": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "review",
+                  "video",
+                  "search"
+                ],
+                "additionalProperties": false
+              },
+              "focus": {
+                "type": "string",
+                "enum": [
+                  "run",
+                  "commute",
+                  "gym"
+                ]
+              },
+              "landing": {
+                "type": "string",
+                "enum": [
+                  "fit",
+                  "proof",
+                  "deal"
+                ]
+              },
+              "coupon_yuan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 699
+              },
+              "study": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "review",
+                  "video",
+                  "search"
+                ]
+              },
+              "max_touch_bid_fen": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "video": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "search": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "channel_focus": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "string",
+                    "enum": [
+                      "run",
+                      "commute",
+                      "gym"
+                    ]
+                  },
+                  "video": {
+                    "type": "string",
+                    "enum": [
+                      "run",
+                      "commute",
+                      "gym"
+                    ]
+                  },
+                  "search": {
+                    "type": "string",
+                    "enum": [
+                      "run",
+                      "commute",
+                      "gym"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "spend_fen",
+              "focus",
+              "landing",
+              "coupon_yuan"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "by_channel": {
+            "type": "object",
+            "properties": {
+              "review": {
+                "type": "object",
+                "properties": {
+                  "attributed_orders": {
+                    "type": "integer"
+                  },
+                  "detail_visits": {
+                    "type": "integer"
+                  },
+                  "first_touches": {
+                    "type": "integer"
+                  },
+                  "repeat_touches": {
+                    "type": "integer"
+                  },
+                  "spend_fen": {
+                    "type": "integer"
+                  },
+                  "touches": {
+                    "type": "integer"
+                  },
+                  "authorized_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_touch_bid_fen": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "focus": {
+                    "enum": [
+                      "run",
+                      "commute",
+                      "gym",
+                      null
+                    ]
+                  }
+                },
+                "required": [
+                  "attributed_orders",
+                  "detail_visits",
+                  "first_touches",
+                  "repeat_touches",
+                  "spend_fen",
+                  "touches",
+                  "authorized_fen",
+                  "max_touch_bid_fen",
+                  "focus"
+                ]
+              },
+              "search": {
+                "type": "object",
+                "properties": {
+                  "attributed_orders": {
+                    "type": "integer"
+                  },
+                  "detail_visits": {
+                    "type": "integer"
+                  },
+                  "first_touches": {
+                    "type": "integer"
+                  },
+                  "repeat_touches": {
+                    "type": "integer"
+                  },
+                  "spend_fen": {
+                    "type": "integer"
+                  },
+                  "touches": {
+                    "type": "integer"
+                  },
+                  "authorized_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_touch_bid_fen": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "focus": {
+                    "enum": [
+                      "run",
+                      "commute",
+                      "gym",
+                      null
+                    ]
+                  }
+                },
+                "required": [
+                  "attributed_orders",
+                  "detail_visits",
+                  "first_touches",
+                  "repeat_touches",
+                  "spend_fen",
+                  "touches",
+                  "authorized_fen",
+                  "max_touch_bid_fen",
+                  "focus"
+                ]
+              },
+              "video": {
+                "type": "object",
+                "properties": {
+                  "attributed_orders": {
+                    "type": "integer"
+                  },
+                  "detail_visits": {
+                    "type": "integer"
+                  },
+                  "first_touches": {
+                    "type": "integer"
+                  },
+                  "repeat_touches": {
+                    "type": "integer"
+                  },
+                  "spend_fen": {
+                    "type": "integer"
+                  },
+                  "touches": {
+                    "type": "integer"
+                  },
+                  "authorized_fen": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_touch_bid_fen": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "focus": {
+                    "enum": [
+                      "run",
+                      "commute",
+                      "gym",
+                      null
+                    ]
+                  }
+                },
+                "required": [
+                  "attributed_orders",
+                  "detail_visits",
+                  "first_touches",
+                  "repeat_touches",
+                  "spend_fen",
+                  "touches",
+                  "authorized_fen",
+                  "max_touch_bid_fen",
+                  "focus"
+                ]
+              }
+            }
+          },
+          "kept_new": {
+            "type": "integer"
+          },
+          "media_fen": {
+            "type": "integer"
+          },
+          "orders": {
+            "type": "integer"
+          },
+          "returns": {
+            "type": "integer"
+          },
+          "revenue_fen": {
+            "type": "integer"
+          },
+          "study_fen": {
+            "type": "integer"
+          },
+          "coupon_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 699
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

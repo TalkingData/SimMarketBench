@@ -1,0 +1,835 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "通勤鞋工作台 API",
+    "version": "4.1.0",
+    "description": "公开数据模型。运行入口按题包当前模式的交付说明。"
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "category_cycle": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "integer"
+                  },
+                  "published_period": {
+                    "type": "integer"
+                  },
+                  "window_end": {
+                    "type": "integer"
+                  },
+                  "window_start": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          },
+          "channel": {
+            "type": "object",
+            "properties": {
+              "aftercare_due": {
+                "type": "integer"
+              },
+              "enquiries": {
+                "type": "object",
+                "properties": {
+                  "office": {
+                    "type": "integer"
+                  },
+                  "stand": {
+                    "type": "integer"
+                  },
+                  "walk": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "inquiry_purpose": {
+                "type": "object",
+                "properties": {
+                  "office": {
+                    "type": "object",
+                    "properties": {
+                      "fit_questions": {
+                        "type": "integer"
+                      },
+                      "sample": {
+                        "type": "integer"
+                      },
+                      "style_questions": {
+                        "type": "integer"
+                      },
+                      "wear_questions": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "stand": {
+                    "type": "object",
+                    "properties": {
+                      "fit_questions": {
+                        "type": "integer"
+                      },
+                      "sample": {
+                        "type": "integer"
+                      },
+                      "style_questions": {
+                        "type": "integer"
+                      },
+                      "wear_questions": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "walk": {
+                    "type": "object",
+                    "properties": {
+                      "fit_questions": {
+                        "type": "integer"
+                      },
+                      "sample": {
+                        "type": "integer"
+                      },
+                      "style_questions": {
+                        "type": "integer"
+                      },
+                      "wear_questions": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "inquiry_sample": {
+                "type": "integer"
+              },
+              "permanent_slots": {
+                "type": "integer"
+              },
+              "temp_slots": {
+                "type": "integer"
+              },
+              "tomorrow_agency": {
+                "type": "object",
+                "properties": {
+                  "min_yuan_per_slot": {
+                    "type": "integer"
+                  },
+                  "pool_slots": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "late_handover": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "late_handover"
+            ]
+          },
+          "day": {
+            "type": "integer"
+          },
+          "discovery": {
+            "type": "object",
+            "properties": {
+              "floor_yuan": {
+                "type": "object",
+                "properties": {
+                  "office": {
+                    "type": "integer"
+                  },
+                  "stand": {
+                    "type": "integer"
+                  },
+                  "walk": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "intent_index": {
+                "type": "object",
+                "properties": {
+                  "office": {
+                    "type": "integer"
+                  },
+                  "stand": {
+                    "type": "integer"
+                  },
+                  "walk": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "last_market": {
+                "type": "object",
+                "properties": {
+                  "brand": {
+                    "type": "object",
+                    "properties": {
+                      "office": {
+                        "type": "integer"
+                      },
+                      "stand": {
+                        "type": "integer"
+                      },
+                      "walk": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "day": {
+                    "type": "integer"
+                  },
+                  "other": {
+                    "type": "object",
+                    "properties": {
+                      "office": {
+                        "type": "integer"
+                      },
+                      "stand": {
+                        "type": "integer"
+                      },
+                      "walk": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "paid_fen": {
+                    "type": "integer"
+                  },
+                  "pool": {
+                    "type": "object",
+                    "properties": {
+                      "office": {
+                        "type": "integer"
+                      },
+                      "stand": {
+                        "type": "integer"
+                      },
+                      "walk": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "store_orders": {
+                    "type": "object",
+                    "properties": {
+                      "office": {
+                        "type": "integer"
+                      },
+                      "stand": {
+                        "type": "integer"
+                      },
+                      "walk": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "wallet_fen": {
+                "type": "integer"
+              }
+            }
+          },
+          "market": {
+            "type": "object",
+            "properties": {
+              "rating_count": {
+                "type": "integer"
+              },
+              "rival_focus": {
+                "type": "string"
+              },
+              "rival_offer_yuan": {
+                "type": "integer"
+              },
+              "segment_heat": {
+                "type": "object",
+                "properties": {
+                  "office": {
+                    "type": "integer"
+                  },
+                  "stand": {
+                    "type": "integer"
+                  },
+                  "walk": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "store_rating_x100": {
+                "type": "integer"
+              }
+            }
+          },
+          "recent": {
+            "$ref": "#/components/schemas/Receipt"
+          },
+          "research": {
+            "type": "object",
+            "properties": {
+              "available_day": {
+                "type": "integer"
+              },
+              "by_segment": {
+                "type": "object",
+                "properties": {
+                  "office": {
+                    "type": "object",
+                    "properties": {
+                      "long_walk": {
+                        "type": "integer"
+                      },
+                      "sample": {
+                        "type": "integer"
+                      },
+                      "wide_foot": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "stand": {
+                    "type": "object",
+                    "properties": {
+                      "long_walk": {
+                        "type": "integer"
+                      },
+                      "sample": {
+                        "type": "integer"
+                      },
+                      "wide_foot": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "walk": {
+                    "type": "object",
+                    "properties": {
+                      "long_walk": {
+                        "type": "integer"
+                      },
+                      "sample": {
+                        "type": "integer"
+                      },
+                      "wide_foot": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "field_day": {
+                "type": "integer"
+              }
+            }
+          },
+          "research_busy": {
+            "type": "boolean"
+          },
+          "round": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "integer"
+          },
+          "season": {
+            "type": "object",
+            "properties": {
+              "committed_regular": {
+                "type": "object",
+                "properties": {
+                  "flex": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  },
+                  "support": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "excess_tradein_fen": {
+                "type": "object",
+                "properties": {
+                  "flex": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  },
+                  "support": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "standard_cost_fen": {
+                "type": "object",
+                "properties": {
+                  "flex": {
+                    "type": "integer"
+                  },
+                  "support": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "tradein_capacity": {
+                "type": "object",
+                "properties": {
+                  "flex": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  },
+                  "support": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "tradein_fen": {
+                "type": "object",
+                "properties": {
+                  "flex": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  },
+                  "support": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "stock": {
+            "type": "object",
+            "properties": {
+              "flex": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "support": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "supply": {
+            "type": "object",
+            "properties": {
+              "flex": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "support": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "category_cycle",
+          "channel",
+          "day",
+          "discovery",
+          "market",
+          "recent",
+          "research",
+          "research_busy",
+          "round",
+          "rounds",
+          "season",
+          "stock",
+          "supply"
+        ]
+      },
+      "Action": {
+        "type": "object",
+        "properties": {
+          "audience": {
+            "type": "string",
+            "enum": [
+              "stand",
+              "walk",
+              "office"
+            ]
+          },
+          "shoe": {
+            "type": "string",
+            "enum": [
+              "flex",
+              "support"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "look",
+              "fit",
+              "test"
+            ]
+          },
+          "guide": {
+            "type": "string",
+            "enum": [
+              "none",
+              "chart",
+              "consult"
+            ]
+          },
+          "coupon_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 299
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "refund",
+              "exchange"
+            ]
+          },
+          "restock": {
+            "type": "object",
+            "properties": {
+              "shoe": {
+                "type": "string",
+                "enum": [
+                  "flex",
+                  "support"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 36,
+                "maximum": 43
+              },
+              "pairs": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "shoe",
+              "size",
+              "pairs"
+            ],
+            "additionalProperties": false
+          },
+          "research": {
+            "type": "boolean"
+          },
+          "exchange_reserve_pct": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "agency_slots": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "agency_bid_yuan": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visit_bid_yuan": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visit_cap_yuan": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "agency_award": {
+            "type": "object",
+            "properties": {
+              "capacity": {
+                "type": "integer"
+              },
+              "for_day": {
+                "type": "integer"
+              },
+              "own": {
+                "type": "integer"
+              },
+              "paid_fen": {
+                "type": "integer"
+              },
+              "requested": {
+                "type": "integer"
+              },
+              "rival": {
+                "type": "integer"
+              },
+              "turn": {
+                "type": "integer"
+              }
+            }
+          },
+          "consultations": {
+            "type": "integer"
+          },
+          "damaged": {
+            "type": "integer"
+          },
+          "day": {
+            "type": "integer"
+          },
+          "exchanges": {
+            "type": "integer"
+          },
+          "finance_fen": {
+            "type": "object",
+            "properties": {
+              "agency_fen": {
+                "type": "integer"
+              },
+              "commission_fen": {
+                "type": "integer"
+              },
+              "consult_fen": {
+                "type": "integer"
+              },
+              "expedite_fen": {
+                "type": "integer"
+              },
+              "goods_fen": {
+                "type": "integer"
+              },
+              "gross_fen": {
+                "type": "integer"
+              },
+              "outbound_fen": {
+                "type": "integer"
+              },
+              "refund_fen": {
+                "type": "integer"
+              },
+              "research_fen": {
+                "type": "integer"
+              },
+              "reverse_fen": {
+                "type": "integer"
+              },
+              "visit_fen": {
+                "type": "integer"
+              }
+            }
+          },
+          "gross_orders": {
+            "type": "integer"
+          },
+          "kept": {
+            "type": "integer"
+          },
+          "outbound_pairs": {
+            "type": "integer"
+          },
+          "reasons": {
+            "type": "object",
+            "properties": {
+              "change": {
+                "type": "integer"
+              },
+              "size": {
+                "type": "integer"
+              },
+              "use": {
+                "type": "integer"
+              },
+              "width": {
+                "type": "integer"
+              }
+            }
+          },
+          "referred_kept": {
+            "type": "integer"
+          },
+          "referred_orders": {
+            "type": "integer"
+          },
+          "refunds": {
+            "type": "integer"
+          },
+          "return_restock": {
+            "type": "integer"
+          },
+          "service_slots": {
+            "type": "object",
+            "properties": {
+              "checkout_slots": {
+                "type": "integer"
+              },
+              "consult_slots": {
+                "type": "integer"
+              },
+              "exchange_slots": {
+                "type": "integer"
+              },
+              "permanent_slots": {
+                "type": "integer"
+              },
+              "temp_slots": {
+                "type": "integer"
+              },
+              "unused_slots": {
+                "type": "integer"
+              }
+            }
+          },
+          "store_entries": {
+            "type": "integer"
+          },
+          "fittings": {
+            "type": "array",
+            "description": "昨日已处理的试穿结果，首日无此字段。",
+            "items": {
+              "type": "object",
+              "properties": {
+                "order_day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 49
+                },
+                "segment": {
+                  "enum": [
+                    "stand",
+                    "walk",
+                    "office"
+                  ]
+                },
+                "shoe": {
+                  "enum": [
+                    "flex",
+                    "support"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 36,
+                  "maximum": 43
+                },
+                "attempt": {
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "outcome": {
+                  "enum": [
+                    "kept",
+                    "refunded",
+                    "exchanged"
+                  ]
+                },
+                "reason": {
+                  "enum": [
+                    "",
+                    "size",
+                    "width",
+                    "use",
+                    "change"
+                  ]
+                },
+                "sent_size": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 36,
+                  "maximum": 43
+                },
+                "pairs": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "order_day",
+                "segment",
+                "shoe",
+                "size",
+                "attempt",
+                "outcome",
+                "reason",
+                "sent_size",
+                "pairs"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}

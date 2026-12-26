@@ -1,0 +1,16 @@
+{
+  "task_id": "marketing-benchmark/apparel-live",
+  "task_version": "3.0.1",
+  "world_version": "3.0.0",
+  "rounds": 18,
+  "clearing_rounds": 10,
+  "period_word": "段",
+  "round_timeout_sec": 300,
+  "max_turns": 20,
+  "seeds": [
+    4619901,
+    4619902
+  ],
+  "operating_days": 1,
+  "clearing_period_unit": "natural_day"
+}

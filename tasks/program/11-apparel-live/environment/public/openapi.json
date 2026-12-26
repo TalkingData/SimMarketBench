@@ -1,0 +1,415 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "女装店播工作台",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/observation": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "当期开盘报表，含已经公布的经营回单。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "readOpeningObservation"
+      }
+    },
+    "/action": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "description": "本期经营动作。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "按本期条款执行"
+          }
+        },
+        "operationId": "submitAction"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "enum": [
+              "tee",
+              "shirt",
+              "jacket",
+              "trousers",
+              "skirt",
+              "vest"
+            ],
+            "description": "主推款。缺省沿用前段，首段为 tee。"
+          },
+          "pair": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "tee",
+              "shirt",
+              "jacket",
+              "trousers",
+              "skirt",
+              "vest",
+              null
+            ],
+            "description": "第二款，须与主推款不同。省略或 null 为单款。"
+          },
+          "demo": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "fit",
+              "fabric",
+              "styling"
+            ],
+            "description": "overview 款式介绍（默认）、fit 版型试穿、fabric 面料展示、styling 搭配展示。"
+          },
+          "price_yuan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "整单券前价，整数元。缺省为本段所挂商品的常规标价之和。"
+          },
+          "coupon_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740990,
+            "description": "本段每单减免的整数元数，缺省为 0，须小于整单券前价。"
+          }
+        },
+        "description": "金额以十进制整数字面量提交，浮点写法不受理。第二款不得与实际主推款相同，减免须小于本段实际券前价。缺省主推款取决于工作台，跨字段和缺省值在受理时检查。"
+      },
+      "Observation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 18,
+            "description": "当前段号，从 1 开始。"
+          },
+          "rounds": {
+            "type": "integer",
+            "const": 18,
+            "description": "本场总段数。"
+          },
+          "online": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "当前在线人数。"
+          },
+          "new_visitors": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本段新进人数。"
+          },
+          "featured": {
+            "type": "string",
+            "enum": [
+              "tee",
+              "shirt",
+              "jacket",
+              "trousers",
+              "skirt",
+              "vest"
+            ],
+            "description": "当前主推款。"
+          },
+          "rack": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tee": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "shirt": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "jacket": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "trousers": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "skirt": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "vest": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "required": [
+              "tee",
+              "shirt",
+              "jacket",
+              "trousers",
+              "skirt",
+              "vest"
+            ],
+            "description": "六款代码分别对应 S、M、L 三档可售件数。"
+          },
+          "peer_prices_yuan": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "两个同行直播间最近公布的报价，元，按固定顺序列示。"
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "maxProperties": 0
+              },
+              {
+                "$ref": "#/components/schemas/Receipt"
+              }
+            ],
+            "description": "第一段为 {}，其后为上段的 Receipt。"
+          }
+        },
+        "required": [
+          "round",
+          "rounds",
+          "online",
+          "new_visitors",
+          "featured",
+          "rack",
+          "peer_prices_yuan",
+          "receipt"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "round": {
+                  "const": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "receipt": {
+                  "type": "object",
+                  "maxProperties": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "receipt": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "enum": [
+              "tee",
+              "shirt",
+              "jacket",
+              "trousers",
+              "skirt",
+              "vest"
+            ],
+            "description": "上一段主推款。"
+          },
+          "pair": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "tee",
+              "shirt",
+              "jacket",
+              "trousers",
+              "skirt",
+              "vest",
+              null
+            ],
+            "description": "上一段第二款，单款为 null。"
+          },
+          "demo": {
+            "type": "string",
+            "enum": [
+              "overview",
+              "fit",
+              "fabric",
+              "styling"
+            ],
+            "description": "上一段演示项目。"
+          },
+          "paid_price_yuan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991,
+            "description": "本段报价扣券后的整单单价，元。即使无人下单也列示。"
+          },
+          "coupon_yuan": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740990,
+            "description": "整单减免，元。"
+          },
+          "orders": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "付款订单数。"
+          },
+          "orders_by_size": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "S、M、L 的付款订单数。"
+          },
+          "paid_fen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本段付款总额，分，含尚未结清售后的订单。"
+          },
+          "stayed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "段末仍在场且尚未成交的人数。"
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "客服登记的日常、通勤、搭配三类问询数。"
+          },
+          "size_questions": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "客服登记的 S、M、L 尺码问询数。"
+          }
+        },
+        "required": [
+          "item",
+          "pair",
+          "demo",
+          "paid_price_yuan",
+          "coupon_yuan",
+          "orders",
+          "orders_by_size",
+          "paid_fen",
+          "stayed",
+          "questions",
+          "size_questions"
+        ]
+      }
+    },
+    "requestBodies": {
+      "ActionRequest": {
+        "required": true,
+        "description": "本期经营动作。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "example": {}
+          }
+        }
+      }
+    },
+    "responses": {
+      "OpeningObservation": {
+        "description": "当期开盘报表，含已经公布的经营回单。",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        }
+      }
+    }
+  }
+}
