@@ -41,7 +41,7 @@ def chapter():
     html = re.sub(r'((?:href|src)=")(?![a-z]+:)([^"#]+)', rebase, html)
     nav=[('../../../docs/SimMarketBench_技术报告.md','← 技术报告'),('#s6-1','6.1　实验设置与测评协议'),
          ('#s6-2','6.2　模型经营表现'),('#s6-3','6.3　不同经营任务中的模型表现'),('#s6-4','6.4　经营策略与行为分析')]
-    page(HERE/'SimMarketBench-Experiments.html',heading[3:],'技术报告 v0.35 · 2026 年 12 月 24 日 · 6.1–6.4',nav,html,
+    page(HERE/'SimMarketBench-Experiments.html',heading[3:],'技术报告（中文版） · 2026 年 12 月 24 日 · 6.1–6.4',nav,html,
          '<a href="report.html">策略与逐题账目</a>　·　<a href="report.html#audit">数据审计与统计附表</a>')
 
 
@@ -110,7 +110,7 @@ def appendix():
     publish.STYLE += """article{border-top:1px solid #cfdfdc;scroll-margin-top:1em}article h4{margin-top:1em}
 article p{margin:.55em 0}article p:nth-child(2),article p:nth-child(4),article p:last-child{font-size:15px;color:#496562}
 details{padding:.5em 1em;background:#f2f7f6}summary{cursor:pointer;color:#165a50}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:0}"""
-    page(HERE/'report.html','策略与逐题账目','技术报告 v0.35 · 第六章附录 · 2026 年 12 月 24 日',nav,''.join(body),
+    page(HERE/'report.html','策略与逐题账目','技术报告（中文版） · 第六章附录 · 2026 年 12 月 24 日',nav,''.join(body),
          '<a href="#models">返回模型索引</a>　·　<a href="SimMarketBench-Experiments.html">返回第六章</a>')
 
 if __name__=='__main__':

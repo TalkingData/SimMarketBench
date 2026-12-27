@@ -1,5 +1,7 @@
 # SimMarketBench
 
+[English](README.en.md) · [MIT 许可证](LICENSE)
+
 **Evaluating Strategic Decision-Making of AI Models in Simulated Competitive Markets**
 
 [技术报告](docs/SimMarketBench_技术报告.md) · [评测协议](docs/SimMarketBench_测评协议与评分体系.md) · [模型榜单](experiments/program/README.md#最终榜单) · [实验数据](experiments/program/README.md) · [复算结果](#复算结果) · [评测接入](#评测接入)

@@ -2,7 +2,7 @@
 
 **SimMarketBench：仿真竞争市场中的 AI 模型营销博弈能力评测**
 
-中文技术报告初稿 v0.35 · 2026 年 12 月 24 日 · 任务基线 RC6 · 评分协议 v0.5
+技术报告（中文版） · 2026 年 12 月 24 日 · 任务基线 RC6 · 评分协议 v0.5
 
 > [实验数据与复算](../experiments/program/README.md) · [40 组任务校准数据](calibration.csv) · [评分协议](SimMarketBench_测评协议与评分体系.md)
 
@@ -13,6 +13,12 @@
 我们从中国市场的营销实践中选取 20 项经营委托，覆盖 8 类经营主体。仿真保留了影响营销决策的信息差异、竞争关系、资源约束和跨期后果。顾客与同行的行为由简化规则和参数描述，现实中积累的经验在这些市场中未必适用。模型可以一次性交付策略程序，也可以逐轮直接参与决策。有效交卷按合同结清的经营净收益或增量净贡献计分。
 
 在制题阶段的配对实验中，网约车平台将同一笔司机奖励投向不同片区，32 个模拟城市的次日同行报价均随之改变。在广告支出相同的 48 个家电清洗市场中，结合到访回单选择投放片区的方案有 42 次取得更高净收益。在 120 个听众召回市场中，根据作品反馈调整触达规模的方案相对简单的错峰方案未显示出稳定优势。这些对照检验了特定营销选择的经济后果，均由制题者编写的程序执行。多模型实验采用程序模式。11 个模型各为 20 项委托编写一份策略，每份策略在 30 个市场中复评。GPT-6.3 Astra 在 11 道题上得分最高。所有模型的综合分均低于零，220 份策略中有 144 份在不同市场中既有正收益也有负收益。
+
+## Abstract
+
+SimMarketBench evaluates sequential marketing decisions in simulated competitive markets. Its 20 tasks draw on business practices in China. Customers and competitors respond to actions under explicit rules, and decision makers receive limited, sometimes delayed feedback. Eleven tasks measure net operating profit and nine measure incremental net contribution relative to a baseline.
+
+We evaluated 11 models in program mode. Each model submitted one selected policy per task. Each policy ran in 30 markets shared across models, yielding 6,580 valid outcomes from 6,600 runs. All 11 models received negative overall scores. GPT-6.3 Astra led MiniMax M4 by 8.52 points. About 68% of this gap came from fewer points lost on negative-return runs. These results characterize the selected programs under simulated conditions. They do not measure variation across repeated policy generation or establish real-world profitability.
 
 ## 1　引言（Introduction）
 
@@ -195,7 +201,7 @@ $$
 
 本文没有在两种入口下进行配对的多模型实验。程序模式下的相对次序能否延伸到逐轮模式，仍有待检验。
 
-**开源与独立测评。** SimMarketBench 的 20 项任务均支持逐轮模式。我们计划将 SimMarketBench 完整开源，包括仿真引擎、两种模式的题包、运行工具和评分代码。届时，任何人都可以自行接入所选模型，通过 `tasks/interactive/` 下各题的 `run.py` 开展逐轮测评，并按同一协议核算成绩。
+**开源与独立测评。** SimMarketBench 的 20 项任务均支持逐轮模式。SimMarketBench 已在 [GitHub](https://github.com/TalkingData/SimMarketBench) 公开仿真引擎、两种模式的题包、运行工具和评分代码，采用 [MIT 许可证](../LICENSE)。研究者可以自行接入所选模型，通过 `tasks/interactive/` 下各题的 `run.py` 开展逐轮测评，并按同一协议核算成绩。
 
 ## 4　市场仿真（Market Simulation）
 

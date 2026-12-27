@@ -181,5 +181,5 @@ for p,doc in pages.items():
         elif anchor:
             assert pages[file].find(id=anchor),url
     assert all('**' not in x.get_text() for x in doc.select('p, h3, h4, td'))
-assert 'v0.35' in paper and '144 份' in paper and '1,114' in paper
+assert '技术报告（中文版）' in paper and '144 份' in paper and '1,114' in paper
 print('PASS all chart values and winners, all section anchors and file links')
